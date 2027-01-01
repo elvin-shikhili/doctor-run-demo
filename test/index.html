@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Doctor RUN">
 <meta name="theme-color" content="#121212">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>TEST · Doctor RUN Global demo</title>
 <meta name="claude:search" content="A clickable mobile demo of Doctor RUN Global in Azerbaijani, English and Russian. Visitors register for a sample virtual race, submit a result, approve it in a demo admin screen, view rankings and browse a sample medical specialist directory. All people and results shown are examples.">
 <style>
@@ -216,7 +216,7 @@ nav .trun{position:relative;padding-top:36px}nav .trun i{position:absolute;left:
 .rpv{position:fixed;inset:0;max-width:440px;margin:0 auto;z-index:6;background:#121010;overflow:hidden;display:grid;grid-template-rows:1fr auto}.full-rp header,.full-rp nav{display:none}
 .rpstage{position:relative;overflow:hidden}.rpv .mapbox{position:absolute;inset:0;height:auto;border-radius:0;background:#1b1717;overflow:hidden}.rpv .map{visibility:visible;border-radius:0}.rpv .mapbox>.route{position:absolute;left:10%;top:25%;width:80%;height:auto}.rpt{stroke:#ff3b46!important;stroke-dasharray:100}
 .rpfade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#121010e0,#12101000 22%,#12101000 88%,#121010)}.rpv.busy .rptop,.rpv.busy .mtools{visibility:hidden}.rpv.busy .rpctl button{pointer-events:none}
-.rptop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}.rpkm{position:absolute;left:50%;top:13.5%;transform:translate(-50%,10px);opacity:0;transition:.3s;background:#fff;color:#161616;border-radius:16px;padding:8px 16px;text-align:center;z-index:2}.rpkm.on{opacity:1;transform:translate(-50%,0)}.rpkm b{display:block;font:700 28px/1 var(--disp)}.rpkm span{font-weight:600}
+.rptop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}.rpkm{position:absolute;left:12px;top:calc(68px + env(safe-area-inset-top));transform:translateX(-14px);opacity:0;transition:.3s;background:#fff;color:#161616;border-radius:16px;padding:8px 12px;text-align:center;z-index:2}.rpkm.on{opacity:1;transform:none}.rpkm b{display:block;font:700 28px/1 var(--disp)}.rpkm span{font-weight:600}
 .rphud{position:relative;z-index:2;padding:4px 20px calc(18px + env(safe-area-inset-bottom));background:#121010}.rphud .three b{font-size:36px;font-variant-numeric:tabular-nums}.rphud .three span{color:#cfc4c4;font-size:13px}.rphud input{width:100%;padding:0;margin:16px 0 10px;border:0;background:none;accent-color:#ee3a43}.rpctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}.rpctl button:not(.main){border:0;border-radius:99px;background:#ffffff1a;color:#fff;font:700 15px var(--body);padding:14px 10px}.rpctl .main{width:68px;height:68px;background:#d92c34}
 .rpbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-color:#fff;color:#161616}.rpbtn svg{width:22px;height:22px;fill:#d92c34}
 /* profile */
@@ -238,7 +238,7 @@ nav .trun{position:relative;padding-top:36px}nav .trun i{position:absolute;left:
 @media(max-width:350px){.shopc{flex-wrap:wrap;grid-template-columns:auto 1fr!important}.shopc .price{font-size:22px;grid-column:2}}
 .adg b{white-space:nowrap}.adg button{min-width:0}@media(max-width:350px){.adg b{font-size:14px}.adg span{font-size:12px;overflow-wrap:anywhere}}
 
-.mrun{width:120px;height:auto;aspect-ratio:240/264;pointer-events:none;margin-bottom:-8px}.march{width:130px;height:118px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
+.mrun{width:170px;height:auto;aspect-ratio:1;pointer-events:none;margin-bottom:-8px}.march{width:130px;height:118px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
 .mapbox .map{position:absolute;inset:0;font:12px/1.4 var(--body);overflow:hidden;background:#e9e5de}.mapbox{overflow:hidden}.mtools{position:absolute;right:10px;top:10px;z-index:3;display:grid;gap:8px}.mtools button{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#161616;display:grid;place-items:center;box-shadow:0 1px 6px #0005;font:700 14px var(--body);padding:0}.mtools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mtools [aria-pressed=true]{background:#e3222d;color:#fff}.rpv .mtools{top:calc(66px + env(safe-area-inset-top))}.rec .mtools{top:calc(64px + env(safe-area-inset-top))}
 .maplibregl-ctrl-attrib.maplibregl-compact{background-color:#ffffffe0;color:#333;min-height:24px;font-size:11px}.maplibregl-ctrl-attrib a{color:#333}.mapc .maplibregl-ctrl-bottom-right{bottom:auto;top:0;right:auto;left:0}.mapc .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:8px}.mapc .maplibregl-compact-show{padding:2px 28px 2px 8px}
 .mapfull .mapbox{position:fixed!important;inset:0;height:auto!important;max-width:440px;margin:0 auto;z-index:9;border-radius:0}.mapfull .map{border-radius:0}.mapfull .mtools{top:calc(16px + env(safe-area-inset-top));right:14px}.mapfull{overflow:hidden}.mapfull main,.mapfull main *{animation:none!important}.mapfull main .card{transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}.mapfull nav{display:none}
@@ -254,6 +254,9 @@ button.pinw{border:0;padding:0;background:none}
 #crop{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:#121212;color:#fff;overflow:auto}#crop h2{margin:0}#crop p{margin:0;max-width:340px;text-align:center;color:#bdb5b5;font-size:14px;line-height:1.4}
 .cst{position:relative;flex:none;width:min(100%,360px,46vh);aspect-ratio:1;border-radius:18px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.cst:active{cursor:grabbing}.cst canvas,.cst svg{position:absolute;inset:0;width:100%;height:100%;display:block}.cst svg{pointer-events:none;fill:none}.cst .dim{fill:#000000a6}.cst .ln{stroke:#ffffff8c;stroke-width:1}.cst .ci{stroke:#fff;stroke-width:2.5}
 .czm{display:flex;align-items:center;gap:12px;width:min(100%,360px);font-size:22px}.czm input{flex:1;min-width:0;height:32px;accent-color:#d92c34}.crw{display:flex;gap:10px;width:min(100%,360px)}.crw button{flex:1;min-height:48px;padding:10px 8px;border:0;border-radius:99px;background:#ffffff1a;color:#fff;font:700 15px var(--body)}.crw .ok{background:#d92c34}
+html{touch-action:pan-x pan-y;overscroll-behavior-y:none;-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+#ptr{position:fixed;left:0;right:0;top:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:84px;color:#fff;opacity:0;pointer-events:none}#ptr .fig{width:46px;height:52px;overflow:visible}#ptr small{font:600 12px var(--body);color:#d9d0d0}#ptr.load .fb{stroke-dashoffset:0!important;animation:ptrb .8s ease-in-out infinite}@keyframes ptrb{0%,60%,100%{transform:none}20%{transform:scale(1.16)}40%{transform:scale(.97)}}#ptr .fb{transition:none;transform-origin:115.75px 246px}
+main.back{transition:transform .28s cubic-bezier(.2,.8,.3,1)}@media (prefers-reduced-motion:reduce){#ptr.load .fb{animation:none}main.back{transition:none}}
 .avi{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av{overflow:hidden}.tops button{width:80px}.tops{gap:6px}.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium .nm{font-size:13px}.phead{grid-template-columns:40px minmax(0,1fr) auto}.phead b{overflow-wrap:anywhere}.okmsg{font-weight:600;margin:12px 0 0}.oldsh .row{padding:6px 0}.avbtn{border:0;background:none;padding:0;color:inherit;position:relative;border-radius:50%}.avbtn>u{position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:50%;background:#fff;color:#161616;display:grid;place-items:center;text-decoration:none}.avbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.card.link b{min-width:0}
 button,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}nav .trun[aria-current="page"] i{display:grid;place-items:center}
 #gate{position:fixed;left:0;right:0;top:0;height:100%;z-index:3000;background:radial-gradient(120% 46% at 50% 0,#45171a 0,#1d1213 55%,#121212 100%) #121212;color:#fff;color-scheme:dark;overflow:hidden}
@@ -583,9 +586,16 @@ function mountMap(){
  if(st.view==='replay')replayMap();else drawMap()}
 // ---- the Doctor RUN logo itself, running. Head and heart are the logo's own outline; the legs are its two legs with a knee,
 // so at full stride (ph = a quarter turn) the figure is exactly the logo
-const HEART='M115.75 245.97L161.52 200.19A15.83 15.83 0 0 0 139.14 177.81L115.75 201.19L92.36 177.81A15.83 15.83 0 0 0 69.98 200.19Z';let heartP;
+// The heart is the two arms: each has an elbow, and with both at 45 degrees their outline is the logo's heart
+// o.b: seconds since a full km (heartbeat), o.up: 0..1 arms raised, o.ct: seconds since the celebration began
+const beatOf=t=>t==null||t>1.7?0:Math.max(...[0,.27,.8,1.07].map((a,i)=>t<a?0:(i%2?.75:1)*(t<a+.07?(t-a)/.07:Math.exp((a+.07-t)*8))));
+function miles(q,d,dt){ // call every frame with the metres so far
+ q.bt=(q.bt??9)+dt;q.ct=(q.ct??9)+dt;const was=q.md??d;q.md=d;
+ if(d>was&&d-was<1500){if(Math.floor(d/1000)>Math.floor(was/1000)&&q.bt>.5)q.bt=0;if([10000,21000,42000].some(k=>was<k&&d>=k))q.ct=0}
+ else if(d<was)q.bt=q.ct=9;
+ q.up=(q.up||0)+((q.ct<2.8?1:0)-(q.up||0))*(1-Math.exp(-dt*9))}
 function runner(g,ph,o={}){ // feet at 0,0; about 115 units tall; faces right
- const s=Math.sin,c=Math.cos,RED='#e3222d',bike=o.sport==='bike',up=o.win,hx=82.4,hy=234.8,L=24.43,R=15.83;heartP=heartP||new Path2D(HEART);
+ const s=Math.sin,c=Math.cos,RED='#e3222d',bike=o.sport==='bike',up=o.win,lift=o.up||0,bt=beatOf(o.b),hx=82.4,hy=234.8,L=24.43,R=15.83;
  const at=(a,b)=>{const k=[hx+s(a)*L,hy+c(a)*L];return [[hx,hy],k,[k[0]+s(b)*L,k[1]+c(b)*L]]};
  const leg=f=>{const a=Math.PI/4*s(f),k=1.55*Math.max(0,c(f)),m=.3*Math.max(0,-c(f));return at(a+k*.3+m,a-k*.7-m)};
  let far,near,K=.7,rot=0,cross=0;g.save();
@@ -595,23 +605,33 @@ function runner(g,ph,o={}){ // feet at 0,0; about 115 units tall; faces right
   g.lineWidth=5;g.strokeStyle='#161616';g.lineCap=g.lineJoin='round';for(const x of [-33,33]){g.beginPath();g.arc(x,-20,19,0,7);g.fillStyle='#ffffffd0';g.fill();g.stroke();g.lineWidth=2;for(let i=0;i<3;i++){const a=ph*1.6+i*1.047;g.beginPath();g.moveTo(x-c(a)*17,-20-s(a)*17);g.lineTo(x+c(a)*17,-20+s(a)*17);g.stroke()}g.lineWidth=5}
   g.beginPath();g.moveTo(-33,-20);g.lineTo(-14,-50);g.lineTo(1,-21);g.lineTo(-33,-20);g.moveTo(-14,-46);g.lineTo(27,-54);g.lineTo(1,-21);g.moveTo(33,-20);g.lineTo(26,-62);g.lineTo(36,-64);g.stroke();
   g.translate(hip[0],hip[1]);g.scale(K,K);g.translate(-hx,-hy)}
- else{const f=up?Math.PI/2:ph,hop=up?Math.abs(s(ph*.8))*11:7*s(f)**2;far=leg(f+Math.PI);near=leg(f);cross=c(f)**2;rot=up?s(ph*.8)*.05:.06*c(f);
+ else{const f=up?Math.PI/2:ph,hop=up?Math.abs(s(ph*.8))*11:7*s(f)**2+lift*6*s(f)**2;far=leg(f+Math.PI);near=leg(f);cross=c(f)**2;rot=up?s(ph*.8)*.05:.06*c(f);
   const low=Math.max(...far.map(q=>q[1]),...near.map(q=>q[1]))+R+4;g.scale(K,K);g.translate(-97,-low-hop)}
  const line=(w,col,l)=>{g.lineWidth=w;g.strokeStyle=col;g.lineCap=g.lineJoin='round';l.forEach(p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()})};
  const body=fn=>{g.save();g.translate(hx,hy);g.rotate(rot);g.translate(-hx,-hy);fn();g.restore()},head=()=>{g.beginPath();g.arc(117,155.5,R,0,7)},O=2*R+8,I=2*R-8,legs=[far,near];
- g.lineJoin='round';line(O+11,'#fff',legs);body(()=>{g.lineWidth=19;g.strokeStyle='#fff';g.stroke(heartP);head();g.stroke()});
+ // the arms stay still as in the logo; they only go up past the head at 10, 21 and 42 km
+ const wv=s(ph*(up?1.6:1))*.16*lift,mid=[115.75,223.58],dg=Math.PI/180;
+ const arm=d=>{const a=d*(45*(1-lift)+55*lift)*dg,b=d*(45*(1-lift)+10*lift)*dg+wv,l=24.45+lift*30,l2=24.45+lift*24,e=[mid[0]+s(a)*l,mid[1]-c(a)*l];return [e,[e[0]+s(b)*l2,e[1]-c(b)*l2]]};
+ const A=arm(-1),B=arm(1);
+ const heart=(w,col)=>{g.lineWidth=w;g.strokeStyle=col;g.lineCap='round';g.lineJoin='miter';g.beginPath();g.moveTo(...A[0]);g.lineTo(...mid);g.lineTo(...B[0]);g.stroke();for(const q of [A,B]){g.beginPath();g.moveTo(...q[0]);g.lineTo(...q[1]);g.stroke()}};
+ const hrt=(k,fn)=>{g.save();g.translate(115.75,217);g.rotate(-rot);g.scale(k,k);g.beginPath();g.moveTo(0,11);g.bezierCurveTo(-17,-1,-11,-13,-4.5,-11);g.bezierCurveTo(-1.5,-10.3,0,-7.5,0,-6.5);g.bezierCurveTo(0,-7.5,1.5,-10.3,4.5,-11);g.bezierCurveTo(11,-13,17,-1,0,11);g.closePath();fn();g.restore()}; // the small heart on the chest is what beats
+ g.lineJoin='round';line(O+11,'#fff',legs);body(()=>{heart(O+11,'#fff');g.lineWidth=19;g.strokeStyle='#fff';head();g.stroke()});
  line(O,RED,legs);line(I,'#fff',legs);
  if(cross>.02){g.globalAlpha=cross;line(O,RED,[near]);g.globalAlpha=1;line(I,'#fff',[near])}
  if(!bike&&cross<.5){const b=far[2][0]<near[2][0]?far:near,dx=b[1][0]-hx,dy=b[1][1]-hy,u=[dx/L,dy/L],n=[-u[1],u[0]].map(v=>v*(u[0]<0?1:-1)),q=m=>[hx+u[0]*m-Math.abs(n[0])*R,hy+u[1]*m-Math.abs(n[1])*R]; // the small opening the logo has at the hip
   g.globalAlpha=1-2*cross;g.lineCap='butt';g.lineWidth=9.5;g.strokeStyle='#fff';g.beginPath();g.moveTo(...q(-14));g.lineTo(...q(7.1));g.stroke();g.globalAlpha=1}
- body(()=>{g.lineJoin='miter';g.lineWidth=8;g.strokeStyle=RED;g.fillStyle='#fff';g.fill(heartP);g.stroke(heartP);head();g.fill();g.stroke()});
- g.restore()}
-function drawRunner(el,ph,o={}){const g=el.getContext('2d'),k=el.width/120;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(k,0,0,k,el.width/2,el.height-8*k);g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fillStyle='#0005';g.fill();g.scale(o.face||1,1);runner(g,ph,o)}
-const runnerEl=()=>{const e=document.createElement('canvas');e.width=240;e.height=264;e.className='mrun';e.setAttribute('aria-hidden','true');return e};
+ body(()=>{heart(O,RED);heart(I,'#fff');g.lineWidth=8;g.strokeStyle=RED;g.fillStyle='#fff';head();g.fill();g.stroke();
+  if(o.b<1.9)for(const a of [0,.8]){const p=(o.b-a)/.9;if(p>0&&p<1)hrt(1.2+p*3.2,()=>{g.globalAlpha=(1-p)*.9;g.lineWidth=2.6;g.strokeStyle=RED;g.stroke();g.globalAlpha=1})}
+  hrt(1+.95*bt,()=>{g.lineWidth=5;g.lineJoin='round';g.strokeStyle='#fff';g.stroke();g.fillStyle=RED;g.fill()})});
+ g.restore();
+ if(o.ct<2.6)for(let i=0;i<18;i++){const t=o.ct-(i%3)*.16;if(t<0)continue;const a=-Math.PI/2+(i/17-.5)*2.5,v=70+i*37%50,x=c(a)*v*t*.9,y=-88+s(a)*v*t+46*t*t; // confetti
+  g.save();g.globalAlpha=Math.max(0,Math.min(1,(2.3-t)*1.6));g.translate(x,y);g.rotate(t*(3+i%4)+i);g.fillStyle=['#e3222d','#fff','#ffc83d','#161616'][i%4];g.fillRect(-3,-1.8,6,3.6);g.restore()}}
+function drawRunner(el,ph,o={}){const g=el.getContext('2d'),k=el.width/170;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(k,0,0,k,el.width/2,el.height-8*k);g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fillStyle='#0005';g.fill();g.scale(o.face||1,1);runner(g,ph,o)}
+const runnerEl=()=>{const e=document.createElement('canvas');e.width=340;e.height=340;e.className='mrun';e.setAttribute('aria-hidden','true');return e};
 function arch(g){ // finish gate, 120 wide, feet at 0,0
  g.lineCap='round';g.strokeStyle='#161616';g.lineWidth=6;g.beginPath();g.moveTo(-54,0);g.lineTo(-54,-84);g.moveTo(54,0);g.lineTo(54,-84);g.stroke();g.fillStyle='#e3222d';g.beginPath();g.rect(-62,-112,124,32);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.fillStyle='#fff';g.textAlign='center';g.font='700 23px "Barlow Condensed",sans-serif';g.fillText('DOCTOR RUN',0,-88)}
 const archEl=()=>{const e=document.createElement('canvas');e.width=260;e.height=236;e.className='march';const g=e.getContext('2d');g.setTransform(2,0,0,2,130,232);arch(g);return e};
-let stepRaf=0;function stepLive(at){if(!runEl||!runEl.isConnected)return;const r=st.run;drawRunner(runEl,r&&r.state==='on'?at/1000*8.6:Math.PI/2,{sport:r&&runSport(r)==='bike'?'bike':'run',face:runEl.face||1});stepRaf=requestAnimationFrame(stepLive)}
+let stepRaf=0;function stepLive(at){if(!runEl||!runEl.isConnected)return;const r=st.run,ml=runEl.ml=runEl.ml||{};miles(ml,r?r.dist||0:0,Math.min(.1,(at-(ml.t||at))/1000));ml.t=at;drawRunner(runEl,r&&r.state==='on'?at/1000*8.6:Math.PI/2,{sport:r&&runSport(r)==='bike'?'bike':'run',face:runEl.face||1,b:ml.bt,ct:ml.ct,up:ml.up});stepRaf=requestAnimationFrame(stepLive)}
 // community map: sample runners plus this phone's own runs (real sharing needs a server)
 const OTHERS=[];
 // runners who are in the ranking but have no feed post: shown on the map only
@@ -1512,7 +1532,7 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',PAUSE='<
 function replayOpen(key){const c=st.view==='card';rp=replayOf(key);if(!rp)return;rp.fromCard=c;st.view='replay';scrollTo(0,0)}
 const rpLive=()=>!!(rp&&rp.man&&map&&mapEl.isConnected);
 function replayMap(){ // called once when the page is drawn
- if(!rp)return;Object.assign(rp,{at:0,b:null,k:0,hold:0,ph:Math.PI/2,face:1,man:null});
+ if(!rp)return;Object.assign(rp,{at:0,b:null,k:0,hold:0,ph:Math.PI/2,face:1,man:null,bt:9,ct:9,up:0,md:0});
  if(map&&mapEl.isConnected){clearMarks();runEl=null;const x=rp.x,p=x.path,pt=[dotOf(p[0],{r:7})];
   const step=x.d>42000?10000:x.d>15000?5000:1000;for(let m=step;m<x.d-150;m+=step)pt.push(dotOf(rpAt(m/x.d).p,{r:11,c:'#161616',k:'#ffffff',w:2,t:String(m/1000)}));
   rp.base=lineOf(p,{c:'#ffffff',w:5,k:'#00000055'});setGeo([rp.base],pt);
@@ -1530,6 +1550,7 @@ function rpStep(dt){ // one frame of the film: dt seconds later
  q.k=rpLive()?Math.max(0,Math.min(1,q.k+Math.sign(go-q.k)*Math.min(Math.abs(go-q.k),dt/1.5))):go;
  if(q.play&&q.f<1&&(q.k>.45||q.f>0))q.f=Math.min(1,q.f+dt*q.speed/q.dur);
  if(q.play&&q.f>0||q.f>=1)q.ph+=dt*8.8*Math.min(1.35,q.speed);
+ q.win=q.f>=1;miles(q,q.f*x.d,dt);
  const v=document.getElementById('rpv');if(v)v.classList.toggle('end',q.f>=1);
  if(rpLive()){const a=rpAt(q.f),ah=rpAt(Math.min(1,q.f+Math.max(60,q.len*.02)/q.len)).p,bh=rpAt(Math.max(0,q.f-Math.max(30,q.len*.01)/q.len)).p,w=bearing(bh,ah),e=q.k*q.k*(3-2*q.k),L=(m,n)=>m+(n-m)*e;
   // the camera stays behind and to the side, so the figure is always seen running
@@ -1538,10 +1559,10 @@ function rpStep(dt){ // one frame of the film: dt seconds later
   const z=L(o.zoom,q.z),n=(1-e)*2**(o.zoom-z); // the centre follows the zoom, so the figure never leaves the picture
   map.jumpTo({center:[a.p[1]+(c.lng-a.p[1])*n,a.p[0]+(c.lat-a.p[0])*n],zoom:z,pitch:(mapNow==='sat'?73:62)*e,bearing:br});
   const sx=Math.sin((w-br)*Math.PI/180);if(Math.abs(sx)>.25)q.face=sx<0?-1:1;
-  q.man.setLngLat(ll(a.p));q.size=.62+.38*e;q.el.style.width=120*q.size+'px';drawRunner(q.el,q.ph,rpPose());
+  q.man.setLngLat(ll(a.p));q.size=.62+.38*e;q.el.style.width=170*q.size+'px';drawRunner(q.el,q.ph,rpPose());
   const g=x.path.slice(0,a.j).concat([a.p]);setGeo([q.base,lineOf(g,{w:7,g:1})])}
  rpShow()}
-const rpPose=()=>({sport:rp.sp==='bike'?'bike':'run',face:rp.f>=1?1:rp.face,win:rp.f>=1&&rp.sp!=='bike'});
+const rpPose=()=>({sport:rp.sp==='bike'?'bike':'run',face:rp.f>=1?1:rp.face,win:rp.f>=1&&rp.sp!=='bike',b:rp.bt,ct:rp.ct,up:rp.up});
 function rpShow(){const q=rp,x=q.x,f=q.f,set=(id,v)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==v)e.innerHTML=v},d=f*x.d;
  set('rpd',(d/1000).toFixed(2));set('rpt',fmt(Math.round(rpTime(f))));
  const k=Math.floor(d/1000),s=x.splits||[];set('rpp',q.sp!=='run'?rate(q.sp,x.s,x.d):k<s.length?paceOf(s[k]-(s[k-1]||0),1000):paceOf(x.s-(s[s.length-1]||0),x.d-s.length*1000));
@@ -1859,7 +1880,8 @@ async function sync(){
   note('');
   const sig=JSON.stringify([people,runs.map(r=>r.id),claps,st.name]);
   if(sig!==seen&&['home','map','league','today','me'].includes(st.view)){seen=sig;const y=scrollY;draw();scrollTo(0,y)}else save();
- }catch(e){note('Serverlə əlaqə yoxdur, yenidən cəhd ediləcək ('+e.message+')')}
+  return true;
+ }catch(e){if(!puBusy)note('Serverlə əlaqə yoxdur, yenidən cəhd ediləcək ('+e.message+')')}
  finally{busy=false;if(again){again=false;sync()}}
 }
 // applause: shown at once, taken back if the server refuses
@@ -2035,7 +2057,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='5c61a9bb63';
+const BUILD='05350ca3b1';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
@@ -2043,6 +2065,32 @@ async function fresher(first){
   if(st.run||document.getElementById('crop')||Date.now()-picking<3e5||mode!=='hi'||A&&A.n||!first&&!['home','league','me','run','map','today'].includes(st.view)||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
   u.searchParams.set('v',v);location.replace(u)}catch(e){}}
 fresher(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+// pull the page down to refresh. The line of the logo is drawn by the finger, the heart beats while loading
+const PT={pull:['Yeniləmək üçün çəkin','Pull to refresh','Потяните, чтобы обновить'],let:['Buraxın','Release','Отпустите'],go:['Yenilənir…','Refreshing…','Обновляется…'],ok:['Yeniləndi','Up to date','Обновлено'],no:['İnternet yoxdur, yenilənmədi','No connection, not refreshed','Нет связи, не обновлено']};
+let pu=null,puBusy=false;
+const puOff=e=>puBusy||e.touches.length!==1||scrollY>0||(window.visualViewport?visualViewport.scale:1)>1.02||st.run&&st.run.state!=='done'||document.body.matches('.full,.full-rp,.mapfull')||!e.target.closest('main,header')||e.target.closest('.mapbox,canvas,input,select,textarea');
+function puEl(){let b=document.getElementById('ptr');if(!b){b=document.createElement('div');b.id='ptr';b.innerHTML=fig('ptrf',0)+'<small role="status"></small>';document.body.appendChild(b)}return b}
+function puSet(y,k){const b=puEl(),m=document.getElementById('main'),s=b.querySelector('small'),w=tr(PT[k]);
+ b.style.top=document.querySelector('header').getBoundingClientRect().bottom+'px';b.style.opacity=Math.min(1,y/50);b.style.transform=`translateY(${Math.min(0,y-84)}px)`;
+ b.querySelectorAll('.fb').forEach(x=>x.style.strokeDashoffset=100-Math.min(1,y/84)*100);if(s.textContent!==w)s.textContent=w;m.style.transform=y?`translateY(${y}px)`:''}
+function puEnd(){const m=document.getElementById('main'),b=puEl();m.classList.add('back');b.style.opacity=0;m.style.transform='translateY(0)';setTimeout(()=>{m.classList.remove('back');m.style.transform='';b.classList.remove('load');puBusy=false},300)}
+async function refresh(){
+ const t0=Date.now(),wait=n=>new Promise(r=>setTimeout(r,n));puBusy=true;
+ const m=document.getElementById('main');m.classList.add('back');puSet(84,'go');puEl().classList.add('load');
+ const load=async()=>{await fresher();if(!ses)return navigator.onLine;for(let i=0;busy&&i<40;i++)await wait(200);return sync()};
+ let ok=false;try{ok=await Promise.race([load(),wait(12000)])}catch(e){}
+ await wait(Math.max(0,900-(Date.now()-t0)));
+ puEl().classList.remove('load');puSet(84,ok?'ok':'no');await wait(ok?500:1600);puEnd()}
+document.addEventListener('touchstart',e=>{pu=puOff(e)?null:{x:e.touches[0].clientX,y:e.touches[0].clientY,d:0,on:false}},{passive:true});
+document.addEventListener('touchmove',e=>{
+ // two fingers must not enlarge the whole page; maps and the photo cropper have their own zoom
+ if(e.touches.length>1){if(pu&&pu.on)puEnd();pu=null;if(e.cancelable&&!e.target.closest('.mapbox,.rpv,#crop'))e.preventDefault();return}
+ if(!pu)return;const dx=e.touches[0].clientX-pu.x,dy=e.touches[0].clientY-pu.y;
+ if(!pu.on){if(Math.abs(dx)<5&&Math.abs(dy)<5)return;if(dy<=Math.abs(dx)||scrollY>0){pu=null;return}pu.on=true}
+ if(e.cancelable)e.preventDefault();pu.d=130*(1-Math.exp(-Math.max(0,dy)/170));puSet(pu.d,pu.d>=72?'let':'pull')},{passive:false});
+const puUp=e=>{const p=pu;pu=null;if(!p||!p.on)return;e.type==='touchend'&&p.d>=72?refresh():puEnd()};
+document.addEventListener('touchend',puUp);document.addEventListener('touchcancel',puUp);
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 if(ses)enter().catch(e=>note('Serverlə əlaqə yoxdur ('+e.message+')'));else gate();
 </script>
 </body>
