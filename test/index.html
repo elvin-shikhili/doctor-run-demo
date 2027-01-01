@@ -250,7 +250,12 @@ button.pinw{border:0;padding:0;background:none}
 #w3box{height:min(44vh,400px);display:grid;place-items:center;color:#5b5050;font-size:14px}#w3{display:block;width:100%;height:100%;cursor:grab}.wgrid img{display:block;width:100%;height:auto;aspect-ratio:5/6;background:radial-gradient(circle at 50% 40%,#f7f3f2,#cfc5c5);transition:opacity .3s}
 
 .rb[data-a="pause"],.rb.go2{color:#161616}
+
+#crop{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:#121212;color:#fff;overflow:auto}#crop h2{margin:0}#crop p{margin:0;max-width:340px;text-align:center;color:#bdb5b5;font-size:14px;line-height:1.4}
+.cst{position:relative;flex:none;width:min(100%,360px,46vh);aspect-ratio:1;border-radius:18px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.cst:active{cursor:grabbing}.cst canvas,.cst svg{position:absolute;inset:0;width:100%;height:100%;display:block}.cst svg{pointer-events:none;fill:none}.cst .dim{fill:#000000a6}.cst .ln{stroke:#ffffff8c;stroke-width:1}.cst .ci{stroke:#fff;stroke-width:2.5}
+.czm{display:flex;align-items:center;gap:12px;width:min(100%,360px);font-size:22px}.czm input{flex:1;min-width:0;height:32px;accent-color:#d92c34}.crw{display:flex;gap:10px;width:min(100%,360px)}.crw button{flex:1;min-height:48px;padding:10px 8px;border:0;border-radius:99px;background:#ffffff1a;color:#fff;font:700 15px var(--body)}.crw .ok{background:#d92c34}
 .avi{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av{overflow:hidden}.tops button{width:80px}.tops{gap:6px}.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium .nm{font-size:13px}.phead{grid-template-columns:40px minmax(0,1fr) auto}.phead b{overflow-wrap:anywhere}.okmsg{font-weight:600;margin:12px 0 0}.oldsh .row{padding:6px 0}.avbtn{border:0;background:none;padding:0;color:inherit;position:relative;border-radius:50%}.avbtn>u{position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:50%;background:#fff;color:#161616;display:grid;place-items:center;text-decoration:none}.avbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.card.link b{min-width:0}
+button,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}nav .trun[aria-current="page"] i{display:grid;place-items:center}
 #gate{position:fixed;left:0;right:0;top:0;height:100%;z-index:3000;background:radial-gradient(120% 46% at 50% 0,#45171a 0,#1d1213 55%,#121212 100%) #121212;color:#fff;color-scheme:dark;overflow:hidden}
 #gate .gin{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
 #gate .gtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;min-height:48px}.gback{width:44px;height:44px;border:0;background:none;color:#fff;margin-left:-12px}#gate svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gback svg{width:26px;height:26px}
@@ -924,10 +929,43 @@ const headSvg=()=>{
 const figure3=(i,f)=>`<g id="wb">${figSvg(i,f)}</g><g id="wh" transform="${headXY(i,f)}">${headSvg()}</g>`;
 // photos for the figure and for the profile stay on this phone
 let avMsg='',avIn=null;
-function setAvatar(file){avMsg='';const img=new Image(),url=URL.createObjectURL(file),end=()=>{URL.revokeObjectURL(url);if(st.view==='edit')readProfile();const y=scrollY;draw();scrollTo(0,y)};
- img.onerror=()=>{avMsg=t('badphoto');st.view='edit';end()};
- img.onload=()=>{const c=document.createElement('canvas'),z=320,m=Math.min(img.naturalWidth,img.naturalHeight);c.width=c.height=z;c.getContext('2d').drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)*.25,m,m,0,0,z,z);st.avatar=c.toDataURL('image/jpeg',.85);end()};img.src=url}
+function setAvatar(file){avMsg='';const img=new Image(),url=URL.createObjectURL(file);
+ img.onerror=()=>{URL.revokeObjectURL(url);avMsg=t('badphoto');if(st.view==='edit')readProfile();st.view='edit';draw()};
+ img.onload=()=>{const k=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);cropOpen(c)};img.src=url}
 function pickAv(){if(avIn)avIn.remove();avIn=document.createElement('input');avIn.type='file';avIn.accept='image/*';avIn.hidden=true;avIn.onchange=()=>{if(avIn.files[0])setAvatar(avIn.files[0])};document.body.append(avIn);avIn.click()}
+// the uncropped photo is kept beside the round one, so the frame can be moved again later
+async function editAv(){let s=PH.avsrc;const d=s?null:await dbOpen;if(d)s=await new Promise(r=>{const q=d.transaction('p').objectStore('p').get('avsrc');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+ const img=new Image();img.onerror=pickAv;img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);cropOpen(c,s?st.avc:null)};img.src=s||st.avatar}
+function dropAv(){delete st.avatar;delete st.avc;keepPhoto('avsrc',null)}
+function cropOpen(src,at){document.getElementById('crop')?.remove();
+ const el=document.createElement('div'),T=a=>tr(a);el.id='crop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',T(['Şəkli yerləşdirin','Position the photo','Расположите фото']));
+ el.innerHTML=`<h2>${T(['Şəkli yerləşdirin','Position the photo','Расположите фото'])}</h2><p>${T(['Barmaqla sürüşdürün, iki barmaqla böyüdün. Dairənin içi profildə görünəcək.','Drag to move, pinch to zoom. The circle is what your profile shows.','Двигайте пальцем, двумя увеличивайте. В профиле видно то, что в круге.'])}</p>
+<div class="cst"><canvas></canvas><svg viewBox="0 0 300 300" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H300V300H0zM150 2a148 148 0 1 0 0 296a148 148 0 1 0 0-296z"/><path class="ln" d="M100 0V300M200 0V300M0 100H300M0 200H300"/><circle class="ci" cx="150" cy="150" r="148"/></svg></div>
+<div class="czm"><span aria-hidden="true">−</span><input type="range" min="0" max="100" aria-label="${T(['Böyütmə','Zoom','Масштаб'])}"><span aria-hidden="true">+</span></div>
+<div class="crw"><button type="button" data-c="rot">${T(['Döndər','Rotate','Повернуть'])}</button><button type="button" data-c="new">${T(['Başqa şəkil','Another photo','Другое фото'])}</button></div>
+<div class="crw"><button type="button" data-c="no">${T(['Ləğv et','Cancel','Отмена'])}</button><button type="button" class="ok" data-c="ok">${T(['Yadda saxla','Save','Сохранить'])}</button></div>`;
+ document.body.append(el);const cv=el.querySelector('canvas'),box=el.querySelector('.cst'),sl=el.querySelector('input'),MAX=5,pts=new Map();
+ // x,y: the source point in the middle of the frame, as a share of the photo; z: 1 = the short side fills the frame
+ let p=at?{...at}:{x:.5,y:src.height>src.width?Math.max(.42,src.width/src.height/2):.5,z:1};
+ const unit=()=>Math.min(src.width,src.height)/p.z,cl=(v,h)=>Math.max(h,Math.min(1-h,v));
+ const paint=(c,n)=>{const u=unit();c.width=c.height=n;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#161616';g.fillRect(0,0,n,n);g.drawImage(src,p.x*src.width-u/2,p.y*src.height-u/2,u,u,0,0,n,n)};
+ const show=()=>{p.z=Math.max(1,Math.min(MAX,p.z));const u=unit();p.x=cl(p.x,u/src.width/2);p.y=cl(p.y,u/src.height/2);sl.value=Math.log(p.z)/Math.log(MAX)*100;paint(cv,Math.round(box.clientWidth*Math.min(3,devicePixelRatio||1)))};
+ const mv=(dx,dy)=>{const k=unit()/box.clientWidth;p.x-=dx*k/src.width;p.y-=dy*k/src.height};
+ // zoom keeps the point under the fingers where it is
+ const zoom=(z,cx,cy)=>{const w=box.clientWidth,a=unit();p.z=Math.max(1,Math.min(MAX,z));const d=a-unit();p.x+=(cx/w-.5)*d/src.width;p.y+=(cy/w-.5)*d/src.height};
+ const mid=()=>{const v=[...pts.values()],r=box.getBoundingClientRect();return v.length<2?{x:v[0].x-r.x,y:v[0].y-r.y,d:0}:{x:(v[0].x+v[1].x)/2-r.x,y:(v[0].y+v[1].y)/2-r.y,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}};
+ box.onpointerdown=e=>{if(pts.size>1)return;try{box.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+ box.onpointermove=e=>{if(!pts.has(e.pointerId))return;const a=mid();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=mid();mv(b.x-a.x,b.y-a.y);if(a.d&&b.d)zoom(p.z*b.d/a.d,b.x,b.y);show()};
+ box.onpointerup=box.onpointercancel=box.onlostpointercapture=e=>pts.delete(e.pointerId);
+ box.onwheel=e=>{e.preventDefault();const r=box.getBoundingClientRect();zoom(p.z*Math.exp(-e.deltaY/500),e.clientX-r.x,e.clientY-r.y);show()};
+ sl.oninput=()=>{const w=box.clientWidth/2;zoom(Math.pow(MAX,sl.value/100),w,w);show()};
+ const close=()=>{removeEventListener('resize',show);el.remove()};addEventListener('resize',show);
+ el.onkeydown=e=>{if(e.key==='Escape')close()};
+ el.onclick=e=>{const k=e.target.closest('button')?.dataset.c;e.stopPropagation();
+  if(k==='no')close();else if(k==='new')pickAv();
+  else if(k==='rot'){const c=document.createElement('canvas');c.width=src.height;c.height=src.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);src=c;p={x:1-p.y,y:p.x,z:p.z};show()}
+  else if(k==='ok'){const c=document.createElement('canvas');paint(c,400);st.avatar=c.toDataURL('image/jpeg',.86);st.avc=p;keepPhoto('avsrc',src.toDataURL('image/jpeg',.86));close();if(st.view==='edit')readProfile();const y=scrollY;draw();scrollTo(0,y)}};
+ show();el.querySelector('.ok').focus({preventScroll:true})}
 const beep=(f,d=.12)=>{if(st.wmute||!wAudio)return;try{const o=wAudio.createOscillator(),g=wAudio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,wAudio.currentTime);g.gain.exponentialRampToValueAtTime(.001,wAudio.currentTime+d);o.connect(g).connect(wAudio.destination);o.start();o.stop(wAudio.currentTime+d)}catch(e){}};
 const wVoice=()=>window.speechSynthesis?speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(st.lang)):null;
 function say(s){const v=wVoice();if(st.wmute||!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}
@@ -1546,7 +1584,7 @@ const totals=()=>{const r=st.runs.filter(x=>!x.short);return {n:r.length,km:r.re
 const nextLv=()=>LV.find(l=>!(st.won&&st.won[l[0]]));
 const avatar=cls=>`<span class="av ${cls||''}">${st.avatar?`<img src="${st.avatar}" alt="">`:esc((st.name||t('you')).replace(/^Dr\.? /,'').slice(0,1).toUpperCase())}</span>`;
 const meHead=()=>{const q=totals(),l=nextLv(),won=LV.filter(x=>st.won&&st.won[x[0]]).pop(),p=l?Math.min(1,bestD()/1000/l[0]):1,sub=[st.role==='doctor'?tr(P[st.spec]||['','','']):t(st.role),st.hosp!==''&&HOSP[st.hosp]?tr(HOSP[st.hosp]):'',C[st.cty]?tr(C[st.cty]):''].filter(Boolean);
- return `<section class="phero">${fig('pfig',p)}<div class="ptop"><button class="avbtn" data-a="pickav" aria-label="${tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div class="pbt"><button data-a="go:edit" aria-label="${tr(['Profili düzəlt','Edit profile','Изменить профиль'])}"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button><button data-a="pshare" aria-label="${t('share')}"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div></div>
+ return `<section class="phero">${fig('pfig',p)}<div class="ptop"><button class="avbtn" data-a="${st.avatar?'editav':'pickav'}" aria-label="${st.avatar?tr(['Profil şəklini düzəlt','Adjust the profile photo','Изменить фото профиля']):tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div class="pbt"><button data-a="go:edit" aria-label="${tr(['Profili düzəlt','Edit profile','Изменить профиль'])}"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></button><button data-a="pshare" aria-label="${t('share')}"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div></div>
  <b class="mname">${esc(st.name||t('you'))}</b><div class="psub">${sub.map(esc).join(' · ')}</div>
  <div class="plv"><div class="row"><b>${won?tr(won[1]):tr(['Başlanğıc','Just starting','Начало'])}</b><span>${l?`${(bestD()/1000).toFixed(1)} / ${l[0]} km`:'✓'}</span></div><div class="meter"><i style="width:${p*100}%"></i></div><small>${l?tr(['Növbəti pillə','Next level','Следующая ступень'])+': '+tr(l[1]):tr(['Bütün pillələr açılıb','All levels are open','Все ступени открыты'])}</small></div>
  <div class="three"><div><b>${q.km.toFixed(q.km<100?1:0)}</b><span>km</span></div><div><b>${q.n}</b><span>${tr(['qaçış','runs','пробежек'])}</span></div><div><b>${(q.s/3600).toFixed(1)}</b><span>${tr(['saat','hours','часов'])}</span></div></div></section>`};
@@ -1580,7 +1618,7 @@ V.me=()=>{const h=heat(),a=awards(),nx=nextLv(),rec=records(),sk=streak(),ac=st.
  ${ac.length?`<h2>${tr(['Digər idmanlar','Other sports','Другие виды спорта'])}</h2><div class="card alist">${actList(4)}</div>`:''}
  ${last.length?`<h2>${tr(['Son qaçışlar','Recent runs','Последние пробежки'])}</h2><div class="plast">${last.map(([x,i])=>`<button class="card" data-a="det:${i}"><svg class="route" viewBox="0 0 320 170" aria-hidden="true">${x.path&&x.path.length>1?route([x.path]):''}</svg><span><b>${(x.d/1000).toFixed(2)} km</b><small>${fmt(x.s)} · ${paceOf(x.s,x.d)} /km</small><small>${num(x.at)}${x.sim?' · '+t('simtag'):''}</small></span></button>`).join('')}</div>`:''}
  <div class="card mlist">${mrow('go:shoes','<path d="M3 17V9l4 1 5 4 8 1v3H3zM8 11l-1 2M11 13l-1 2"/>',tr(['Ayaqqabılarım','My shoes','Мои кроссовки']),`${shoeKm().toFixed(0)} / ${SHOE_MAX} km`)}${mrow('go:connect','<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 10v2l2 1"/>',tr(['Apple Watch və saatlar','Apple Watch and watches','Apple Watch и часы']),'GPX')}${mrow('go:shop','<path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3q-4 4-8 0z"/>',t('shirt'),'adidas')}${mrow('go:edit','<circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/>',tr(['Məlumatlarım və məqsəd','My details and goal','Мои данные и цель']),st.goal+' km')}</div>`};
-V.edit=()=>`<h2>${tr(['Məlumatlarım','My details','Мои данные'])}</h2><div class="avset"><button class="avbtn" data-a="pickav" aria-label="${tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div>${btn('pickav',tr(['Şəkil seç','Choose a photo','Выбрать фото']),'alt')}${avMsg?`<p class="err" role="alert">${avMsg}</p>`:''}${st.avatar?btn('noavatar',tr(['Şəkli sil','Remove photo','Удалить фото']),'alt'):''}<small class="mute">${tr(['Şəkil yalnız bu telefonda qalır.','The photo stays on this phone.','Фото остаётся на этом телефоне.'])}</small></div></div>
+V.edit=()=>`<h2>${tr(['Məlumatlarım','My details','Мои данные'])}</h2><div class="avset"><button class="avbtn" data-a="${st.avatar?'editav':'pickav'}" aria-label="${st.avatar?tr(['Profil şəklini düzəlt','Adjust the profile photo','Изменить фото профиля']):tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div>${st.avatar?btn('editav',tr(['Şəkli düzəlt','Adjust photo','Изменить фото']),'alt'):''}${btn('pickav',st.avatar?tr(['Başqa şəkil','Another photo','Другое фото']):tr(['Şəkil seç','Choose a photo','Выбрать фото']),'alt')}${avMsg?`<p class="err" role="alert">${avMsg}</p>`:''}${st.avatar?btn('noavatar',tr(['Şəkli sil','Remove photo','Удалить фото']),'alt'):''}<small class="mute">${tr(['Şəkil yalnız bu telefonda qalır.','The photo stays on this phone.','Фото остаётся на этом телефоне.'])}</small></div></div>
 <div class="mute">${t('role')}</div><div class="seg">${['doctor','athlete','patient'].map(k=>`<button data-a="role:${k}" aria-pressed="${st.role===k}">${t(k)}</button>`).join('')}</div>
 <div class="card"><label>${t('name')}<input id="myname" value="${esc(st.name)}" maxlength="40" autocomplete="name"></label><button type="button" class="btn alt" data-x="name">Adı yadda saxla</button><p id="namemsg" role="status"></p><label hidden></label><label>${t('cty')}<select id="cty">${opts(C,st.cty)}</select></label>
 </div>${proCard()}<h2>Hesab</h2><div class="card"><button class="btn alt" data-x="out">Hesabdan çıx</button><button class="btn alt" data-x="del">Hesabımı və qaçışlarımı sil</button></div><h2>${t('goal')}</h2><div class="seg">${[25,50,100].map(k=>`<button data-a="goal:${k}" aria-pressed="${st.goal===k}">${k} km</button>`).join('')}</div>
@@ -1668,6 +1706,7 @@ document.addEventListener('click',e=>{
  if(a==='rpspeed'){rp.speed={1:2,2:4,4:1}[rp.speed];b.textContent=rp.speed+'×';return}
  if(a==='rpvid'){rpVideo();return}
  if(a==='pickav'){pickAv();return}
+ if(a==='editav'){editAv();return}
  if(a==='rpsave'){rpSave();return}
  if(a==='kv'){kitShow(v,1);return}
  if(a==='kad'){st.view='shop';st.shop.step='';kitWho('man');st.shop.v='f';draw();scrollTo(0,0);return}
@@ -1697,7 +1736,7 @@ document.addEventListener('click',e=>{
  else if(a==='swadd'){const d=+document.getElementById('swm').value,m=+document.getElementById('swt').value;if(d>=25&&d<=20000&&m>=1&&m<=600&&d/(m*60)<2.5){st.acts=st.acts||[];st.acts.unshift({sport:'swim',d,s:Math.round(m*60),at:Date.now(),path:[]});st.act=0;st.view='act';scrollTo(0,0)}else msg=tr(['Məsafəni və vaxtı yoxlayın.','Check the distance and time.','Проверьте дистанцию и время.'])}
  else if(a==='replay')replayOpen(v);
  else if(a==='rpclose'){st.view=rp?rp.back:'run';if(rp&&rp.fromCard)st.view='card';rp=null;scrollTo(0,0)}
- else if(a==='noavatar')delete st.avatar;
+ else if(a==='noavatar')dropAv();
  else if(a==='pshare'){const q=totals(),x=`Doctor RUN · ${st.name||t('you')} · ${q.km.toFixed(1)} km · ${q.n} ${tr(['qaçış','runs','пробежек'])}`;if(navigator.share)navigator.share({text:x}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>{b.innerHTML='✓'}).catch(()=>{});return}
  else if(a==='wnext'){if(warm.i<wList().length-1)warmStart(warm.i+1);else warm.done=true}
  else if(a==='lv'){const l=LV.find(l=>l[0]===+v);if(st.won&&st.won[v])party(l,false);else if(KEY==='drg-demo')party(l,true);return}
@@ -1974,7 +2013,7 @@ function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yer
  return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;delete st.avatar;delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -1995,6 +2034,15 @@ async function delMe(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro,name:setName})[b.dataset.x](b)});
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
+// a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
+const BUILD='5c61a9bb63';
+let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
+async function fresher(first){
+ try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
+  if(!/^[0-9a-f]{10}$/.test(v)||v===BUILD||u.searchParams.get('v')===v)return;
+  if(st.run||document.getElementById('crop')||Date.now()-picking<3e5||mode!=='hi'||A&&A.n||!first&&!['home','league','me','run','map','today'].includes(st.view)||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
+  u.searchParams.set('v',v);location.replace(u)}catch(e){}}
+fresher(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 if(ses)enter().catch(e=>note('Serverlə əlaqə yoxdur ('+e.message+')'));else gate();
 </script>
 </body>
