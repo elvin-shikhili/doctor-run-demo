@@ -1862,11 +1862,11 @@ async function smallFace(src){
  for(let q=.84;q>.2;q-=.12){const u=c.toDataURL('image/jpeg',q);if(u.length<=55000)return u}
  throw new Error('şəkil böyükdür')}
 // plain functions: the profile page may be drawn before this part of the script has run
-function avNote(){const a=st.avatar&&st.avs===undefined;return `<small class="mute">${!st.avatar?tr(['Şəkli klub üzvləri də görəcək.','Club members will see the photo too.','Фото увидят и участники клуба.']):a?tr(['Bu şəkli hələ yalnız siz görürsünüz.','Only you see this photo for now.','Пока это фото видите только вы.']):st.avs==='new'?tr(['Şəkil klub üzvlərinə göndərilir…','Sending the photo to the club…','Фото отправляется в клуб…']):tr(['✓ Klub üzvləri bu şəkli görür.','✓ Club members see this photo.','✓ Участники клуба видят это фото.'])}</small>${a?`<button type="button" class="btn alt" data-x="face">${tr(['Klub üzvlərinə göstər','Show to club members','Показать участникам клуба'])}</button>`:''}`};
-function avAsk(){return st.avatar&&st.avs===undefined&&!st.avno?`<div class="card" id="avask"><b>${tr(['Profil şəklinizi klub da görsün?','Let the club see your photo?','Показать ваше фото клубу?'])}</b><p class="mute">${tr(['İndi onu yalnız siz görürsünüz.','Only you see it now.','Сейчас его видите только вы.'])}</p><button type="button" class="btn" data-x="face">${tr(['Klub üzvlərinə göstər','Show to club members','Показать участникам клуба'])}</button><button type="button" class="btn alt" data-x="noface">${tr(['Yalnız məndə qalsın','Keep it to myself','Оставить только у меня'])}</button></div>`:''}
+function avNote(){delete st.avnew;const a=st.avatar&&st.avs===undefined;return `<small class="mute">${!st.avatar?tr(['Şəkli klub üzvləri də görəcək.','Club members will see the photo too.','Фото увидят и участники клуба.']):a?tr(['Bu şəkli hələ yalnız siz görürsünüz.','Only you see this photo for now.','Пока это фото видите только вы.']):st.avs==='new'?tr(['Şəkil klub üzvlərinə göndərilir…','Sending the photo to the club…','Фото отправляется в клуб…']):tr(['✓ Klub üzvləri bu şəkli görür.','✓ Club members see this photo.','✓ Участники клуба видят это фото.'])}</small>${a?`<button type="button" class="btn alt" data-x="face">${tr(['Klub üzvlərinə göstər','Show to club members','Показать участникам клуба'])}</button>`:''}`};
+// told once, not asked: a photo set before sharing existed is now shown to the club
+function avAsk(){return st.avatar&&Date.now()-(st.avnew||0)<2592e5?`<button class="card link" id="avask" data-a="go:edit"><span><b>${tr(['Profil şəklinizi klub üzvləri də görür','Club members see your profile photo','Участники клуба видят ваше фото'])}</b><br><span class="mute">${tr(['Dəyişmək və ya silmək üçün toxunun.','Tap to change or remove it.','Нажмите, чтобы изменить или удалить.'])}</span></span><span aria-hidden="true">›</span></button>`:''}
 const avShow=()=>{const e=document.getElementById('avnote');if(e)e.innerHTML=avNote();if(!avAsk())document.getElementById('avask')?.remove()};
-function shareFace(){st.avs='new';save();avShow();sync()}
-function keepFace(){st.avno=1;save();avShow()}
+function shareFace(){delete st.avno;st.avs='new';save();avShow();sync()}
 async function sendFace(){
  const a=st.avatar;
  if(st.avs==='new'&&a){const b={img:await smallFace(a).catch(e=>{throw Object.assign(new Error(e.message),{status:1})}),v:Date.now()},d=await call('/rest/v1/photos?user_id=eq.'+ses.id,b,'PATCH');
@@ -1876,15 +1876,16 @@ async function sendFace(){
 }
 async function readFaces(list){
  if(!faces)await loadFaces();
- const mine=list.find(x=>x.user_id===ses.id),need=list.filter(x=>x.user_id===ses.id?typeof st.avs==='number'?x.v!==st.avs:st.avs===undefined&&!st.avatar:!faces[x.user_id]||faces[x.user_id].v!==x.v).map(x=>x.user_id);
+ const mine=list.find(x=>x.user_id===ses.id),need=list.filter(x=>x.user_id===ses.id?typeof st.avs==='number'?x.v!==st.avs:st.avs===undefined&&!(st.avatar&&st.avno):!faces[x.user_id]||faces[x.user_id].v!==x.v).map(x=>x.user_id);
  let ch=false;
  // the photo was removed on another phone: this one keeps its copy, but no longer says that the club sees it
  if(!mine&&typeof st.avs==='number'){delete st.avs;st.avno=1;save();avShow()}
+ if(!mine&&st.avs===undefined&&st.avatar&&!st.avno){st.avs='new';st.avnew=Date.now();save();again=true}
  for(const id in faces)if(!list.some(x=>x.user_id===id)){delete faces[id];ch=true}
  for(let i=0;i<need.length;i+=40)for(const x of await call('/rest/v1/photos?select=user_id,img,v&user_id=in.('+need.slice(i,i+40).join()+')')){
   if(!JPG.test(x.img))continue;
   if(x.user_id!==ses.id){faces[x.user_id]={v:x.v,img:x.img};ch=true}
-  else if(typeof st.avs==='number'||st.avs===undefined&&!st.avatar){st.avatar=x.img;st.avs=x.v;delete st.avc;keepPhoto('avsrc',null);save()}
+  else if(typeof st.avs==='number'||st.avs===undefined&&!(st.avatar&&st.avno)){st.avatar=x.img;st.avs=x.v;delete st.avc;keepPhoto('avsrc',null);save()}
  }
  if(ch)keepPhoto('faces',faces);
 }
@@ -2076,7 +2077,7 @@ function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yer
  return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.avs;delete st.avno;delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -2094,11 +2095,11 @@ async function delMe(){
  if(!confirm('Hesabınız və serverdəki bütün qaçışlarınız həmişəlik silinəcək. Davam edilsin?'))return;
  try{await call('/rest/v1/rpc/delete_me',{});logout()}catch(e){note('Silinmədi: '+e.message)}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro,name:setName,face:shareFace,noface:keepFace})[b.dataset.x](b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro,name:setName,face:shareFace})[b.dataset.x](b)});
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='cfea679a51';
+const BUILD='98237ece47';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
