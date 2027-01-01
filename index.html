@@ -131,6 +131,8 @@ header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px
 #party{position:fixed;inset:0;z-index:2000;background:rgba(10,10,10,.93);color:#fff;display:flex;align-items:center;justify-content:center;perspective:700px}#party canvas{position:absolute;inset:0}.pbox{position:relative;text-align:center;padding:20px;width:min(340px,90vw)}.pbox h2{color:#fff}.pbox .btn{width:100%;margin-top:8px}.pbox .btn.alt{background:#fff;color:#161616}
 .coin svg{height:200px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6));animation:coin 2.4s ease-in-out infinite}@keyframes coin{0%{transform:rotateY(-35deg) scale(.96)}50%{transform:rotateY(35deg) scale(1.06)}100%{transform:rotateY(-35deg) scale(.96)}}
 .warm{text-align:center}.warm svg{width:100%;height:min(42vh,320px)}
+.adm{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;color:var(--ink)}.adm svg{width:58px;height:46px;border-radius:8px;background:#eee}.adm span{margin-left:auto;display:grid;text-align:right}.adm b{font:700 22px/1 var(--disp)}.adm small{font-size:10px;color:var(--mute)}
+.facebtn{display:block;text-align:center;box-sizing:border-box;cursor:pointer}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Kaushan+Script&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
@@ -525,18 +527,22 @@ function figSvg(i,f){
  const p=pose(i,f),n=p.neck,sl=[n[0]-17,n[1]+7],sr=[n[0]+17,n[1]+7],hl=[p.hip[0]-10,p.hip[1]],hr=[p.hip[0]+10,p.hip[1]];
  const ln=(pts,c,w)=>`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const shoe=q=>`<ellipse cx="${q[0]}" cy="${q[1]+5}" rx="12" ry="7" fill="#d92c34"/>`,skin='#d9a179';
- return `<ellipse cx="100" cy="232" rx="56" ry="6" fill="#000" opacity=".12"/>${ln([hl,p.lk,p.lf],skin,13)}${ln([hr,p.rk,p.rf],skin,13)}${ln([hl,[hl[0]+(p.lk[0]-hl[0])*.5,hl[1]+(p.lk[1]-hl[1])*.5]],'#161616',17)}${ln([hr,[hr[0]+(p.rk[0]-hr[0])*.5,hr[1]+(p.rk[1]-hr[1])*.5]],'#161616',17)}${shoe(p.lf)}${shoe(p.rf)}<path d="M${sl}L${sr}L${hr[0]+3},${hr[1]}L${hl[0]-3},${hl[1]}Z" fill="#d92c34" stroke="#d92c34" stroke-width="12" stroke-linejoin="round"/>${ln([sl,p.le,p.lh],skin,10)}${ln([sr,p.re,p.rh],skin,10)}<circle cx="${n[0]}" cy="${n[1]-22}" r="17" fill="${skin}"/><path d="M${n[0]-18},${n[1]-22}a18,18 0 0 1 36,0q-18,-10 -36,0z" fill="#3b2618"/>`}
+ return `<ellipse cx="100" cy="232" rx="56" ry="6" fill="#000" opacity=".12"/>${ln([hl,p.lk,p.lf],skin,13)}${ln([hr,p.rk,p.rf],skin,13)}${ln([hl,[hl[0]+(p.lk[0]-hl[0])*.5,hl[1]+(p.lk[1]-hl[1])*.5]],'#161616',17)}${ln([hr,[hr[0]+(p.rk[0]-hr[0])*.5,hr[1]+(p.rk[1]-hr[1])*.5]],'#161616',17)}${shoe(p.lf)}${shoe(p.rf)}<path d="M${sl}L${sr}L${hr[0]+3},${hr[1]}L${hl[0]-3},${hl[1]}Z" fill="#d92c34" stroke="#d92c34" stroke-width="12" stroke-linejoin="round"/>${ln([sl,p.le,p.lh],skin,10)}${ln([sr,p.re,p.rh],skin,10)}`}
+const headXY=(i,f)=>{const n=pose(i,f).neck;return `translate(${n[0].toFixed(1)},${(n[1]-24).toFixed(1)})`};
+const headSvg=()=>st.face?`<clipPath id="fclip"><circle r="23"/></clipPath><image href="${st.face}" x="-23" y="-23" width="46" height="46" clip-path="url(#fclip)"/><circle r="23" fill="none" stroke="#d92c34" stroke-width="2.5"/>`:`<circle cy="2" r="17" fill="#d9a179"/><path d="M-18,2a18,18 0 0 1 36,0q-18,-10 -36,0z" fill="#3b2618"/>`;
+const figure3=(i,f)=>`<g id="wb">${figSvg(i,f)}</g><g id="wh" transform="${headXY(i,f)}">${headSvg()}</g>`;
+function setFace(file){const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)*.25,m,m,0,0,200,200);st.face=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);draw()};img.src=url}
 function warmStart(i){warm={i,t0:performance.now()};requestAnimationFrame(warmTick)}
 function warmTick(at){
  if(st.view!=='warm'||!warm||warm.done)return;
  const el=document.getElementById('wfig');if(!el)return;
  const sec=Math.max(0,(at-warm.t0)/1000);
  if(sec>=WSEC){if(warm.i<WU.length-1){warm={i:warm.i+1,t0:at};draw()}else{warm.done=true;draw();return}}
- else{el.innerHTML=figSvg(warm.i,sec/WU[warm.i][1]%1);document.getElementById('wsec').textContent=Math.ceil(WSEC-sec)+' s'}
+ else{const ph=sec/WU[warm.i][1]%1;document.getElementById('wb').innerHTML=figSvg(warm.i,ph);document.getElementById('wh').setAttribute('transform',headXY(warm.i,ph));document.getElementById('wsec').textContent=Math.ceil(WSEC-sec)+' s'}
  requestAnimationFrame(warmTick)}
 const warmView=()=>{
  if(!warm||warm.done)return `<h2>${tr(['İsinmə bitdi 💪','Warm-up done 💪','Разминка окончена 💪'])}</h2><button class="go" data-a="start">${t('start')}</button>${btn('warm',tr(['Yenidən isin','Warm up again','Размяться ещё раз']),'alt')}${btn('go:run',t('back'),'alt')}`;
- return `<h2>${tr(['İsinmə','Warm-up','Разминка'])} <small class="mute">${warm.i+1} / ${WU.length}</small></h2><div class="card warm"><svg id="wfig" viewBox="0 0 200 240" role="img" aria-label="${tr(WU[warm.i][0])}">${figSvg(warm.i,0)}</svg><b>${tr(WU[warm.i][0])}</b><div class="big" id="wsec">${WSEC} s</div></div>${btn('wnext',tr(['Növbəti hərəkət','Next move','Следующее упражнение']))}${btn('go:run',t('back'),'alt')}<p class="mute">${tr(['Ağrı hiss etsəniz, dayanın.','Stop if anything hurts.','Если больно, остановитесь.'])}</p>`};
+ return `<h2>${tr(['İsinmə','Warm-up','Разминка'])} <small class="mute">${warm.i+1} / ${WU.length}</small></h2><div class="card warm"><svg id="wfig" viewBox="0 0 200 240" role="img" aria-label="${tr(WU[warm.i][0])}">${figure3(warm.i,0)}</svg><b>${tr(WU[warm.i][0])}</b><div class="big" id="wsec">${WSEC} s</div></div><label class="btn alt facebtn">${tr(['📷 Fiqura öz üzünü qoy','📷 Put your face on the figure','📷 Добавить своё лицо'])}<input id="face" type="file" accept="image/*" hidden></label>${st.face?btn('noface',tr(['Üzü sil','Remove face','Убрать лицо']),'alt'):''}${btn('wnext',tr(['Növbəti hərəkət','Next move','Следующее упражнение']))}${btn('go:run',t('back'),'alt')}<p class="mute">${tr(['Ağrı hiss etsəniz, dayanın.','Stop if anything hurts.','Если больно, остановитесь.'])}</p>`};
 // ---- month, streak, league, meetups
 const loc=()=>({az:'az-AZ',en:'en-GB',ru:'ru-RU'})[st.lang];
 const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -810,9 +816,9 @@ map:()=>{
 home:()=>{
  const f=feed(),ev=events()[0],km=monthKm(),live2=st.run&&st.run.state!=='done',posts=f.map(post);
  posts.splice(2,0,`<button class="card link" data-a="go:body"><span><b>${t('body')}</b><br><span class="mute">${t('bodysub')}</span></span><b class="r">›</b></button>`);
- posts.splice(5,0,`<h2>${t('events')}</h2>${evCard(ev)}`);
  return `${live2?`<button class="card link liveb" data-a="go:run"><b>${t('goingon')}</b><b>›</b></button>`:''}
 <button class="strip" data-a="go:today"><span><b>${km.toFixed(1)}</b> / ${st.goal} km</span><i><u style="width:${Math.min(100,km/st.goal*100)}%"></u></i><span><b>${streak()}</b> ${t('daysrow')} ›</span></button>
+${KEY==='drg-demo'&&ev?`<h2 class="soon">${t('events')}</h2>${evCard(ev)}${btn('go:events',t('allevents'),'alt')}`:''}
 ${shopCard()}
 ${adCard()}
 <div class="tops" aria-label="${t('top')}">${monthRows().map((x,i)=>`<button data-a="league:month" class="${x.me?'me':''}"><span class="ring${i<3?' gold':''}">${x.n.replace('Dr. ','').slice(0,1).toUpperCase()}<em>${i+1}</em></span>${x.n}<small>${x.km.toFixed(0)} km</small></button>`).join('')}</div>
@@ -898,7 +904,7 @@ function kitShow(v,dir){ // turns the shirt without redrawing the page, so typin
 const kitStep=d=>{const T=turns();kitShow(T[(T.indexOf(st.shop.v)+d+T.length)%T.length],d)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const shopCard=()=>`<button class="card shopc" data-a="go:shop">${kitSvg('b',kitName()||t('kph'))}<span><b>${t('shirt')}</b><br><span class="mute">${t('shopsub')}</span></span><span class="price">${PRICE}<small> AZN</small></span></button>`;
-const adCard=()=>`<button class="card adc" data-a="kad"><i><svg viewBox="213 556 182 244" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kmf"/></svg></i><span><span class="mute tag">${t('ad')}</span><span class="brand">adidas</span><span>${t('adt')}</span><u>${t('adb')} ›</u><span class="mute tag">${t('adn')}</span></span></button>`;
+const adCard=()=>`<button class="card adm" data-a="kad" aria-label="${t('ad')}: adidas">${[GEAR[2],GEAR[0],GEAR[1]].map(g=>`<svg style="${gearVars()}" viewBox="${g[2]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kmf"/></svg>`).join('')}<span><b>adidas</b><small>${t('ad')}</small></span></button>`;
 const gear=()=>{const w=st.shop.who==='woman';return GEAR.map(([k,p,m,f,c,n])=>`<div class="gp"><div class="row"><b>${t('g'+k)}</b><span class="gpr">${p.toFixed(2)} AZN</span></div><div class="gv">${n.map((x,i)=>`<button data-a="kg:${k}-${i}" aria-pressed="${st.shop.who!=='shirt'&&picked(k)===i}"><svg style="${gearVars({[k]:i})}" viewBox="${w?f:m}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#k${w?'w':'m'}f"/></svg>${t('c'+x)}</button>`).join('')}</div></div>`).join('')+`<p class="mute">${t('gdemo')} · ${t('adn')}</p>`};
 const orderInfo=o=>`${esc(o.name||t('knoname'))} · ${o.size} · ${o.qty} × ${PRICE} · ${t(o.del)}`;
 V.shop=()=>{
@@ -965,6 +971,7 @@ document.addEventListener('click',e=>{
  else if(a==='warm'){st.view='warm';warmStart(0);scrollTo(0,0)}
  else if(a==='wnext'){if(warm.i<WU.length-1)warmStart(warm.i+1);else warm.done=true}
  else if(a==='lv'){const l=LV.find(l=>l[0]===+v);if(st.won&&st.won[v])party(l,false);else if(KEY==='drg-demo')party(l,true);return}
+ else if(a==='noface')delete st.face;
  else if(a==='leader'){st.leader=!st.leader}
  else if(a==='join'){if(st.joined[v])delete st.joined[v];else st.joined[v]=1}
  else if(a==='delev')st.myev=st.myev.filter(e=>e.at!==+v);
@@ -1020,7 +1027,7 @@ document.addEventListener('click',e=>{
  else if(a==='rej'){if(v==='res')st.res=null;else st.doc=null}
  draw();
 });
-document.addEventListener('change',e=>{const id=e.target.id;if(id==='photo'||id==='cam'){if(e.target.files[0])addPhoto(e.target.files[0])}else if(id==='cap')readCap();else if(id==='fc'||id==='fs'){st[id]=e.target.value;draw()}else if(['name','cty','spec','hosp'].includes(id))readProfile()});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='face'){if(e.target.files[0])setFace(e.target.files[0]);return}if(id==='photo'||id==='cam'){if(e.target.files[0])addPhoto(e.target.files[0])}else if(id==='cap')readCap();else if(id==='fc'||id==='fs'){st[id]=e.target.value;draw()}else if(['name','cty','spec','hosp'].includes(id))readProfile()});
 let tapped={};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[role=button]:not(button)'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 st.runs.forEach((x,i)=>{if(x.fill&&!x.splits)sampleTrack(x,i)});
