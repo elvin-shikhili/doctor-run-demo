@@ -133,6 +133,7 @@ header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px
 .warm{text-align:center}.warm svg{width:100%;height:min(42vh,320px)}
 .adm{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;color:var(--ink)}.adm svg{width:58px;height:46px;border-radius:8px;background:#eee}.adm span{margin-left:auto;display:grid;text-align:right}.adm b{font:700 22px/1 var(--disp)}.adm small{font-size:10px;color:var(--mute)}
 .facebtn{display:block;text-align:center;box-sizing:border-box;cursor:pointer}
+.mdl{display:flex;gap:8px;margin-bottom:10px}.mdl button{flex:1;padding:9px;border-radius:12px;border:2px solid var(--mute);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.mdl button[aria-pressed=true]{border-color:#d92c34;background:#d92c34;color:#fff}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Kaushan+Script&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
@@ -523,13 +524,30 @@ function pose(i,f){
  if(i===4){const q=s*.75;rk=[112+40*Math.sin(q),138+40*Math.cos(q)];rf=[112+80*Math.sin(q),138+80*Math.cos(q)];le=[64,90];lh=[34,94]}
  if(i===5){const d=(1-Math.cos(a))*17;hip=[100,138+d];neck=[100,78+d];lk=[80-d*.5,178+d*.3];rk=[120+d*.5,178+d*.3];le=[76,104+d*.4];lh=[92-d*.2,98+d];re=[124,104+d*.4];rh=[108+d*.2,98+d]}
  return {hip,neck,lk,lf,rk,rf,le,lh,re,rh}}
+const isM=()=>st.model==='m';
 function figSvg(i,f){
- const p=pose(i,f),n=p.neck,sl=[n[0]-17,n[1]+7],sr=[n[0]+17,n[1]+7],hl=[p.hip[0]-10,p.hip[1]],hr=[p.hip[0]+10,p.hip[1]];
- const ln=(pts,c,w)=>`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const shoe=q=>`<ellipse cx="${q[0]}" cy="${q[1]+5}" rx="12" ry="7" fill="#d92c34"/>`,skin='#d9a179';
- return `<ellipse cx="100" cy="232" rx="56" ry="6" fill="#000" opacity=".12"/>${ln([hl,p.lk,p.lf],skin,13)}${ln([hr,p.rk,p.rf],skin,13)}${ln([hl,[hl[0]+(p.lk[0]-hl[0])*.5,hl[1]+(p.lk[1]-hl[1])*.5]],'#161616',17)}${ln([hr,[hr[0]+(p.rk[0]-hr[0])*.5,hr[1]+(p.rk[1]-hr[1])*.5]],'#161616',17)}${shoe(p.lf)}${shoe(p.rf)}<path d="M${sl}L${sr}L${hr[0]+3},${hr[1]}L${hl[0]-3},${hl[1]}Z" fill="#d92c34" stroke="#d92c34" stroke-width="12" stroke-linejoin="round"/>${ln([sl,p.le,p.lh],skin,10)}${ln([sr,p.re,p.rh],skin,10)}`}
+ const p=pose(i,f),n=p.neck,M=isM(),sw=M?20:14,ww=M?15:9,hw=M?11:15;
+ const sl=[n[0]-sw,n[1]+8],sr=[n[0]+sw,n[1]+8],hl=[p.hip[0]-(M?9:10),p.hip[1]],hr=[p.hip[0]+(M?9:10),p.hip[1]];
+ const skin=M?'#c98e66':'#e0aa84',far=M?'#b57c57':'#cd9772',hair=M?'#241a14':'#4a2c1a',top=M?'#b8232b':'#d92c34',leg='#1d1f24';
+ const N=v=>v.toFixed(1),mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const seg=(a,b,r1,r2,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,x=-dy/L,y=dx/L;return `<path d="M${N(a[0]+x*r1)},${N(a[1]+y*r1)}L${N(b[0]+x*r2)},${N(b[1]+y*r2)}L${N(b[0]-x*r2)},${N(b[1]-y*r2)}L${N(a[0]-x*r1)},${N(a[1]-y*r1)}Z" fill="${c}"/><circle cx="${N(a[0])}" cy="${N(a[1])}" r="${r1}" fill="${c}"/><circle cx="${N(b[0])}" cy="${N(b[1])}" r="${r2}" fill="${c}"/>`};
+ const legg=(h,k,ft)=>{const t=M?9.5:10,kn=M?6.5:6,an=M?4.5:3.8;
+  let o=seg(h,k,t,kn,skin)+seg(k,ft,kn,an,skin);
+  o+=M?seg(h,mix(h,k,.68),t+1,kn+2,leg):seg(h,k,t+.4,kn+.4,leg)+seg(k,mix(k,ft,.82),kn+.4,an+.6,leg);
+  return o+`<g transform="translate(${N(ft[0])},${N(ft[1])})"><path d="M-9,8q0,-11 9,-11q9,0 9,11z" fill="#f4f4f4" stroke="#9a9a9a"/><path d="M-10,8h20v3q-10,3 -20,0z" fill="${top}"/></g>`};
+ const arm=(s,e,h)=>seg(s,e,M?7:5.4,M?5:3.8,skin)+seg(e,h,M?5:3.8,M?3.4:2.7,skin)+`<circle cx="${N(h[0])}" cy="${N(h[1])}" r="${M?5:4.2}" fill="${skin}"/>`+seg(s,mix(s,e,M?.55:.28),M?8:6,M?6.4:5,top);
+ const sway=Math.sin(f*6.283)*5,hx=n[0],hy=n[1]-24;
+ const back=M?'':`<path d="M${hx+8},${hy-14}q22,4 ${17+sway*.4},26q-2,14 ${sway},22q-14,-6 -14,-22q0,-12 -10,-16z" fill="${hair}"/>`;
+ const y0=n[1]+1,yw=mix([n[0],n[1]],p.hip,.66),yh=p.hip[1]+2;
+ const torso=`<path d="M${N(sl[0])},${N(sl[1]-4)}Q${N(n[0])},${N(y0-5)} ${N(sr[0])},${N(sr[1]-4)}Q${N(sr[0]+4)},${N(sr[1]+3)} ${N(sr[0]-1)},${N(sr[1]+13)}Q${N(yw[0]+ww-(M?0:1))},${N(yw[1]-6)} ${N(yw[0]+ww)},${N(yw[1])}L${N(p.hip[0]+hw+4)},${N(yh)}L${N(p.hip[0]-hw-4)},${N(yh)}L${N(yw[0]-ww)},${N(yw[1])}Q${N(yw[0]-ww+1)},${N(yw[1]-6)} ${N(sl[0]+1)},${N(sl[1]+13)}Q${N(sl[0]-4)},${N(sl[1]+3)} ${N(sl[0])},${N(sl[1]-4)}Z" fill="${top}"/>`;
+ const hips=`<path d="M${N(p.hip[0]-hw-4)},${N(yh-4)}h${(hw+4)*2}q1,9 -4,13l-${hw},3l-${hw},-3q-5,-4 -4,-13z" fill="${leg}"/>`;
+ return `<ellipse cx="100" cy="232" rx="56" ry="6" fill="#000" opacity=".12"/>${back}${legg(hl,p.lk,p.lf)}${legg(hr,p.rk,p.rf)}${seg([hx,hy+8],[n[0],n[1]+4],M?7:5,M?8:5.5,far)}${hips}${torso}${arm(sl,p.le,p.lh)}${arm(sr,p.re,p.rh)}`}
 const headXY=(i,f)=>{const n=pose(i,f).neck;return `translate(${n[0].toFixed(1)},${(n[1]-24).toFixed(1)})`};
-const headSvg=()=>st.face?`<clipPath id="fclip"><circle r="23"/></clipPath><image href="${st.face}" x="-23" y="-23" width="46" height="46" clip-path="url(#fclip)"/><circle r="23" fill="none" stroke="#d92c34" stroke-width="2.5"/>`:`<circle cy="2" r="17" fill="#d9a179"/><path d="M-18,2a18,18 0 0 1 36,0q-18,-10 -36,0z" fill="#3b2618"/>`;
+const headSvg=()=>{if(st.face)return `<clipPath id="fclip"><circle r="23"/></clipPath><image href="${st.face}" x="-23" y="-23" width="46" height="46" clip-path="url(#fclip)"/><circle r="23" fill="none" stroke="#d92c34" stroke-width="2.5"/>`;
+ const M=isM(),skin=M?'#c98e66':'#e0aa84',hair=M?'#241a14':'#4a2c1a';
+ const face=M?`<path d="M-14,-4q0,-14 14,-14q14,0 14,14v5q-1,13 -14,17q-13,-4 -14,-17z" fill="${skin}"/><path d="M-13,6q1,11 13,14q12,-3 13,-14q-5,8 -13,8q-8,0 -13,-8z" fill="${hair}" opacity=".35"/>`:`<path d="M-13,-3q0,-14 13,-14q13,0 13,14q0,14 -13,20q-13,-6 -13,-20z" fill="${skin}"/>`;
+ const top=M?`<path d="M-15,-2q-3,-20 15,-20q19,0 15,20q-2,-9 -6,-11q-9,3 -20,0q-3,3 -4,11z" fill="${hair}"/>`:`<path d="M-15,6q-5,-28 15,-28q21,0 15,28q-2,-14 -5,-18q-10,9 -22,8q-2,3 -3,10z" fill="${hair}"/>`;
+ return `${face}<g fill="#2a1c14"><circle cx="-5.5" cy="0" r="1.7"/><circle cx="5.5" cy="0" r="1.7"/></g><path d="M-9,-4.5q3.500,-2 7,0M2,-4.500q3.500,-2 7,0" fill="none" stroke="${hair}" stroke-width="${M?1.800:1.100}" stroke-linecap="round"/><path d="M-4.500,8.500q4.500,3.500 9,0" fill="none" stroke="${M?'#7a3b30':'#b8434a'}" stroke-width="${M?1.500:2}" stroke-linecap="round"/>${top}`};
 const figure3=(i,f)=>`<g id="wb">${figSvg(i,f)}</g><g id="wh" transform="${headXY(i,f)}">${headSvg()}</g>`;
 function setFace(file){const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)*.25,m,m,0,0,200,200);st.face=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);draw()};img.src=url}
 function warmStart(i){warm={i,t0:performance.now()};requestAnimationFrame(warmTick)}
@@ -542,7 +560,7 @@ function warmTick(at){
  requestAnimationFrame(warmTick)}
 const warmView=()=>{
  if(!warm||warm.done)return `<h2>${tr(['İsinmə bitdi 💪','Warm-up done 💪','Разминка окончена 💪'])}</h2><button class="go" data-a="start">${t('start')}</button>${btn('warm',tr(['Yenidən isin','Warm up again','Размяться ещё раз']),'alt')}${btn('go:run',t('back'),'alt')}`;
- return `<h2>${tr(['İsinmə','Warm-up','Разминка'])} <small class="mute">${warm.i+1} / ${WU.length}</small></h2><div class="card warm"><svg id="wfig" viewBox="0 0 200 240" role="img" aria-label="${tr(WU[warm.i][0])}">${figure3(warm.i,0)}</svg><b>${tr(WU[warm.i][0])}</b><div class="big" id="wsec">${WSEC} s</div></div><label class="btn alt facebtn">${tr(['📷 Fiqura öz üzünü qoy','📷 Put your face on the figure','📷 Добавить своё лицо'])}<input id="face" type="file" accept="image/*" hidden></label>${st.face?btn('noface',tr(['Üzü sil','Remove face','Убрать лицо']),'alt'):''}${btn('wnext',tr(['Növbəti hərəkət','Next move','Следующее упражнение']))}${btn('go:run',t('back'),'alt')}<p class="mute">${tr(['Ağrı hiss etsəniz, dayanın.','Stop if anything hurts.','Если больно, остановитесь.'])}</p>`};
+ return `<h2>${tr(['İsinmə','Warm-up','Разминка'])} <small class="mute">${warm.i+1} / ${WU.length}</small></h2><div class="mdl">${['f','m'].map(k=>`<button data-a="model:${k}" aria-pressed="${(st.model||'f')===k}">${k==='f'?tr(['👩 Qadın','👩 Woman','👩 Женщина']):tr(['👨 Kişi','👨 Man','👨 Мужчина'])}</button>`).join('')}</div><div class="card warm"><svg id="wfig" viewBox="0 0 200 240" role="img" aria-label="${tr(WU[warm.i][0])}">${figure3(warm.i,0)}</svg><b>${tr(WU[warm.i][0])}</b><div class="big" id="wsec">${WSEC} s</div></div><label class="btn alt facebtn">${tr(['📷 Fiqura öz üzünü qoy','📷 Put your face on the figure','📷 Добавить своё лицо'])}<input id="face" type="file" accept="image/*" hidden></label>${st.face?btn('noface',tr(['Üzü sil','Remove face','Убрать лицо']),'alt'):''}${btn('wnext',tr(['Növbəti hərəkət','Next move','Следующее упражнение']))}${btn('go:run',t('back'),'alt')}<p class="mute">${tr(['Ağrı hiss etsəniz, dayanın.','Stop if anything hurts.','Если больно, остановитесь.'])}</p>`};
 // ---- month, streak, league, meetups
 const loc=()=>({az:'az-AZ',en:'en-GB',ru:'ru-RU'})[st.lang];
 const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -971,6 +989,7 @@ document.addEventListener('click',e=>{
  else if(a==='warm'){st.view='warm';warmStart(0);scrollTo(0,0)}
  else if(a==='wnext'){if(warm.i<WU.length-1)warmStart(warm.i+1);else warm.done=true}
  else if(a==='lv'){const l=LV.find(l=>l[0]===+v);if(st.won&&st.won[v])party(l,false);else if(KEY==='drg-demo')party(l,true);return}
+ else if(a==='model'){st.model=v}
  else if(a==='noface')delete st.face;
  else if(a==='leader'){st.leader=!st.leader}
  else if(a==='join'){if(st.joined[v])delete st.joined[v];else st.joined[v]=1}
