@@ -412,7 +412,7 @@ const WHO={14:'Dr. Emre',27:'Dr. Murad',31:'Dr. Anna',8:'Dr. Aysel',19:'Dr. Omar
 const HOSP={A:['Klinika Alfa','Alfa Clinic','Клиника Альфа'],B:['Klinika Beta','Beta Clinic','Клиника Бета'],C:['Klinika Qamma','Gamma Clinic','Клиника Гамма'],U:['Tibb tələbələri','Medical students','Студенты-медики']};
 const HS={A:[24,612],B:[9,261],C:[41,870],U:[56,1288]}; // sample: members, km this month
 const MONTH=[];
-const KEY='drg-test';const REAL=[],RX={};
+const KEY='drg-test';const REAL=[],RX={},FACE=Object.create(null);
 let st={lang:'az',view:'home',owner:'',dist:10,rdist:10,tab:'solo',fc:'',fs:'',role:'doctor',ltab:'month',hosp:'',goal:50,shifts:{},joined:{},kudos:{},hide:false,fsort:'new',mapf:'c:Bakı',sty:'',fmt:'post',myev:[],card:0,run:null,runs:[],name:'',cty:'AZ',spec:'sport',reg:null,res:null,doc:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 let msg='';
@@ -959,7 +959,7 @@ async function editAv(){let s=PH.avsrc;const d=s?null:await dbOpen;if(d)s=await 
 function dropAv(){delete st.avatar;delete st.avc;keepPhoto('avsrc',null)}
 function cropOpen(src,at){document.getElementById('crop')?.remove();
  const el=document.createElement('div'),T=a=>tr(a);el.id='crop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',T(['Şəkli yerləşdirin','Position the photo','Расположите фото']));
- el.innerHTML=`<h2>${T(['Şəkli yerləşdirin','Position the photo','Расположите фото'])}</h2><p>${T(['Barmaqla sürüşdürün, iki barmaqla böyüdün. Dairənin içi profildə görünəcək.','Drag to move, pinch to zoom. The circle is what your profile shows.','Двигайте пальцем, двумя увеличивайте. В профиле видно то, что в круге.'])}</p>
+ el.innerHTML=`<h2>${T(['Şəkli yerləşdirin','Position the photo','Расположите фото'])}</h2><p>${T(['Barmaqla sürüşdürün, iki barmaqla böyüdün. Dairənin içi profildə görünəcək.','Drag to move, pinch to zoom. The circle is what your profile shows.','Двигайте пальцем, двумя увеличивайте. В профиле видно то, что в круге.'])} ${T(['Klub üzvləri də bu şəkli görəcək.','Club members will see this photo too.','Участники клуба тоже увидят это фото.'])}</p>
 <div class="cst"><canvas></canvas><svg viewBox="0 0 300 300" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H300V300H0zM150 2a148 148 0 1 0 0 296a148 148 0 1 0 0-296z"/><path class="ln" d="M100 0V300M200 0V300M0 100H300M0 200H300"/><circle class="ci" cx="150" cy="150" r="148"/></svg></div>
 <div class="czm"><span aria-hidden="true">−</span><input type="range" min="0" max="100" aria-label="${T(['Böyütmə','Zoom','Масштаб'])}"><span aria-hidden="true">+</span></div>
 <div class="crw"><button type="button" data-c="rot">${T(['Döndər','Rotate','Повернуть'])}</button><button type="button" data-c="new">${T(['Başqa şəkil','Another photo','Другое фото'])}</button></div>
@@ -984,7 +984,7 @@ function cropOpen(src,at){document.getElementById('crop')?.remove();
  el.onclick=e=>{const k=e.target.closest('button')?.dataset.c;e.stopPropagation();
   if(k==='no')close();else if(k==='new')pickAv();
   else if(k==='rot'){const c=document.createElement('canvas');c.width=src.height;c.height=src.width;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);src=c;p={x:1-p.y,y:p.x,z:p.z};show()}
-  else if(k==='ok'){const c=document.createElement('canvas');paint(c,400);st.avatar=c.toDataURL('image/jpeg',.86);st.avc=p;keepPhoto('avsrc',src.toDataURL('image/jpeg',.86));close();if(st.view==='edit')readProfile();const y=scrollY;draw();scrollTo(0,y)}};
+  else if(k==='ok'){const c=document.createElement('canvas');paint(c,400);st.avatar=c.toDataURL('image/jpeg',.86);st.avc=p;st.avs='new';keepPhoto('avsrc',src.toDataURL('image/jpeg',.86));close();sync();if(st.view==='edit')readProfile();const y=scrollY;draw();scrollTo(0,y)}};
  show();el.querySelector('.ok').focus({preventScroll:true})}
 const beep=(f,d=.12)=>{if(st.wmute||!wAudio)return;try{const o=wAudio.createOscillator(),g=wAudio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,wAudio.currentTime);g.gain.exponentialRampToValueAtTime(.001,wAudio.currentTime+d);o.connect(g).connect(wAudio.destination);o.start();o.stop(wAudio.currentTime+d)}catch(e){}};
 const wVoice=()=>window.speechSynthesis?speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(st.lang)):null;
@@ -1089,10 +1089,11 @@ const scene=i=>{const v=[1,2,0,1,3][i];return `<svg class="ph" viewBox="0 0 400 
 const mini=(p,c)=>p&&p.length>1?`<svg class="${c}" viewBox="0 0 320 170" aria-hidden="true">${route([p])}</svg>`:'';
 const rankOf=x=>1+monthRows().findIndex(m=>x.me?m.me:m.n===x.n);
 // own photo wherever the member appears, else the first letter. Long names take two even lines
-const face1=x=>x.me&&st.avatar?`<img class="avi" src="${st.avatar}" alt="">`:x.n.replace(/^Dr\.? /,'').slice(0,1).toUpperCase();
+const pic=x=>x.me?st.avatar:FACE[x.n];
+const face1=x=>pic(x)?`<img class="avi" src="${pic(x)}" alt="">`:x.n.replace(/^Dr\.? /,'').slice(0,1).toUpperCase();
 const nm2=(n,all)=>{const p=n.replace(/^Dr\.? /,'').split(/\s+/),two=all.some(x=>/\S\s+\S/.test(x.n.replace(/^Dr\.? /,'')));return `<span class="nm" title="${n}">${p[0]}</span>${two?`<span class="nm">${p.slice(1).join(' ')||'&nbsp;'}</span>`:''}`};
 const post=x=>{const bg=x.photo?`<img class="ph" src="${x.photo}" alt="">${mini(x.path,'mr')}`:mini(x.path,'full'),rk=rankOf(x);
- return `<article class="post"><div class="phead"><span class="av">${x.me&&st.avatar?face1(x):esc(x.n.replace('Dr. ','').slice(0,1).toUpperCase())}</span><div><b>${esc(x.n)}</b><div class="mute">${x.h?tr(HOSP[x.h])+' · ':''}${x.pl}</div></div>${rk?`<button class="rk" data-a="league:month">#${rk}</button>`:''}</div>
+ return `<article class="post"><div class="phead"><span class="av">${pic(x)?face1(x):esc(x.n.replace('Dr. ','').slice(0,1).toUpperCase())}</span><div><b>${esc(x.n)}</b><div class="mute">${x.h?tr(HOSP[x.h])+' · ':''}${x.pl}</div></div>${rk?`<button class="rk" data-a="league:month">#${rk}</button>`:''}</div>
  <div class="media" ${x.me?`data-a="det:${x.k}" role="button" tabindex="0" aria-label="${t('detail')}"`:''}>${bg}<div class="ov"><b class="okm">${(x.d/1000).toFixed(2)}<small> km</small></b><span><b>${fmt(x.s)}</b>${t('dur')}</span><span><b>${paceOf(x.s,x.d)}</b>/km</span></div></div>
  ${x.me?`<div class="pact"><button data-a="card:${x.k}">${t('share')}</button><button data-a="unpost:${x.k}">${t('unpost')}</button></div>${gotBar(st.runs[x.k].up)}`:`<div class="pact">${reactBar(x)}</div>`}
  ${x.cap?`<p><b>${esc(x.n)}</b> ${esc(x.cap)}</p>`:''}${lvChip(x)}<div class="mute">${when(x.at)}</div></article>`};
@@ -1299,7 +1300,7 @@ function mates(){
  if(!mine)return head+`<p>${tr(['Ən azı 500 m qaçın, tempinizə yaxın iştirakçılar burada görünəcək.','Run at least 500 m to see members near your pace.','Пробегите хотя бы 500 м, чтобы увидеть бегунов с вашим темпом.'])}</p></div>`;
  const near=[...new Set(REAL.map(r=>r.n))].map(n=>({n,p:avg(REAL.filter(r=>r.n===n&&r.d>=500))})).filter(x=>x.p&&Math.abs(x.p-mine)<=45).sort((a,b)=>Math.abs(a.p-mine)-Math.abs(b.p-mine)).slice(0,3);
  return head+`<div class="mute">${ran?tr(['Orta tempiniz','Your average pace','Ваш средний темп']):tr(['Qeydiyyatda seçdiyiniz temp','The pace you chose at sign-up','Темп, выбранный при регистрации'])}: <b>${mmss(mine)} /km</b></div>
- ${near.length?`<ol class="mates">${near.map(x=>`<li><span class="av">${x.n.slice(0,1)}</span><span><b>${x.n}</b><div class="mute">${mmss(x.p)} /km</div></span></li>`).join('')}</ol>`:`<p>${tr(['Bu tempə yaxın iştirakçı hələ yoxdur.','Nobody close to this pace yet.','Пока никого с таким темпом.'])}</p>`}</div>`}
+ ${near.length?`<ol class="mates">${near.map(x=>`<li><span class="av">${face1(x)}</span><span><b>${x.n}</b><div class="mute">${mmss(x.p)} /km</div></span></li>`).join('')}</ol>`:`<p>${tr(['Bu tempə yaxın iştirakçı hələ yoxdur.','Nobody close to this pace yet.','Пока никого с таким темпом.'])}</p>`}</div>`}
 
 // ---- weather before a run (Open-Meteo, no key). Baku unless the runner asks for their own spot, and then rounded to about 10 km
 let wx=null,wxBusy=false,wxAt=[40.4,49.9],wxMine=false;
@@ -1370,7 +1371,7 @@ map:()=>{
  <div class="dz mapdz">${chip('all',t('all'))}${has?chip('me',t('you')):''}${cs.map(c=>chip('c:'+c,`${tr(CITY[c])} · ${l.filter(x=>x.city===c).length}`)).join('')}</div>
  <div class="mapbox bigmap" id="mapbox"><svg class="route" viewBox="0 0 340 360" id="rmap" aria-hidden="true"></svg></div>
  ${btn('locate',t('findme'),'dark')}${msg?`<p class="err" role="alert">${msg}</p>`:''}${has?'':`<p class="mute">${t('nomine')}</p>`}
- <div class="card"><ol>${l.map(x=>{const k=x.me?'me':'p:'+x.n;return `<li class="rank${f===k?' sel':''}" data-a="mapf:${esc(k)}" tabindex="0" role="button"><i class="${x.me?'mei':''}">${init(x.n)}</i><span><b>${esc(x.n)}</b><div class="mute">${x.place}</div></span><b>${(x.d/1000).toFixed(1)} km<div class="mute">${fmt(x.s)} · ${paceOf(x.s,x.d)}/km</div></b></li>`}).join('')}</ol></div>
+ <div class="card"><ol>${l.map(x=>{const k=x.me?'me':'p:'+x.n;return `<li class="rank${f===k?' sel':''}" data-a="mapf:${esc(k)}" tabindex="0" role="button"><i class="${x.me?'mei':''}">${pic(x)?face1(x):init(x.n)}</i><span><b>${esc(x.n)}</b><div class="mute">${x.place}</div></span><b>${(x.d/1000).toFixed(1)} km<div class="mute">${fmt(x.s)} · ${paceOf(x.s,x.d)}/km</div></b></li>`}).join('')}</ol></div>
  <p class="mute">${t('maphint')} ${t('privacy')}</p>${sw()}`},
 home:()=>{
  const f=feed(),ev=events()[0],km=monthKm(),live2=st.run&&st.run.state!=='done',posts=f.map(post);
@@ -1630,7 +1631,7 @@ function bars(){ // kilometres per day, week or month of the chosen period
 const awards=()=>{const b=badges().filter(x=>x[1]),l=LV.filter(x=>st.won&&st.won[x[0]]);return {on:b.length+l.length,all:badges().length+LV.length,last:l.slice().sort((a,b)=>st.won[b[0]]-st.won[a[0]])[0],badge:b[b.length-1]}};
 const mrow=(act,ico,name,val)=>`<button class="mrow" data-a="${act}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg><span>${name}</span><small>${val||''}</small><u aria-hidden="true">›</u></button>`;
 V.me=()=>{const h=heat(),a=awards(),nx=nextLv(),rec=records(),sk=streak(),ac=st.acts||[],last=st.runs.map((x,i)=>[x,i]).filter(x=>!x[0].short).slice(0,3);
- return `${meHead()}
+ return `${meHead()}${avAsk()}
  <section class="card pstreak"><div class="pnum"><b>${sk}</b><span>${t('daysrow')}</span></div>${weekDots()}</section>
  <section class="card"><div class="row"><b class="ct">${tr(['Son 6 ay','Last 6 months','Последние 6 месяцев'])}</b><span class="mute">${h.n} ${tr(['aktiv gün','active days','активных дней'])}</span></div>${h.svg}<div class="hleg"><span>${tr(['az','less','меньше'])}</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><span>${tr(['çox','more','больше'])}</span></div></section>
  <h2>${tr(['Statistika','Statistics','Статистика'])}</h2>${bars()}
@@ -1639,7 +1640,7 @@ V.me=()=>{const h=heat(),a=awards(),nx=nextLv(),rec=records(),sk=streak(),ac=st.
  ${ac.length?`<h2>${tr(['Digər idmanlar','Other sports','Другие виды спорта'])}</h2><div class="card alist">${actList(4)}</div>`:''}
  ${last.length?`<h2>${tr(['Son qaçışlar','Recent runs','Последние пробежки'])}</h2><div class="plast">${last.map(([x,i])=>`<button class="card" data-a="det:${i}"><svg class="route" viewBox="0 0 320 170" aria-hidden="true">${x.path&&x.path.length>1?route([x.path]):''}</svg><span><b>${(x.d/1000).toFixed(2)} km</b><small>${fmt(x.s)} · ${paceOf(x.s,x.d)} /km</small><small>${num(x.at)}${x.sim?' · '+t('simtag'):''}</small></span></button>`).join('')}</div>`:''}
  <div class="card mlist">${mrow('go:shoes','<path d="M3 17V9l4 1 5 4 8 1v3H3zM8 11l-1 2M11 13l-1 2"/>',tr(['Ayaqqabılarım','My shoes','Мои кроссовки']),`${shoeKm().toFixed(0)} / ${SHOE_MAX} km`)}${mrow('go:connect','<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 10v2l2 1"/>',tr(['Apple Watch və saatlar','Apple Watch and watches','Apple Watch и часы']),'GPX')}${mrow('go:shop','<path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3q-4 4-8 0z"/>',t('shirt'),'adidas')}${mrow('go:edit','<circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/>',tr(['Məlumatlarım və məqsəd','My details and goal','Мои данные и цель']),st.goal+' km')}</div>`};
-V.edit=()=>`<h2>${tr(['Məlumatlarım','My details','Мои данные'])}</h2><div class="avset"><button class="avbtn" data-a="${st.avatar?'editav':'pickav'}" aria-label="${st.avatar?tr(['Profil şəklini düzəlt','Adjust the profile photo','Изменить фото профиля']):tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div>${st.avatar?btn('editav',tr(['Şəkli düzəlt','Adjust photo','Изменить фото']),'alt'):''}${btn('pickav',st.avatar?tr(['Başqa şəkil','Another photo','Другое фото']):tr(['Şəkil seç','Choose a photo','Выбрать фото']),'alt')}${avMsg?`<p class="err" role="alert">${avMsg}</p>`:''}${st.avatar?btn('noavatar',tr(['Şəkli sil','Remove photo','Удалить фото']),'alt'):''}<small class="mute">${tr(['Şəkil yalnız bu telefonda qalır.','The photo stays on this phone.','Фото остаётся на этом телефоне.'])}</small></div></div>
+V.edit=()=>`<h2>${tr(['Məlumatlarım','My details','Мои данные'])}</h2><div class="avset"><button class="avbtn" data-a="${st.avatar?'editav':'pickav'}" aria-label="${st.avatar?tr(['Profil şəklini düzəlt','Adjust the profile photo','Изменить фото профиля']):tr(['Profil şəklini seç','Choose a profile photo','Выбрать фото профиля'])}">${avatar('xl')}<u><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></u></button><div>${st.avatar?btn('editav',tr(['Şəkli düzəlt','Adjust photo','Изменить фото']),'alt'):''}${btn('pickav',st.avatar?tr(['Başqa şəkil','Another photo','Другое фото']):tr(['Şəkil seç','Choose a photo','Выбрать фото']),'alt')}${avMsg?`<p class="err" role="alert">${avMsg}</p>`:''}${st.avatar?btn('noavatar',tr(['Şəkli sil','Remove photo','Удалить фото']),'alt'):''}<div id="avnote">${avNote()}</div></div></div>
 <div class="mute">${t('role')}</div><div class="seg">${['doctor','athlete','patient'].map(k=>`<button data-a="role:${k}" aria-pressed="${st.role===k}">${t(k)}</button>`).join('')}</div>
 <div class="card"><label>${t('name')}<input id="myname" value="${esc(st.name)}" maxlength="40" autocomplete="name"></label><button type="button" class="btn alt" data-x="name">Adı yadda saxla</button><p id="namemsg" role="status"></p><label hidden></label><label>${t('cty')}<select id="cty">${opts(C,st.cty)}</select></label>
 </div>${proCard()}<h2>Hesab</h2><div class="card"><button class="btn alt" data-x="out">Hesabdan çıx</button><button class="btn alt" data-x="del">Hesabımı və qaçışlarımı sil</button></div><h2>${t('goal')}</h2><div class="seg">${[25,50,100].map(k=>`<button data-a="goal:${k}" aria-pressed="${st.goal===k}">${k} km</button>`).join('')}</div>
@@ -1757,7 +1758,7 @@ document.addEventListener('click',e=>{
  else if(a==='swadd'){const d=+document.getElementById('swm').value,m=+document.getElementById('swt').value;if(d>=25&&d<=20000&&m>=1&&m<=600&&d/(m*60)<2.5){st.acts=st.acts||[];st.acts.unshift({sport:'swim',d,s:Math.round(m*60),at:Date.now(),path:[]});st.act=0;st.view='act';scrollTo(0,0)}else msg=tr(['Məsafəni və vaxtı yoxlayın.','Check the distance and time.','Проверьте дистанцию и время.'])}
  else if(a==='replay')replayOpen(v);
  else if(a==='rpclose'){st.view=rp?rp.back:'run';if(rp&&rp.fromCard)st.view='card';rp=null;scrollTo(0,0)}
- else if(a==='noavatar')dropAv();
+ else if(a==='noavatar'){dropAv();st.avs='del';sync()}
  else if(a==='pshare'){const q=totals(),x=`Doctor RUN · ${st.name||t('you')} · ${q.km.toFixed(1)} km · ${q.n} ${tr(['qaçış','runs','пробежек'])}`;if(navigator.share)navigator.share({text:x}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>{b.innerHTML='✓'}).catch(()=>{});return}
  else if(a==='wnext'){if(warm.i<wList().length-1)warmStart(warm.i+1);else warm.done=true}
  else if(a==='lv'){const l=LV.find(l=>l[0]===+v);if(st.won&&st.won[v])party(l,false);else if(KEY==='drg-demo')party(l,true);return}
@@ -1850,6 +1851,43 @@ const safePath=p=>(Array.isArray(p)?p:[]).filter(q=>Array.isArray(q)&&Number.isF
 const thin=p=>{const k=Math.ceil(p.length/600)||1;return p.filter((_,i)=>i%k===0||i===p.length-1)};
 const cityOf=p=>p.length?[['Bakı',[40.38,49.87]],['İstanbul',[41.01,28.98]],['Berlin',[52.52,13.40]]].find(c=>hav(c[1],p[0])<60000)?.[0]||'':'';
 let seen='',busy=false,again=false;
+// ---- profile photos. st.avs: 'new' = to send, 'del' = to remove, a number = the version on the server, missing = only on this phone
+const JPG=/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+={0,2}$/;
+let faces=null; // {member id: {v, img}}, kept on the phone so each photo is downloaded once
+const soon=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+async function loadFaces(){const d=await soon(dbOpen,1500);faces=d&&await soon(new Promise(r=>{const q=d.transaction('p').objectStore('p').get('faces');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}),1500)||{}}
+async function smallFace(src){
+ const m=new Image();m.src=src;await m.decode();const c=document.createElement('canvas'),k=Math.min(m.naturalWidth,m.naturalHeight);c.width=c.height=192;
+ const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#161616';g.fillRect(0,0,192,192);g.drawImage(m,(m.naturalWidth-k)/2,(m.naturalHeight-k)/2,k,k,0,0,192,192);
+ for(let q=.84;q>.2;q-=.12){const u=c.toDataURL('image/jpeg',q);if(u.length<=55000)return u}
+ throw new Error('şəkil böyükdür')}
+// plain functions: the profile page may be drawn before this part of the script has run
+function avNote(){const a=st.avatar&&st.avs===undefined;return `<small class="mute">${!st.avatar?tr(['Şəkli klub üzvləri də görəcək.','Club members will see the photo too.','Фото увидят и участники клуба.']):a?tr(['Bu şəkli hələ yalnız siz görürsünüz.','Only you see this photo for now.','Пока это фото видите только вы.']):st.avs==='new'?tr(['Şəkil klub üzvlərinə göndərilir…','Sending the photo to the club…','Фото отправляется в клуб…']):tr(['✓ Klub üzvləri bu şəkli görür.','✓ Club members see this photo.','✓ Участники клуба видят это фото.'])}</small>${a?`<button type="button" class="btn alt" data-x="face">${tr(['Klub üzvlərinə göstər','Show to club members','Показать участникам клуба'])}</button>`:''}`};
+function avAsk(){return st.avatar&&st.avs===undefined&&!st.avno?`<div class="card" id="avask"><b>${tr(['Profil şəklinizi klub da görsün?','Let the club see your photo?','Показать ваше фото клубу?'])}</b><p class="mute">${tr(['İndi onu yalnız siz görürsünüz.','Only you see it now.','Сейчас его видите только вы.'])}</p><button type="button" class="btn" data-x="face">${tr(['Klub üzvlərinə göstər','Show to club members','Показать участникам клуба'])}</button><button type="button" class="btn alt" data-x="noface">${tr(['Yalnız məndə qalsın','Keep it to myself','Оставить только у меня'])}</button></div>`:''}
+const avShow=()=>{const e=document.getElementById('avnote');if(e)e.innerHTML=avNote();if(!avAsk())document.getElementById('avask')?.remove()};
+function shareFace(){st.avs='new';save();avShow();sync()}
+function keepFace(){st.avno=1;save();avShow()}
+async function sendFace(){
+ const a=st.avatar;
+ if(st.avs==='new'&&a){const b={img:await smallFace(a).catch(e=>{throw Object.assign(new Error(e.message),{status:1})}),v:Date.now()},d=await call('/rest/v1/photos?user_id=eq.'+ses.id,b,'PATCH');
+  if(!d||!d.length)await call('/rest/v1/photos',b);
+  if(st.avs==='new'&&st.avatar===a){st.avs=b.v;save();avShow()}}
+ else if(st.avs==='del'){await call('/rest/v1/photos?user_id=eq.'+ses.id,null,'DELETE');if(st.avs==='del'){delete st.avs;save()}}
+}
+async function readFaces(list){
+ if(!faces)await loadFaces();
+ const mine=list.find(x=>x.user_id===ses.id),need=list.filter(x=>x.user_id===ses.id?typeof st.avs==='number'?x.v!==st.avs:st.avs===undefined&&!st.avatar:!faces[x.user_id]||faces[x.user_id].v!==x.v).map(x=>x.user_id);
+ let ch=false;
+ // the photo was removed on another phone: this one keeps its copy, but no longer says that the club sees it
+ if(!mine&&typeof st.avs==='number'){delete st.avs;st.avno=1;save();avShow()}
+ for(const id in faces)if(!list.some(x=>x.user_id===id)){delete faces[id];ch=true}
+ for(let i=0;i<need.length;i+=40)for(const x of await call('/rest/v1/photos?select=user_id,img,v&user_id=in.('+need.slice(i,i+40).join()+')')){
+  if(!JPG.test(x.img))continue;
+  if(x.user_id!==ses.id){faces[x.user_id]={v:x.v,img:x.img};ch=true}
+  else if(typeof st.avs==='number'||st.avs===undefined&&!st.avatar){st.avatar=x.img;st.avs=x.v;delete st.avc;keepPhoto('avsrc',null);save()}
+ }
+ if(ch)keepPhoto('faces',faces);
+}
 function note(s){const e=document.getElementById('net');if(e){e.textContent=s;e.hidden=!s}}
 async function sync(){
  if(!ses)return;if(busy){again=true;return}busy=true;
@@ -1860,14 +1898,17 @@ async function sync(){
    if(want&&!x.up){const d=await call('/rest/v1/runs',{distance_m:Math.round(x.d),duration_s:Math.max(1,x.s),track:thin(x.path||[]),started_at:new Date(x.at).toISOString()});x.up=d[0].id;save()}
    else if(!want&&x.up){await call('/rest/v1/runs?id=eq.'+x.up,null,'DELETE');delete x.up;save()}
   }
+  await sendFace().catch(e=>{if(!e.status)throw e;console.warn('photo',e.message)});
   // 2. read everyone
-  const [people,runs,claps]=await Promise.all([call('/rest/v1/profiles?select=id,name'),call('/rest/v1/runs?select=id,user_id,distance_m,duration_s,track,started_at&order=started_at.desc&limit=1000'),call('/rest/v1/reactions?select=run_id,user_id,kind&limit=1000').catch(()=>[])]);
+  const [people,runs,claps,pics]=await Promise.all([call('/rest/v1/profiles?select=id,name'),call('/rest/v1/runs?select=id,user_id,distance_m,duration_s,track,started_at&order=started_at.desc&limit=1000'),call('/rest/v1/reactions?select=run_id,user_id,kind&limit=1000').catch(()=>[]),call('/rest/v1/photos?select=user_id,v').catch(()=>null)]);
+  if(pics)await readFaces(pics).catch(()=>{});
   for(const k in RX)delete RX[k];
   for(const c of claps){const o=RX[c.run_id]||(RX[c.run_id]={}),e=o[c.kind]||(o[c.kind]={n:0,me:false});e.n++;if(c.user_id===ses.id)e.me=true}
   const names=Object.fromEntries(people.map(p=>[p.id,safeName(p.name)]));
   if(names[ses.id])st.name=names[ses.id];
   const label=id=>{const n=names[id]||'İştirakçı',same=people.filter(p=>safeName(p.name)===n).length>1;return same?n+' '+id.slice(0,3):n};
   const month=dkey(Date.now()).slice(0,7),sum={};people.forEach(p=>{if(p.id!==ses.id)sum[p.id]=0});
+  for(const k in FACE)delete FACE[k];for(const id in faces||{})if(names[id]&&id!==ses.id)FACE[label(id)]=faces[id].img;
   REAL.length=0;
   for(const r of runs){
    const at=+new Date(r.started_at),path=safePath(r.track);
@@ -1878,7 +1919,7 @@ async function sync(){
   st.runs.sort((a,b)=>b.at-a.at);
   MONTH.length=0;Object.entries(sum).forEach(([id,km])=>MONTH.push([label(id),'',km]));
   note('');
-  const sig=JSON.stringify([people,runs.map(r=>r.id),claps,st.name]);
+  const sig=JSON.stringify([people,runs.map(r=>r.id),claps,st.name,pics,st.avs]);
   if(sig!==seen&&['home','map','league','today','me'].includes(st.view)){seen=sig;const y=scrollY;draw();scrollTo(0,y)}else save();
   return true;
  }catch(e){if(!puBusy)note('Serverlə əlaqə yoxdur, yenidən cəhd ediləcək ('+e.message+')')}
@@ -1934,7 +1975,7 @@ const STEP={
  goal:['Aylıq hədəfiniz nə qədər olsun?','Ana səhifədə irəliləyişi göstərəcəyik. Sonra dəyişə bilərsiniz.',()=>list('goal'),()=>A.goal,1],
  perm:['İcazələri əvvəlcədən danışaq','Nəyə görə lazım olduğunu deyirik, siz seçirsiniz. Hamısını sonra da aça bilərsiniz.',()=>`<div class="gperm">${perm('loc','pin','Yerləşmə','Lazımdır','Qaçış vaxtı yolunuzu, məsafəni və tempi ölçmək üçün. Açanda telefon da sizdən soruşacaq.',A.loc==='on'||A.loc==='weak',{weak:'İndi yeriniz tapılmadı. Telefonda yerləşmə xidmətinin açıq olduğunu yoxlayın.',ask:'Telefonun sualına cavab verin…',on:'İcazə verildi.',no:'Telefon icazə vermədi. Qaçış ölçülməyəcək; icazəni telefonun ayarlarından aça bilərsiniz.'}[A.loc])}${perm('ntf','bell','Bildirişlər','Hazırlanır','Alqış gələndə və birgə qaçış olanda xəbər vermək üçün. Hələ göndərmirik. Açsanız, hazır olanda sizdən icazə istəyəcəyik.',A.ntf)}</div><p class="gsm">Kamera və şəkillər yalnız siz şəkil əlavə edəndə açılır.</p>`,()=>true],
  acc:['Hesabınızı qoruyun','Yeni telefonda da bu e-poçt və şifrə ilə daxil olacaqsınız.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə (ən azı 8 simvol)','type="password" maxlength="72" autocomplete="new-password" enterkeyhint="next"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>/^\S+@\S+\.\S+$/.test(A.e.trim())&&A.p.length>7],
- code:['Son addım: dəvət kodu','Kodu sizi dəvət edən şəxs verir.',()=>fld('c','Dəvət kodu','maxlength="20" autocapitalize="characters" autocomplete="off" enterkeyhint="done"')+`<label class="gok"><input name="ok" type="checkbox" ${A.ok?'checked':''}><span>Razıyam: adım, e-poçtum və paylaşdığım qaçışlar (məsafə, vaxt, marşrut) və alqışlarım serverdə saxlanılsın. Adımı və paylaşdığım qaçışları sınağın digər iştirakçıları görəcək. Marşrutun ilk və son 200 metri göndərilmir. Hesabımı istənilən vaxt silə bilərəm.</span></label>`,()=>A.c.trim()&&A.ok],
+ code:['Son addım: dəvət kodu','Kodu sizi dəvət edən şəxs verir.',()=>fld('c','Dəvət kodu','maxlength="20" autocapitalize="characters" autocomplete="off" enterkeyhint="done"')+`<label class="gok"><input name="ok" type="checkbox" ${A.ok?'checked':''}><span>Razıyam: adım, e-poçtum, profil şəklim (qoysam) və paylaşdığım qaçışlar (məsafə, vaxt, marşrut) və alqışlarım serverdə saxlanılsın. Adımı, şəklimi və paylaşdığım qaçışları sınağın digər iştirakçıları görəcək. Marşrutun ilk və son 200 metri göndərilmir. Hesabımı istənilən vaxt silə bilərəm.</span></label>`,()=>A.c.trim()&&A.ok],
  in:['Xoş gəldiniz','E-poçt və şifrənizlə daxil olun.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə','type="password" maxlength="72" autocomplete="current-password" enterkeyhint="done"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>A.e.trim()&&A.p]};
 const EXTRA=['job','city','where','pace','why','goal'],FLOW={up:['n',...EXTRA,'perm','acc','code'],join:['n','code'],in:['in'],edit:EXTRA};
 // the first 57% of that line closes into a heart: it is timed to the middle step, where it beats
@@ -2028,14 +2069,14 @@ async function finish(){
 }
 function welcome(){
  const all=MONTH.map(x=>x[0]),who=all.slice(0,4);
- document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('figdone')}</div><div class="gtxt"><h1 tabindex="-1">Hazırsınız, ${esc(safeName(A.n).split(' ')[0])}!</h1><p>${A.goal?`Bu ay hədəfiniz ${A.goal} km. İlk addım ən vacibidir.`:'İlk qaçışınızı istədiyiniz vaxt başlayın.'}</p>${who.length?`<div class="gwho"><small>Artıq klubdadır</small>${who.map(n=>`<div><span class="av">${esc(n.slice(0,1))}</span><b>${esc(n)}</b></div>`).join('')}${all.length>4?`<small>və daha ${all.length-4} nəfər</small>`:''}</div>`:''}</div><div class="gfoot"><button class="btn" data-g="run">İlk qaçışa başla</button><button class="gskip" data-g="home">Ana səhifəyə keç</button></div></div>`;
+ document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('figdone')}</div><div class="gtxt"><h1 tabindex="-1">Hazırsınız, ${esc(safeName(A.n).split(' ')[0])}!</h1><p>${A.goal?`Bu ay hədəfiniz ${A.goal} km. İlk addım ən vacibidir.`:'İlk qaçışınızı istədiyiniz vaxt başlayın.'}</p>${who.length?`<div class="gwho"><small>Artıq klubdadır</small>${who.map(n=>`<div><span class="av">${face1({n})}</span><b>${esc(n)}</b></div>`).join('')}${all.length>4?`<small>və daha ${all.length-4} nəfər</small>`:''}</div>`:''}</div><div class="gfoot"><button class="btn" data-g="run">İlk qaçışa başla</button><button class="gskip" data-g="home">Ana səhifəyə keç</button></div></div>`;
  document.querySelector('#gate h1').focus({preventScroll:true});
 }
 function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yerlər',(p.where||[]).join(', ')],['Temp',p.pace?Math.floor(p.pace/60)+':'+String(p.pace%60).padStart(2,'0')+' /km':''],['Məqsəd',(p.why||[]).join(', ')]].filter(x=>x[1]);
  return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.avs;delete st.avno;delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -2048,16 +2089,16 @@ async function setName(b){
  try{const d=await call('/rest/v1/profiles?id=eq.'+ses.id,{name:n},'PATCH');if(!d||!d.length)throw new Error('server qəbul etmədi');st.name=i.value=n;save();m.textContent='✓ Adınız dəyişdi. Hamı yeni adı görəcək.';sync()}
  catch(e){m.textContent=/fetch|network|load failed/i.test(e.message)?ERR(e.message):/permission|policy|qəbul etmədi/i.test(e.message)?'Ad dəyişmədi: server hələ buna icazə vermir.':'Ad dəyişmədi: '+e.message}
  b.disabled=false}
-function logout(){keepSes(null);try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+async function logout(){keepSes(null);await soon(Promise.all([keepPhoto('faces',null),keepPhoto('avsrc',null)]),800);try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 async function delMe(){
  if(!confirm('Hesabınız və serverdəki bütün qaçışlarınız həmişəlik silinəcək. Davam edilsin?'))return;
  try{await call('/rest/v1/rpc/delete_me',{});logout()}catch(e){note('Silinmədi: '+e.message)}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro,name:setName})[b.dataset.x](b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro,name:setName,face:shareFace,noface:keepFace})[b.dataset.x](b)});
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='6b09293394';
+const BUILD='cfea679a51';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
