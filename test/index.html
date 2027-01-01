@@ -593,7 +593,7 @@ function miles(q,d,dt){ // call every frame with the metres so far
  q.bt=(q.bt??9)+dt;q.ct=(q.ct??9)+dt;const was=q.md??d;q.md=d;
  if(d>was&&d-was<1500){if(Math.floor(d/1000)>Math.floor(was/1000)&&q.bt>.5)q.bt=0;if([10000,21000,42000].some(k=>was<k&&d>=k))q.ct=0}
  else if(d<was)q.bt=q.ct=9;
- q.up=(q.up||0)+((q.ct<2.8?1:0)-(q.up||0))*(1-Math.exp(-dt*9))}
+ q.up=(q.up||0)+((q.ct<2.8||q.win?1:0)-(q.up||0))*(1-Math.exp(-dt*9))}
 function runner(g,ph,o={}){ // feet at 0,0; about 115 units tall; faces right
  const s=Math.sin,c=Math.cos,RED='#e3222d',bike=o.sport==='bike',up=o.win,lift=o.up||0,bt=beatOf(o.b),hx=82.4,hy=234.8,L=24.43,R=15.83;
  const at=(a,b)=>{const k=[hx+s(a)*L,hy+c(a)*L];return [[hx,hy],k,[k[0]+s(b)*L,k[1]+c(b)*L]]};
@@ -1532,7 +1532,7 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',PAUSE='<
 function replayOpen(key){const c=st.view==='card';rp=replayOf(key);if(!rp)return;rp.fromCard=c;st.view='replay';scrollTo(0,0)}
 const rpLive=()=>!!(rp&&rp.man&&map&&mapEl.isConnected);
 function replayMap(){ // called once when the page is drawn
- if(!rp)return;Object.assign(rp,{at:0,b:null,k:0,hold:0,ph:Math.PI/2,face:1,man:null,bt:9,ct:9,up:0,md:0});
+ if(!rp)return;Object.assign(rp,{at:0,b:null,k:0,hold:0,ph:Math.PI/2,face:1,man:null,bt:9,ct:9,up:0,won:false,md:0});
  if(map&&mapEl.isConnected){clearMarks();runEl=null;const x=rp.x,p=x.path,pt=[dotOf(p[0],{r:7})];
   const step=x.d>42000?10000:x.d>15000?5000:1000;for(let m=step;m<x.d-150;m+=step)pt.push(dotOf(rpAt(m/x.d).p,{r:11,c:'#161616',k:'#ffffff',w:2,t:String(m/1000)}));
   rp.base=lineOf(p,{c:'#ffffff',w:5,k:'#00000055'});setGeo([rp.base],pt);
@@ -1550,7 +1550,7 @@ function rpStep(dt){ // one frame of the film: dt seconds later
  q.k=rpLive()?Math.max(0,Math.min(1,q.k+Math.sign(go-q.k)*Math.min(Math.abs(go-q.k),dt/1.5))):go;
  if(q.play&&q.f<1&&(q.k>.45||q.f>0))q.f=Math.min(1,q.f+dt*q.speed/q.dur);
  if(q.play&&q.f>0||q.f>=1)q.ph+=dt*8.8*Math.min(1.35,q.speed);
- q.win=q.f>=1;miles(q,q.f*x.d,dt);
+ q.win=q.f>=1;if(q.win&&!q.won)q.ct=0;q.won=q.win;miles(q,q.f*x.d,dt);
  const v=document.getElementById('rpv');if(v)v.classList.toggle('end',q.f>=1);
  if(rpLive()){const a=rpAt(q.f),ah=rpAt(Math.min(1,q.f+Math.max(60,q.len*.02)/q.len)).p,bh=rpAt(Math.max(0,q.f-Math.max(30,q.len*.01)/q.len)).p,w=bearing(bh,ah),e=q.k*q.k*(3-2*q.k),L=(m,n)=>m+(n-m)*e;
   // the camera stays behind and to the side, so the figure is always seen running
@@ -2057,7 +2057,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='05350ca3b1';
+const BUILD='6b09293394';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
