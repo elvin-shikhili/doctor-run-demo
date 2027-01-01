@@ -145,7 +145,28 @@ header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px
 .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok)}.meter.soon i{background:#e0a100}.meter.over i{background:var(--blue)}
 .wx{display:flex;align-items:center;gap:14px}.wx .ico{font-size:40px;line-height:1}.wx .deg{font:700 34px var(--disp)}
 .mates li{display:flex;align-items:center;gap:10px;padding:8px 0}.mates li span:not(.av){flex:1;min-width:0}.mates .av{flex:none}.mates button{border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:var(--card);color:var(--ink);font-weight:700;font-size:13px}.mates button.on{background:var(--ink);color:#fff}
-#gate{position:fixed;inset:0;z-index:3000;overflow:auto;background:#fff;color:#161616;padding:24px 18px}#gate form{max-width:420px;margin:0 auto;display:grid;gap:12px}#gate label{display:grid;gap:4px}#gate label.ok{grid-template-columns:22px 1fr;gap:10px;font-size:13px;align-items:start}#gate label.ok input{width:20px;height:20px;margin:0}#gate input:not([type=checkbox]){font-size:16px}
+#gate{position:fixed;left:0;right:0;top:0;height:100%;z-index:3000;background:radial-gradient(120% 46% at 50% 0,#45171a 0,#1d1213 55%,#121212 100%) #121212;color:#fff;color-scheme:dark;overflow:hidden}
+#gate .gin{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+#gate .gtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;min-height:48px}.gback{width:44px;height:44px;border:0;background:none;color:#fff;margin-left:-12px}#gate svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gback svg{width:26px;height:26px}
+#gate .fig{stroke:#ee3a43;stroke-width:8;stroke-linecap:butt;stroke-linejoin:miter;overflow:visible}.fig .fo{stroke:#ffffff24}.fig .fb{stroke-dasharray:100 200;transition:stroke-dashoffset .7s ease-out}.fig .fh{transform-box:fill-box;transform-origin:50% 100%}.fig .fr{stroke:#fff;stroke-linecap:round;stroke-dasharray:5 95;opacity:0}#gate .gprog{width:42px;height:46px}.gprog .fh,.gbig .fh{opacity:0}#gate .gbig{position:absolute;width:min(112vw,500px);right:-24%;bottom:-3%;opacity:.25}.fig .fb{transform-origin:115.75px 246px}.beat .fb{animation:fbeat 1.1s .65s ease-in-out 2}@keyframes fbeat{0%,45%,100%{transform:none}15%{transform:scale(1.13)}30%{transform:scale(.98)}38%{transform:scale(1.07)}}.gbig .fo{stroke:#ffffff1c}#gate .gin{position:relative}.gnum{font-size:13px;color:#bdb5b5;font-variant-numeric:tabular-nums}
+#gate .gbody{flex:1;min-height:0;overflow-y:auto;margin:0 -20px;padding:14px 20px 24px;animation:gin .28s ease-out;-webkit-mask:linear-gradient(#000 calc(100% - 24px),transparent);mask:linear-gradient(#000 calc(100% - 24px),transparent)}#gate .still .gbody{animation:none}@keyframes gin{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+#gate h2,#gate h1{font-size:38px;line-height:1.04;margin:0;outline:0;text-transform:none}#gate h1{font-size:52px}#gate p{color:#cfc7c7;margin:10px 0 18px;font-size:15px}#gate .gsm{font-size:13px;color:#aba2a2;margin:12px 0 0}#gate .err{color:#ff9ba0;margin:12px 0 0}#gate .err:empty{display:none}
+#gate label{color:#cfc7c7;font-size:13px;font-weight:600;margin:0 0 14px}#gate input:not([type=checkbox]){font-size:18px;padding:15px 16px;margin-top:7px;border-radius:14px;border:1.5px solid #ffffff2b;background:#ffffff12;color:#fff}#gate input:focus{outline:0;border-color:#ee3a43}
+#gate .gcard{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;margin-bottom:8px;padding:10px 16px;text-align:left;border:1px solid #ffffff14;border-radius:16px;background:#ffffff10;color:#fff;transition:background .15s}.gcard svg{width:24px;height:24px;flex:none}.gcard span{flex:1;min-width:0}.gcard b{display:block;font-size:15.500px}.gcard small{display:block;font-size:13px;color:#bdb5b5}.gcard em{font-style:normal;font-size:13px;color:#cfc7c7;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gate .gcard[aria-pressed=true]{background:#fff;color:#161616}.gcard[aria-pressed=true] small,.gcard[aria-pressed=true] em{color:#555}.gcard[aria-pressed=true]>svg{color:#d92c34}
+.tick{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #ffffff66}[aria-pressed=true]>.tick,.on>.tick{background:#d92c34;border-color:#d92c34}[aria-pressed=true]>.tick:after,.on>.tick:after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}.gchips button{padding:12px 16px;border-radius:99px;border:1px solid #ffffff2b;background:none;color:#fff;font-weight:600;font-size:14px}.gchips button[aria-pressed=true]{background:#fff;color:#161616}
+.gpace{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#cfc7c7}.gpace b{font:700 64px/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}.gpace button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:24px}.gpace button:disabled{opacity:.3}
+.gpw{position:relative}.gpw button{position:absolute;right:6px;bottom:6px;height:44px;padding:0 10px;border:0;background:none;color:#fff;font-weight:600;font-size:13px}#gate .gpw input{padding-right:82px}
+#gate .gok{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:400;line-height:1.5;padding:14px;border-radius:16px;background:#ffffff10}#gate .gok input{width:24px;height:24px;margin:0;accent-color:#d92c34}
+#gate .gfoot{padding-top:8px}#gate .btn{border-radius:99px;padding:17px;font-size:16px;margin:0}#gate .btn:disabled{background:#ffffff24;color:#ffffff8c;cursor:default}.gskip{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:#cfc7c7;font-weight:600;font-size:14px}
+#gate .gart{flex:1;min-height:90px;display:flex;align-items:center;margin:0 -20px}#gate .gart .fig{height:100%;max-height:330px;margin:0 auto;max-width:86%}.draw .fb,.figdone .fb{animation:fdraw 1.5s .15s cubic-bezier(.6,0,.3,1) both}.draw .fh{animation:fhead .55s 1.5s cubic-bezier(.3,1.5,.5,1) both}.draw .fr{animation:frun 4s 2.4s linear infinite}.going .fh{opacity:0}.going .fr{animation:frun 1.5s linear infinite}.figdone .fb{animation:none}.figdone .fh{animation:fhead .6s .2s cubic-bezier(.3,1.5,.5,1) both}.figdone{animation:fjump .6s .75s ease-out}@keyframes fdraw{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@keyframes fhead{from{transform:translateY(-130px);opacity:0}to{transform:none;opacity:1}}@keyframes frun{0%{stroke-dashoffset:5;opacity:1}99%{opacity:1}100%{stroke-dashoffset:-95;opacity:0}}@keyframes fjump{35%{transform:translateY(-22px) rotate(-4deg)}70%{transform:none}82%{transform:translateY(-6px)}}
+.gtxt{min-height:0;overflow-y:auto;padding-bottom:12px}
+.gwork{list-style:none;margin:20px 0 40px;padding:0}.gwork li{display:flex;align-items:center;gap:12px;padding:9px 0;color:#8f8686}.gwork .now,.gwork .on{color:#fff}.gwork .now .tick{border-color:#ee3a43 #ffffff33 #ffffff33;animation:gsp .8s linear infinite}@keyframes gsp{to{transform:rotate(1turn)}}
+.gwho{border-radius:16px;background:#ffffff10;padding:12px 16px}.gwho small{color:#bdb5b5;font-size:13px}.gwho div{display:flex;align-items:center;gap:12px;padding:6px 0}.gwho .av{background:#d92c34;width:34px;height:34px;font-size:18px}
+#gate :focus-visible{outline:2px solid #fff;outline-offset:2px}#gate h1:focus,#gate h2:focus{outline:0}
+.pro{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.pro dt{color:var(--mute);font-size:13px}.pro dd{margin:0;font-weight:600}
+@media (prefers-reduced-motion:reduce){#gate *{animation:none!important;transition:none!important}}
 #net{position:fixed;left:8px;right:8px;top:8px;z-index:2500;background:#161616;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Kaushan+Script&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -826,11 +847,11 @@ document.addEventListener('change',e=>{if(e.target.id!=='shoekm')return;st.shoe=
 // ---- pace match: sample colleagues' usual pace, seconds per km
 function mates(){
  const avg=a=>{const d=a.reduce((n,x)=>n+x.d,0);return d?Math.round(a.reduce((n,x)=>n+x.s,0)/(d/1000)):0};
- const mine=avg(st.runs.filter(x=>!x.short&&x.d>=500)),mmss=p=>Math.floor(p/60)+':'+String(p%60).padStart(2,'0');
+ const ran=avg(st.runs.filter(x=>!x.short&&x.d>=500)),mine=ran||(st.pro&&st.pro.pace)||0,mmss=p=>Math.floor(p/60)+':'+String(p%60).padStart(2,'0');
  const head=`<h2>${tr(['Sizin tempdə qaçanlar','Runners at your pace','Бегуны в вашем темпе'])}</h2><div class="card">`;
  if(!mine)return head+`<p>${tr(['Ən azı 500 m qaçın, tempinizə yaxın iştirakçılar burada görünəcək.','Run at least 500 m to see members near your pace.','Пробегите хотя бы 500 м, чтобы увидеть бегунов с вашим темпом.'])}</p></div>`;
  const near=[...new Set(REAL.map(r=>r.n))].map(n=>({n,p:avg(REAL.filter(r=>r.n===n&&r.d>=500))})).filter(x=>x.p&&Math.abs(x.p-mine)<=45).sort((a,b)=>Math.abs(a.p-mine)-Math.abs(b.p-mine)).slice(0,3);
- return head+`<div class="mute">${tr(['Orta tempiniz','Your average pace','Ваш средний темп'])}: <b>${mmss(mine)} /km</b></div>
+ return head+`<div class="mute">${ran?tr(['Orta tempiniz','Your average pace','Ваш средний темп']):tr(['Qeydiyyatda seçdiyiniz temp','The pace you chose at sign-up','Темп, выбранный при регистрации'])}: <b>${mmss(mine)} /km</b></div>
  ${near.length?`<ol class="mates">${near.map(x=>`<li><span class="av">${x.n.slice(0,1)}</span><span><b>${x.n}</b><div class="mute">${mmss(x.p)} /km</div></span></li>`).join('')}</ol>`:`<p>${tr(['Bu tempə yaxın iştirakçı hələ yoxdur.','Nobody close to this pace yet.','Пока никого с таким темпом.'])}</p>`}</div>`}
 
 // ---- weather before a run (Open-Meteo, no key). Baku unless the runner asks for their own spot, and then rounded to about 10 km
@@ -943,7 +964,7 @@ net:()=>{
  ${list.map(x=>`<div class="card"><div class="row"><b>${tr(P[x[0]])}</b><span class="pill ${x[4]?'ok':'wait'}">${t(x[4]?'ver':'unver')}</span></div><div class="mute">${t('prof')} ${String.fromCharCode(65+x[5])} · ${x[2]}, ${tr(C[x[1]])}</div><div class="mute">${t('langsL')}: ${x[3]}</div></div>`).join('')||`<div class="card">${t('none')}</div>`}<p class="mute">${t('sos')}</p>`},
 me:()=>`<h2>${t('me')}</h2><div class="mute">${t('role')}</div><div class="seg">${['doctor','athlete','patient'].map(k=>`<button data-a="role:${k}" aria-pressed="${st.role===k}">${t(k)}</button>`).join('')}</div>
 <div class="card"><label>${t('name')}<input id="name" value="${esc(st.name)}" readonly></label><label>${t('cty')}<select id="cty">${opts(C,st.cty)}</select></label>
-</div><h2>Hesab</h2><div class="card"><button class="btn alt" data-x="out">Hesabdan çıx</button><button class="btn alt" data-x="del">Hesabımı və qaçışlarımı sil</button></div><h2>${t('goal')}</h2><div class="seg">${[25,50,100].map(k=>`<button data-a="goal:${k}" aria-pressed="${st.goal===k}">${k} km</button>`).join('')}</div>
+</div>${proCard()}<h2>Hesab</h2><div class="card"><button class="btn alt" data-x="out">Hesabdan çıx</button><button class="btn alt" data-x="del">Hesabımı və qaçışlarımı sil</button></div><h2>${t('goal')}</h2><div class="seg">${[25,50,100].map(k=>`<button data-a="goal:${k}" aria-pressed="${st.goal===k}">${k} km</button>`).join('')}</div>
 ${shoeCard()}${levelCards()}<h2>${t('records')}</h2><div class="card"><ol>${records().map(r=>li(r.n,'km',r.x?num(r.x.at)+(r.x.sim?' · '+t('simtag'):''):t('norec'),r.x?fmt(r.s):'–',0,r.x?'det:'+r.k:'')).join('')}</ol><p class="mute">${t('recnote')}</p></div>
 ${shopCard()}
 ${sw()}
@@ -1137,7 +1158,7 @@ async function call(path,body,method,again){
  if(r.status===401&&ses&&!again){
   const q=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.rt})});
   if(q.ok){keepSes(await q.json());return call(path,body,method,true)}
-  if(q.status<500){keepSes(null);gate()}
+  if(q.status<500){keepSes(null);mode='in';at=0;gate()}
  }
  if(!r.ok)throw Object.assign(new Error((d&&(d.msg||d.message||d.error_description||d.error_code))||('HTTP '+r.status)),{status:r.status});
  return d;
@@ -1191,49 +1212,150 @@ async function react(kind,run){
  catch(x){flip();note('Alqış göndərilmədi: '+x.message)}
  finally{delete sending[key]}
 }
-const ERR=m=>/bad_code/.test(m)?'Dəvət kodu səhvdir.':/already registered/i.test(m)?'Bu e-poçt artıq qeydiyyatdadır. “Daxil ol” seçin.':/Invalid login/i.test(m)?'E-poçt və ya şifrə səhvdir.':/not confirmed/i.test(m)?'E-poçt hələ təsdiqlənməyib.':/rate limit/i.test(m)?'Çox cəhd oldu, bir az sonra yoxlayın.':/password/i.test(m)?'Şifrə ən azı 8 simvol olmalıdır.':'Alınmadı: '+m;
-let mode='up';
-function gate(){
+const ERR=m=>/fetch|network|load failed/i.test(m)?'İnternet bağlantısı yoxdur. Yenidən cəhd edin.':/bad_code/.test(m)?'Dəvət kodu səhvdir.':/already registered/i.test(m)?'Bu e-poçt artıq qeydiyyatdadır. Geri qayıdıb “Hesabım var, daxil ol” seçin.':/Invalid login/i.test(m)?'E-poçt və ya şifrə səhvdir.':/not confirmed/i.test(m)?'E-poçt hələ təsdiqlənməyib.':/rate limit/i.test(m)?'Çox cəhd oldu, bir az sonra yoxlayın.':/valid.*email|email.*invalid/i.test(m)?'E-poçt ünvanı düzgün deyil.':/password/i.test(m)?'Şifrə ən azı 8 simvol olmalıdır.':'Alınmadı: '+m;
+// ---- sign-up: one question per screen. Name, e-mail and runs go to the server; the other answers stay on this phone (st.pro)
+let mode='hi',at=0,A=null,fromP=0;
+const fresh=()=>({n:'',job:'',city:'',where:[],pace:0,pl:'',why:[],goal:0,e:'',p:'',ok:false,c:(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,20)});
+const GI={
+ med:'<path d="M6 3v5a5 5 0 0 0 10 0V3M11 13v3a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>',run:'<circle cx="15" cy="4" r="2"/><path d="M5 10l4-3 4 1 2 4 4 1M13 8l-3 6 4 3v5M10 14l-2 4H4"/>',
+ leaf:'<path d="M4 20C4 9 10 4 20 4c0 10-5 15-13 13M4 20c3-6 6-8 10-10"/>',track:'<rect x="2" y="6" width="20" height="12" rx="6"/><rect x="6" y="10" width="12" height="4" rx="2"/>',tree:'<path d="M12 22v-8M12 3a5 5 0 0 1 5 5 4 4 0 0 1-1 8H8a4 4 0 0 1-1-8 5 5 0 0 1 5-5z"/>',city:'<path d="M4 21V5h9v16M13 10h7v11M2 21h20M7 9h3M7 13h3M7 17h3M16 14h1M16 17h1"/>',hill:'<path d="M2 19l7-12 4 7 2-3 7 8z"/>',sea:'<path d="M2 8c3-3 5 3 10 0s7 3 10 0M2 13c3-3 5 3 10 0s7 3 10 0M2 18c3-3 5 3 10 0s7 3 10 0"/>',
+ fit:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',kg:'<path d="M5 9h14l2 12H3zM9 9a3 3 0 1 1 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',joy:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/>',us:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-7 12-7 12 0M15 14c4-1 7 1 7 5"/>',flag:'<path d="M5 22V3h13l-3 5 3 5H5"/>'};
+const gic=k=>GI[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>`:'';
+const mmk=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const OPT={
+ job:[['med','Həkim'],['plus','Tibb işçisi','Tibb bacısı, feldşer, əczaçı'],['cap','Tibb tələbəsi'],['run','Tibbdə çalışmıram']],
+ where:[['leaf','Park','Yaşıl, düz yollar'],['sea','Bulvar, sahil','Dəniz kənarı'],['city','Şəhər küçələri'],['track','Stadion','400 m dövrə'],['tree','Meşə','Cığırlar, yoxuşlar'],['hill','Dağ']],
+ pace:[[720,'Sürətli yeriş'],[450,'Yüngül qaçış','Rahat danışa bilirsiniz'],[360,'Sabit qaçış','Gündəlik temp'],[300,'Sürətli qaçış','Nəfəs çətinləşir'],[0,'Bilmirəm','İlk qaçışdan sonra özü hesablanacaq']],
+ why:[['fit','Formada qalmaq'],['kg','Çəki atmaq'],['clock','Vaxtımı yaxşılaşdırmaq'],['leaf','Stresdən uzaqlaşmaq'],['us','Həmkarlarla tanış olmaq'],['joy','Sadəcə zövq almaq']],
+ goal:[[25,'25 km','Həftədə 1-2 dəfə'],[50,'50 km','Həftədə 3 dəfə'],[100,'100 km','Həftədə 4-5 dəfə']]};
+const pick=(k,i,on,ic,a,b,r)=>`<button type="button" class="gcard" data-p="${k}:${i}" aria-pressed="${on}">${ic}<span><b>${a}</b>${b?`<small>${b}</small>`:''}</span>${r||'<i class="tick" aria-hidden="true"></i>'}</button>`;
+const list=k=>OPT[k].map((o,i)=>k==='pace'?pick(k,i,A.pl===o[1],'',o[1],o[2],`<em>${o[0]?mmk(o[0])+' /km':''}</em>`):k==='goal'?pick(k,i,A.goal===o[0],gic('flag'),o[1],o[2]):pick(k,i,Array.isArray(A[k])?A[k].includes(o[1]):A[k]===o[1],gic(o[0]),o[1],o[2])).join('');
+const fld=(k,l,at)=>`<label>${l}<input name="${k}" value="${esc(A[k])}" ${at}></label>`;
+// id: [question, hint, body, is it filled in, can it be skipped]
+const STEP={
+ n:['Sizə necə müraciət edək?','Digər qaçanlar sizi bu adla görəcək.',()=>fld('n','Ad və soyad','maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="next"'),()=>A.n.trim().length>1],
+ job:['Tibbdə çalışırsınız?','Doctor RUN həkimlərin qaçış icmasıdır, amma hamıya açıqdır.',()=>list('job'),()=>A.job,1],
+ city:['Hansı şəhərdə qaçırsınız?','Yazın və ya aşağıdan seçin.',()=>fld('city','Şəhər','maxlength="40" autocomplete="address-level2" enterkeyhint="next"')+`<div class="gchips">${['Bakı','Sumqayıt','Gəncə','İstanbul','Berlin'].map(c=>`<button type="button" data-p="city:${c}" aria-pressed="${A.city===c}">${c}</button>`).join('')}</div>`,()=>A.city.trim().length>1,1],
+ where:['Harada qaçmağı sevirsiniz?','Bir neçəsini seçə bilərsiniz.',()=>list('where'),()=>A.where.length,1],
+ pace:['Tempiniz necədir?','Təxmini seçin. Sizə yaxın tempdə qaçanları göstərəcəyik.',()=>`<div class="gpace"><button type="button" data-p="adj:-10" aria-label="10 saniyə sürətli" ${A.pace?'':'disabled'}>−</button><div aria-live="polite"><b>${A.pace?mmk(A.pace):'–:––'}</b> /km</div><button type="button" data-p="adj:10" aria-label="10 saniyə yavaş" ${A.pace?'':'disabled'}>+</button></div>`+list('pace'),()=>A.pl,1],
+ why:['Niyə qaçırsınız?','İstədiyiniz qədər seçin.',()=>list('why'),()=>A.why.length,1],
+ goal:['Aylıq hədəfiniz nə qədər olsun?','Ana səhifədə irəliləyişi göstərəcəyik. Sonra dəyişə bilərsiniz.',()=>list('goal'),()=>A.goal,1],
+ acc:['Hesabınızı qoruyun','Yeni telefonda da bu e-poçt və şifrə ilə daxil olacaqsınız.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə (ən azı 8 simvol)','type="password" maxlength="72" autocomplete="new-password" enterkeyhint="next"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>/^\S+@\S+\.\S+$/.test(A.e.trim())&&A.p.length>7],
+ code:['Son addım: dəvət kodu','Kodu sizi dəvət edən şəxs verir.',()=>fld('c','Dəvət kodu','maxlength="20" autocapitalize="characters" autocomplete="off" enterkeyhint="done"')+`<label class="gok"><input name="ok" type="checkbox" ${A.ok?'checked':''}><span>Razıyam: adım, e-poçtum və paylaşdığım qaçışlar (məsafə, vaxt, marşrut) və alqışlarım serverdə saxlanılsın. Adımı və paylaşdığım qaçışları sınağın digər iştirakçıları görəcək. Marşrutun ilk və son 200 metri göndərilmir. Hesabımı istənilən vaxt silə bilərəm.</span></label>`,()=>A.c.trim()&&A.ok],
+ in:['Xoş gəldiniz','E-poçt və şifrənizlə daxil olun.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə','type="password" maxlength="72" autocomplete="current-password" enterkeyhint="done"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>A.e.trim()&&A.p]};
+const EXTRA=['job','city','where','pace','why','goal'],FLOW={up:['n',...EXTRA,'acc','code'],join:['n','code'],in:['in'],edit:EXTRA};
+// our logo figure: the body is one folded line, the head a circle. Each answer draws more of the body; the head lands when sign-up is done
+const BODY='M115.75 245.97L161.52 200.19A15.83 15.83 0 00139.14 177.81L115.75 201.19L92.36 177.81A15.83 15.83 0 0069.98 200.19L128.19 258.14A15.83 15.83 0 01105.81 280.52L82.4 257.12L59.02 280.52A15.83 15.83 0 0136.64 258.14L66.1 228.6';
+// the first 57% of that line closes into a heart: it is timed to the middle step, where it beats
+const drawn=(k,n)=>{const h=Math.ceil(n/2);return k<=h?k/h*.575:.575+(k-h)/(n-h)*.425};
+const fig=(cls,p=1,label='')=>`<svg class="fig ${cls}" viewBox="18 124 162 176" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><g class="fo"><circle cx="117" cy="155.5" r="15.85"/><path d="${BODY}"/></g><path class="fb" pathLength="100" d="${BODY}" style="stroke-dashoffset:${100-p*100}"/><path class="fr" pathLength="100" d="${BODY}"/><circle class="fh" cx="117" cy="155.5" r="15.85"/></svg>`;
+function gate(err=''){
  let g=document.getElementById('gate');
- if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
- const code=new URLSearchParams(location.search).get('c')||'',up=mode==='up',join=mode==='join';
- g.innerHTML=`<form><h2>Doctor RUN <small>sınaq versiyası</small></h2>
- ${join?'<p>Son addım: adınızı və dəvət kodunu yazın.</p>':`<div class="seg"><button type="button" data-m="up" aria-pressed="${up}">Qeydiyyat</button><button type="button" data-m="in" aria-pressed="${!up}">Daxil ol</button></div>`}
- ${up||join?'<label>Ad və soyad<input name="n" required minlength="2" maxlength="40" autocomplete="name"></label>':''}
- ${join?'':`<label>E-poçt<input name="e" type="email" required autocomplete="email"></label><label>Şifrə (ən azı 8 simvol)<input name="p" type="password" required minlength="8" autocomplete="${up?'new-password':'current-password'}"></label>`}
- ${up||join?`<label>Dəvət kodu<input name="c" required maxlength="20" value="${code.replace(/[^A-Za-z0-9]/g,'')}" autocapitalize="characters" autocomplete="off"></label>
- <label class="ok"><input name="ok" type="checkbox" required><span>Razıyam: adım, e-poçtum və paylaşdığım qaçışlar (məsafə, vaxt, marşrut) və alqışlarım serverdə saxlanılsın. Adımı və paylaşdığım qaçışları sınağın digər iştirakçıları görəcək. Marşrutun ilk və son 200 metri göndərilmir. Hesabımı istənilən vaxt silə bilərəm.</span></label>`:''}
- <p class="err" id="gerr" role="alert"></p><button class="btn">${join?'Təsdiq et':up?'Qeydiyyatdan keç':'Daxil ol'}</button>
- ${join?'<button type="button" class="btn alt" data-m="out">Çıxış</button>':''}</form>`;
- g.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='out')return logout();mode=b.dataset.m;gate()});
- g.querySelector('form').onsubmit=async ev=>{
-  ev.preventDefault();const f=ev.target.elements,err=document.getElementById('gerr'),go=g.querySelector('form>.btn'),v=k=>f[k]?f[k].value.trim():'';
-  go.disabled=true;err.textContent='';
-  try{
-   if(mode==='up'){
-    const d=await call('/auth/v1/signup',{email:v('e'),password:f.p.value,data:{name:v('n')}});
-    if(!d.access_token){err.textContent='Hesab yaradıldı, amma server e-poçt təsdiqi istəyir.';return}
-    keepSes(d);await call('/rest/v1/rpc/join_club',{p_name:safeName(v('n')),p_code:v('c')});
-   }else if(mode==='in'){keepSes(await call('/auth/v1/token?grant_type=password',{email:v('e'),password:f.p.value}))}
-   else await call('/rest/v1/rpc/join_club',{p_name:safeName(v('n')),p_code:v('c')});
-   await enter();
-  }catch(e){if(ses&&mode==='up'){mode='join';gate();document.getElementById('gerr').textContent=ERR(e.message)}else err.textContent=ERR(e.message)}
-  finally{go.disabled=false}
- };
+ if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g);fit()}
+ if(!A)A=fresh();
+ if(mode==='hi'){
+  at=0;fromP=0;
+  g.innerHTML=`<div class="gin ghi"><div class="gart">${fig('draw')}</div><div class="gtxt"><h1>Doctor RUN</h1><p>Həkimlərin qaçış icması. Öz tempinizə uyğun yoldaş tapın, birlikdə qaçın.</p><p class="gsm">Sınaq versiyası · təxminən 1 dəqiqə</p></div><div class="gfoot"><button class="btn" data-g="up">Başla</button><button class="gskip" data-g="in">Hesabım var, daxil ol</button></div></div>`;
+  return;
+ }
+ const f=FLOW[mode],id=f[at],s=STEP[id],p=drawn(at+1,f.length),multi=f.length>1,last=at===f.length-1;
+ g.innerHTML=`${fig('gbig',multi?fromP:1)}<form class="gin" novalidate><div class="gtop">${mode==='join'&&!at?'<span></span>':`<button type="button" class="gback" data-g="back" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>`}
+ ${multi?`${fig('gprog',fromP,`Addım ${at+1}, cəmi ${f.length}`)}<span class="gnum">${at+1}/${f.length}</span>`:'<span></span><span></span>'}</div>
+ <div class="gbody"><h2 tabindex="-1">${s[0]}</h2><p>${s[1]}</p>${s[2]()}${EXTRA.includes(id)?'<p class="gsm">Bu cavab yalnız telefonunuzda qalır.</p>':''}<p class="err" id="gerr" role="alert">${esc(err)}</p></div>
+ <div class="gfoot"><button class="btn">${mode==='in'?'Daxil ol':!last?'Davam et':mode==='edit'?'Yadda saxla':'Qeydiyyatı bitir'}</button>${s[4]?'<button type="button" class="gskip" data-g="skip">Hələlik keç</button>':mode==='join'?'<button type="button" class="gskip" data-g="out">Hesabdan çıx</button>':mode==='in'?'<button type="button" class="gskip" data-g="up">Hesabım yoxdur</button>':''}</div></form>`;
+ if(multi){if(p===.575&&fromP!==p)g.querySelectorAll('.fig').forEach(x=>x.classList.add('beat'));fromP=p;g.querySelector('.gprog').getBoundingClientRect();g.querySelectorAll('.fb').forEach(x=>x.style.strokeDashoffset=100-p*100)}
+ ready();
+ const first=g.querySelector('.gbody input:not([type=checkbox])');(first&&!first.value&&!err?first:g.querySelector('h2')).focus({preventScroll:true});
 }
-async function enter(){
+// the button wakes up once the question is answered
+function ready(){const b=document.querySelector('#gate form .gfoot .btn');if(b)b.disabled=!STEP[FLOW[mode][at]][3]()}
+function fit(){const g=document.getElementById('gate'),v=window.visualViewport;if(g&&v)g.style.height=v.height+'px'}
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+function shut(){const g=document.getElementById('gate');if(g)g.remove();A=null;mode='hi';at=0;fromP=0}
+const keepPro=()=>{st.pro={job:A.job,city:A.city.trim().slice(0,40),where:A.where,pace:A.pace,pl:A.pl,why:A.why};if(A.goal)st.goal=A.goal};
+function editPro(){A={...fresh(),...(st.pro||{}),goal:st.goal};mode='edit';at=0;fromP=0;gate()}
+function step(k){at+=k;if(at<0){if(mode==='edit')return shut();mode='hi';if(A)A.p=''}gate()}
+document.addEventListener('click',e=>{
+ const g=document.getElementById('gate');if(!g||!g.contains(e.target))return;
+ const b=e.target.closest('[data-g]'),q=e.target.closest('[data-p]');
+ if(q){
+  const i=q.dataset.p.indexOf(':'),k=q.dataset.p.slice(0,i),v=q.dataset.p.slice(i+1),o=OPT[k]&&OPT[k][+v],y=g.querySelector('.gbody').scrollTop;
+  if(k==='city')A.city=v;
+  else if(k==='adj')A.pace=Math.max(180,Math.min(900,A.pace+ +v));
+  else if(k==='pace'){A.pace=o[0];A.pl=o[1]}
+  else if(k==='goal')A.goal=o[0];
+  else if(Array.isArray(A[k]))A[k]=A[k].includes(o[1])?A[k].filter(x=>x!==o[1]):[...A[k],o[1]];
+  else A[k]=o[1];
+  gate();g.querySelector('.gin').classList.add('still');g.querySelector('.gbody').scrollTop=y;const z=g.querySelector(`[data-p="${q.dataset.p}"]`);if(z)z.focus({preventScroll:true});return;
+ }
+ if(!b)return;const a=b.dataset.g;
+ if(a==='up'||a==='in'){mode=a;at=0;fromP=0;gate()}
+ else if(a==='back')step(-1);
+ else if(a==='skip'){const k=FLOW[mode][at];A[k]=Array.isArray(A[k])?[]:k==='pace'||k==='goal'?0:'';if(k==='pace')A.pl='';at===FLOW[mode].length-1?finish():step(1)}
+ else if(a==='out')logout();
+ else if(a==='eye'){const p=g.querySelector('[name=p]'),s=p.type==='password';p.type=s?'text':'password';b.textContent=s?'Gizlət':'Göstər'}
+ else if(a==='home'||a==='run'){shut();st.view=a;save();draw();scrollTo(0,0);sync()}
+});
+document.addEventListener('input',e=>{const x=e.target;if(!A||!x.closest('#gate')||!x.name)return;A[x.name]=x.type==='checkbox'?x.checked:x.value;
+ if(x.name==='city')document.querySelectorAll('#gate .gchips button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===x.value));ready()});
+document.addEventListener('submit',e=>{
+ if(!e.target.closest('#gate'))return;e.preventDefault();
+ // saved passwords can be filled in without an input event
+ e.target.querySelectorAll('input[name]').forEach(x=>A[x.name]=x.type==='checkbox'?x.checked:x.value);ready();
+ if(!STEP[FLOW[mode][at]][3]())return;
+ at<FLOW[mode].length-1?step(1):finish();
+});
+// each line is ticked when that piece of work is really done
+function work(lines){
+ document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('going')}</div><div class="gtxt"><h2>Hər şey hazırlanır</h2><ul class="gwork">${lines.map(l=>`<li><i class="tick"></i>${l}</li>`).join('')}</ul></div></div>`;
+ const li=[...document.querySelectorAll('.gwork li')];li[0].className='now';let n=0;
+ return async()=>{await new Promise(r=>setTimeout(r,450));li[n].className='on';if(li[++n])li[n].className='now'};
+}
+let sendingUp=false;
+async function finish(){
+ if(mode==='edit'){keepPro();shut();save();const y=scrollY;draw();scrollTo(0,y);return}
+ if(sendingUp)return;sendingUp=true;const was=mode;
+ try{
+  if(was==='in'){
+   const b=document.querySelector('#gate form .gfoot .btn');b.disabled=true;b.textContent='Daxil olunur…';
+   keepSes(await call('/auth/v1/token?grant_type=password',{email:A.e.trim(),password:A.p}));await enter();return;
+  }
+  const tick=work(was==='up'?['Hesab yaradılır','Kluba qoşulursunuz','Qaçışlar yüklənir']:['Kluba qoşulursunuz','Qaçışlar yüklənir']);
+  if(was==='up'){
+   const d=await call('/auth/v1/signup',{email:A.e.trim(),password:A.p,data:{name:A.n.trim()}});
+   if(!d.access_token){at=FLOW.up.indexOf('acc');gate('Hesab yaradıldı, amma server e-poçt təsdiqi istəyir.');return}
+   keepSes(d);A.p='';await tick();
+  }
+  await call('/rest/v1/rpc/join_club',{p_name:safeName(A.n),p_code:A.c.trim()});await tick();
+  await enter(true);await tick();welcome();
+ }catch(e){
+  // the account exists but the code was refused: only the name and the code are asked again
+  if(was!=='in'&&ses){mode='join';at=1}
+  else if(was==='up'&&/registered|password|email/i.test(e.message))at=FLOW.up.indexOf('acc');
+  gate(ERR(e.message));
+ }finally{sendingUp=false}
+}
+function welcome(){
+ const all=MONTH.map(x=>x[0]),who=all.slice(0,4);
+ document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('figdone')}</div><div class="gtxt"><h1 tabindex="-1">Hazırsınız, ${esc(safeName(A.n).split(' ')[0])}!</h1><p>${A.goal?`Bu ay hədəfiniz ${A.goal} km. İlk addım ən vacibidir.`:'İlk qaçışınızı istədiyiniz vaxt başlayın.'}</p>${who.length?`<div class="gwho"><small>Artıq klubdadır</small>${who.map(n=>`<div><span class="av">${esc(n.slice(0,1))}</span><b>${esc(n)}</b></div>`).join('')}${all.length>4?`<small>və daha ${all.length-4} nəfər</small>`:''}</div>`:''}</div><div class="gfoot"><button class="btn" data-g="run">İlk qaçışa başla</button><button class="gskip" data-g="home">Ana səhifəyə keç</button></div></div>`;
+ document.querySelector('#gate h1').focus({preventScroll:true});
+}
+function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yerlər',(p.where||[]).join(', ')],['Temp',p.pace?Math.floor(p.pace/60)+':'+String(p.pace%60).padStart(2,'0')+' /km':''],['Məqsəd',(p.why||[]).join(', ')]].filter(x=>x[1]);
+ return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
+async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.pro}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
- if(!mine.length){mode='join';gate();return}
- st.owner=ses.id;save();const g=document.getElementById('gate');if(g)g.remove();seen='';await sync();
+ if(!mine.length){mode='join';at=0;gate();return}
+ if(stay)keepPro();
+ st.owner=ses.id;save();if(!stay)shut();seen='';await sync();
 }
 function logout(){keepSes(null);try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 async function delMe(){
  if(!confirm('Hesabınız və serverdəki bütün qaçışlarınız həmişəlik silinəcək. Davam edilsin?'))return;
  try{await call('/rest/v1/rpc/delete_me',{});logout()}catch(e){note('Silinmədi: '+e.message)}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.dataset.x==='out'?logout():delMe()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;({out:logout,del:delMe,pro:editPro})[b.dataset.x]()});
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 if(ses)enter().catch(e=>note('Serverlə əlaqə yoxdur ('+e.message+')'));else gate();
