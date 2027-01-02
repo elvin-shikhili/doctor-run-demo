@@ -2348,7 +2348,7 @@ function calForm(){const f=CAL.form,dur=f.s&&f.e?calMin(f.e)-calMin(f.s):0;
   <div class="cdur">${[30,45,60,90,120].map(m=>`<button type="button" data-c="dur:${m}" aria-pressed="${dur===m}">${m<60?m+' '+tr(['dəq','min','мин']):m/60+' '+tr(['saat','h','ч'])}</button>`).join('')}</div>
   <label class="cline">${calIc(CAL_I.rep)}<b>${tr(['Hər həftə təkrarlansın','Repeat every week','Повторять каждую неделю'])}</b><input type="checkbox" class="csw" name="rep" ${f.rep?'checked':''}></label></div>
  <div class="cpanel"><label class="cline">${calIc(CAL_I.pin)}<input name="pl" maxlength="60" value="${esc(f.pl)}" placeholder="${f.sp==='fit'?tr(['Zalın və ya məkanın adı','Gym or place name','Название зала или места']):f.sp==='swim'?tr(['Hovuzun və ya məkanın adı','Pool or place name','Название бассейна или места']):tr(['Haradan başlayacaqsınız?','Where will you start?','Откуда начнёте?'])}" autocomplete="off"></label>
-  <div class="cfound"></div>
+  <div class="cfound"></div>${calChips(f)}
   <div class="cwhere"><button type="button" data-c="map">${tr(['Xəritədən seç','Pick on map','Выбрать на карте'])}</button><button type="button" data-c="here">${tr(['Hazırkı yerim','My location','Моё место'])}</button>${f.ll?`<a href="${calMapUrl(f.ll)}" target="_blank" rel="noopener">✓ ${tr(['Nöqtə seçildi','Point saved','Точка выбрана'])}</a>`:''}</div>
   <label class="cline top">${calIc(CAL_I.note)}<textarea name="note" maxlength="300" rows="1" placeholder="${tr(['Qeyd yazın','Add a note','Добавьте заметку'])}">${esc(f.note)}</textarea></label></div>
  <button type="button" class="cinvite" data-c="invite">${calIc(CAL_I.friend)}<span><b>${tr(['Dostunu dəvət et','Invite a friend','Пригласить друга'])}</b><small>${tr(['Tətbiqdə qeydiyyatdan keçən üzvlərdən seçin','Choose from registered members','Выберите из зарегистрированных участников'])}</small></span></button>
@@ -2360,6 +2360,10 @@ function calForm(){const f=CAL.form,dur=f.s&&f.e?calMin(f.e)-calMin(f.s):0;
 let calT=0,calFound=[];
 const calPos=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(v[0])<=90&&Math.abs(v[1])<=180?[+v[0].toFixed(6),+v[1].toFixed(6)]:null;
 const calMapUrl=p=>'https://www.google.com/maps/search/?api=1&query='+p[0]+','+p[1];
+// places already used become one-tap templates under the field, newest first
+const calPlaces=()=>st.places||(st.cal||[]).filter(e=>e.pl).reverse().reduce((l,e)=>l.some(x=>x.pl===e.pl)?l:l.concat({pl:e.pl,ll:e.ll||null}),[]).slice(0,8);
+function calKeep(pl,ll){if(!pl)return;const l=calPlaces(),old=l.find(x=>x.pl===pl);st.places=[{pl,ll:ll||(old&&old.ll)||null},...l.filter(x=>x.pl!==pl)].slice(0,8);save()}
+const calChips=f=>calPlaces().length?`<div class="cmine">${calPlaces().map((x,i)=>`<span${x.pl===f.pl?' class="on"':''}><button type="button" data-c="mine:${i}">${calIc(CAL_I.pin)}${esc(x.pl)}</button><button type="button" data-c="unmine:${i}" aria-label="${tr(['Siyahıdan sil','Remove','Убрать'])}">×</button></span>`).join('')}</div>`:'';
 async function calSearch(q){const box=calBox.querySelector('.cfound');if(!box)return;if(q.length<3){box.innerHTML='';return}
  try{const d=await(await fetch('https://photon.komoot.io/api/?limit=6&lat=40.39&lon=49.87&q='+encodeURIComponent(q))).json();
   if(!CAL||!CAL.form||CAL.form.pl.trim()!==q)return;
@@ -2418,10 +2422,12 @@ document.addEventListener('click',ev=>{
  if(!CAL||!calBox.contains(ev.target))return;const b=ev.target.closest('[data-c]');if(!b)return;
  const [a,v,w]=b.dataset.c.split(':');
  if(a==='close'){calClose();draw()}
- else if(a==='place'){calRead();const x=calFound[+v];if(x){CAL.form.pl=x.name;CAL.form.ll=x.ll;calDraw()}}
+ else if(a==='place'){calRead();const x=calFound[+v];if(x){CAL.form.auto=false;CAL.form.pl=x.name;CAL.form.ll=x.ll;calKeep(x.name,x.ll);calDraw()}}
+ else if(a==='mine'){calRead();const x=calPlaces()[+v];if(x){clearTimeout(calT);CAL.form.auto=false;CAL.form.pl=x.pl;CAL.form.ll=x.ll;calDraw()}}
+ else if(a==='unmine'){calRead();st.places=calPlaces().filter((_,i)=>i!==+v);save();calDraw()}
  else if(a==='map'){calRead();CAL.sheet='map';calDraw()}
- else if(a==='mapok'){if(CAL.map){const c=CAL.map.getCenter();CAL.form.ll=calPos([c.lat,c.lng]);if(!CAL.form.pl)CAL.form.pl=tr(['Xəritədə seçilən yer','Place on the map','Место на карте']);CAL.map.remove();CAL.map=null}CAL.sheet=null;calDraw()}
- else if(a==='here'){calRead();const f=CAL.form;navigator.geolocation&&navigator.geolocation.getCurrentPosition(g=>{if(!CAL||CAL.form!==f)return;calRead();f.ll=calPos([g.coords.latitude,g.coords.longitude]);if(!f.pl)f.pl=tr(['Hazırkı yerim','My location','Моё место']);calDraw()},()=>calToast(tr(['Yer müəyyən edilmədi','Location unavailable','Местоположение недоступно'])),{enableHighAccuracy:true,timeout:10000})}
+ else if(a==='mapok'){if(CAL.map){const c=CAL.map.getCenter();CAL.form.ll=calPos([c.lat,c.lng]);if(!CAL.form.pl){CAL.form.pl=tr(['Xəritədə seçilən yer','Place on the map','Место на карте']);CAL.form.auto=true}CAL.map.remove();CAL.map=null;if(!CAL.form.auto)calKeep(CAL.form.pl,CAL.form.ll)}CAL.sheet=null;calDraw()}
+ else if(a==='here'){calRead();const f=CAL.form;navigator.geolocation&&navigator.geolocation.getCurrentPosition(g=>{if(!CAL||CAL.form!==f)return;calRead();f.ll=calPos([g.coords.latitude,g.coords.longitude]);if(!f.pl){f.pl=tr(['Hazırkı yerim','My location','Моё место']);f.auto=true}calDraw()},()=>calToast(tr(['Yer müəyyən edilmədi','Location unavailable','Местоположение недоступно'])),{enableHighAccuracy:true,timeout:10000})}
  else if(a==='menu'){CAL.menu=!CAL.menu;calDraw()}
  else if(a==='mon'){const d=dOf(CAL.day);d.setDate(1);d.setMonth(+v);CAL.day=iso(d);CAL.menu=false;calDraw()}
  else if(a==='prev'||a==='next')calShift(a==='next'?1:-1);
@@ -2449,14 +2455,14 @@ document.addEventListener('click',ev=>{
 calBox.addEventListener('change',ev=>{if(CAL&&CAL.form&&/^(d|s|e)$/.test(ev.target.name)){calRead();calDraw()}});
 calBox.addEventListener('click',ev=>{const l=ev.target.closest('.cpick');if(l){ev.preventDefault();try{l.querySelector('input').showPicker()}catch(e){l.querySelector('input').focus()}}});
 calBox.addEventListener('input',ev=>{if(!CAL)return;const t=ev.target;
- if(t.name==='pl'&&CAL.form){CAL.form.pl=t.value;CAL.form.ll=null;const a=calBox.querySelector('.cwhere a');if(a)a.remove();clearTimeout(calT);calT=setTimeout(()=>calSearch(t.value.trim()),450)}
+ if(t.name==='pl'&&CAL.form){CAL.form.pl=t.value;if(!CAL.form.auto){CAL.form.ll=null;const a=calBox.querySelector('.cwhere a');if(a)a.remove()}clearTimeout(calT);calT=setTimeout(()=>calSearch(t.value.trim()),450)}
  else if(t.className==='cfind'){const q=t.value.trim().toLowerCase();calBox.querySelectorAll('.cpeople button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))}});
 calBox.addEventListener('submit',ev=>{ev.preventDefault();calSave()});
 function calSave(){calRead();const f=CAL.form,err=calBox.querySelector('.cerr');
  if(!f.d||!f.s||!f.e){err.textContent=tr(['Günü və saatı yazın.','Enter the date and time.','Укажите дату и время.']);return}
  if(calMin(f.e)<=calMin(f.s)){err.textContent=tr(['Bitmə vaxtı başlanğıcdan sonra olmalıdır.','The end must be after the start.','Конец должен быть позже начала.']);return}
  const old=(st.cal||[]).find(x=>x.id===f.id),e={id:f.id||Date.now(),ti:f.ti.trim(),sp:f.sp,d:f.d,s:f.s,e:f.e,pl:f.pl.trim(),ll:f.ll||null,note:f.note.trim(),rep:f.rep,skip:old&&old.d===f.d&&old.s===f.s?old.skip||[]:[]};
- st.cal=(st.cal||[]).filter(x=>x.id!==e.id).concat(e);save();CAL.day=f.rep&&f.at?f.at:f.d;CAL.form=null;CAL.sel=null;CAL.focus=calMin(e.s);if(CAL.view==='month')CAL.view='day';calDraw();draw();
+ calKeep(e.pl,e.ll);st.cal=(st.cal||[]).filter(x=>x.id!==e.id).concat(e);save();CAL.day=f.rep&&f.at?f.at:f.d;CAL.form=null;CAL.sel=null;CAL.focus=calMin(e.s);if(CAL.view==='month')CAL.view='day';calDraw();draw();
  calToast(tr(['✓ Yadda saxlandı','✓ Saved','✓ Сохранено']));return e}
 const drawNoCal=draw;
 // calendar is its own category in the bottom menu, left of the round button
@@ -2508,7 +2514,8 @@ calCss.textContent+=`.csum{display:flex;justify-content:space-between;align-item
 #cal .cdraft{position:absolute;left:2px;right:3px;z-index:2;border:2px solid #fff;box-shadow:0 0 0 3px var(--cyan,#e3222d),0 8px 18px #000a;border-radius:10px;background:var(--cyan,#e3222d);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;animation:cpop .18s ease-out}.cdraft b{font-size:14px}.cdraft small{font-size:11px;opacity:.9}@keyframes cpop{from{transform:scale(.92);opacity:0}}
 .ctoast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:#f4f4f5;color:#161616;border-radius:20px;padding:9px 18px;font:700 13px var(--body);white-space:nowrap;z-index:3}`;
 calCss.textContent+=`.cfound{display:grid;border:0!important}.cfound:empty{display:none}#cal .cfound button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 0}#cal .cfound svg{width:18px;height:18px;flex:none;stroke:var(--c)}.cfound span{display:grid}.cfound b{font:700 14px var(--body)}.cfound small{font:600 11px var(--body);color:#9a9aa0}
-.cwhere{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0}#cal .cwhere button{padding:8px 12px;border-radius:12px;background:#ffffff0d;font:700 12px var(--body)}.cwhere a{font:700 12px var(--body);color:#5fd38a}.ccard a{font:700 13px var(--body);color:#fff}
+.cwhere{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0}.cmine{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px;border:0!important}.cmine span{display:flex;align-items:center;max-width:100%;border-radius:12px;background:#ffffff12;border:1px solid transparent}.cmine span.on{border-color:var(--c);background:#ffffff1f}#cal .cmine button{display:flex;align-items:center;gap:6px;min-width:0;padding:9px 4px 9px 10px;font:700 12px var(--body);text-align:left}#cal .cmine button+button{padding:9px 10px 9px 6px;font-size:15px;color:#9a9aa0}.cmine svg{width:14px;height:14px;flex:none;stroke:var(--c)}
+#cal .cwhere button{padding:8px 12px;border-radius:12px;background:#ffffff0d;font:700 12px var(--body)}.cwhere a{font:700 12px var(--body);color:#5fd38a}.ccard a{font:700 13px var(--body);color:#fff}
 .cmap{position:relative;height:46vh;border-radius:16px;overflow:hidden;background:#2a2a2e;color:#111}.cpin{position:absolute;left:50%;top:50%;z-index:2;width:22px;height:22px;margin:-26px 0 0 -11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e3222d;border:3px solid #fff;box-shadow:0 2px 6px #0008;pointer-events:none}
 .cshade{z-index:9!important}.csheet{max-height:92%;overflow-y:auto;grid-template-columns:minmax(0,1fr)}.chint{font:600 12px var(--body);color:#9a9aa0;text-align:center}.csheet .cfind{font:600 15px var(--body);color:#fff;background:#ffffff0d;border:0;border-radius:14px;padding:12px 14px;margin:0;width:100%}
 .cpeople{display:grid;gap:6px;max-height:30vh;overflow-y:auto}#cal .cpeople button{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;background:#ffffff0a;text-align:left}#cal .cpeople button[hidden]{display:none}.cpeople i{width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ffffff1f;font:800 15px var(--body);font-style:normal}.cpeople img{width:100%;height:100%;object-fit:cover}.cpeople b{margin-right:auto;font:700 14px var(--body)}.cpeople u{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff40;text-decoration:none;display:grid;place-items:center}
@@ -2777,7 +2784,7 @@ function proCard(){const p=st.pro||{},r=[['Siz',p.job],['İdman',(p.sports||[]).
  return `<h2>İdman profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;delete st.gone;delete st.cal;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;delete st.gone;delete st.cal;delete st.places;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -2799,7 +2806,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='28899c0018';
+const BUILD='ce87ea93d5';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
