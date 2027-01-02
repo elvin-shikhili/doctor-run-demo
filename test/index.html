@@ -148,7 +148,7 @@ header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px
 .mates li{display:flex;align-items:center;gap:10px;padding:8px 0}.mates li span:not(.av){flex:1;min-width:0}.mates .av{flex:none}.mates button{border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:var(--card);color:var(--ink);font-weight:700;font-size:13px}.mates button.on{background:var(--ink);color:#fff}
 /* ---- look: dark, red light from the top, big condensed titles, the logo figure as the progress sign */
 .fig{fill:none;stroke:#ee3a43;stroke-width:8;stroke-linecap:butt;stroke-linejoin:miter;overflow:visible}.fig .fo{stroke:#ffffff24}.fig .fb{stroke-dasharray:100 200;transition:stroke-dashoffset .7s ease-out}.fig .fh{transform-box:fill-box;transform-origin:50% 100%}.fig .fr{stroke:#fff;stroke-linecap:round;stroke-dasharray:5 95;opacity:0}
-.draw .fb,.figdone .fb{animation:fdraw 1.5s .15s cubic-bezier(.6,0,.3,1) both}.draw .fh{animation:fhead .55s 1.5s cubic-bezier(.3,1.5,.5,1) both}.draw .fr{animation:frun 4s 2.4s linear infinite}.going .fh{opacity:0}.going .fr{animation:frun 1.5s linear infinite}.figdone .fb{animation:none}.figdone .fh{animation:fhead .6s .2s cubic-bezier(.3,1.5,.5,1) both}.figdone{animation:fjump .6s .75s ease-out}@keyframes fdraw{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@keyframes fhead{from{transform:translateY(-130px);opacity:0}to{transform:none;opacity:1}}@keyframes frun{0%{stroke-dashoffset:5;opacity:1}99%{opacity:1}100%{stroke-dashoffset:-95;opacity:0}}@keyframes fjump{35%{transform:translateY(-22px) rotate(-4deg)}70%{transform:none}82%{transform:translateY(-6px)}}
+.draw .fb,.figdone .fb{animation:fdraw 1.5s .15s cubic-bezier(.6,0,.3,1) both}.draw .fh{animation:fhead .55s 1.5s cubic-bezier(.3,1.5,.5,1) both}.draw .fr{animation:frun 4s 2.4s linear infinite}.going .fh{opacity:0}.going .fr{animation:frun 1s linear both}.figdone .fb{animation:none}.figdone .fh{animation:fhead .6s .2s cubic-bezier(.3,1.5,.5,1) both}.figdone{animation:fjump .6s .75s ease-out}@keyframes fdraw{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}@keyframes fhead{from{transform:translateY(-130px);opacity:0}to{transform:none;opacity:1}}@keyframes frun{0%{stroke-dashoffset:5;opacity:1}99%{opacity:1}100%{stroke-dashoffset:-95;opacity:0}}@keyframes fjump{35%{transform:translateY(-22px) rotate(-4deg)}70%{transform:none}82%{transform:translateY(-6px)}}
 .part .fh,.kmfig .fh{opacity:0}.fresh .part .fb{animation:fgrow 1.2s .1s cubic-bezier(.5,0,.2,1) backwards}@keyframes fgrow{from{stroke-dashoffset:100}}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 46% at 50% 0,#45171a 0,#1d1213 55%,#121212 100%) #121212}html{background:#121212}body{background:none;min-height:100vh}
 .app{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
@@ -238,7 +238,8 @@ nav .trun{position:relative;padding-top:36px}nav .trun i{position:absolute;left:
 @media(max-width:350px){.shopc{flex-wrap:wrap;grid-template-columns:auto 1fr!important}.shopc .price{font-size:22px;grid-column:2}}
 .adg b{white-space:nowrap}.adg button{min-width:0}@media(max-width:350px){.adg b{font-size:14px}.adg span{font-size:12px;overflow-wrap:anywhere}}
 
-.mrun{width:120px;height:auto;aspect-ratio:1;pointer-events:none;margin-bottom:-8px}.march{width:130px;height:118px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
+.grseg{margin:0 0 10px}.grp>p{margin:4px 0 10px}.grl{display:flex;flex-wrap:wrap;gap:7px}.grl>*{font:700 14px Manrope,sans-serif;font-style:normal;padding:9px 13px;border-radius:99px;border:2px solid transparent;background:#8883;color:inherit}.grl>i,.grl>[aria-pressed=true]{background:var(--c);color:#121215}.grl>i:first-child{color:#fff}.grl>i{padding:5px 11px}.grwho .grl{margin-top:9px}.gradd{display:flex;gap:8px;margin-top:10px}.gradd input{flex:1;min-width:0;margin:0}.gradd button{width:48px;border:0;border-radius:14px;background:#8883;color:inherit;font-size:24px}#rpend{flex-wrap:wrap}.grn{text-align:center;font:700 15px Manrope,sans-serif}
+.mrun{width:62px;height:auto;aspect-ratio:1;pointer-events:none;margin-bottom:-8px}.march{width:78px;height:71px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
 .mapbox .map{position:absolute;inset:0;font:12px/1.4 var(--body);overflow:hidden;background:#e9e5de}.mapbox{overflow:hidden}.mtools{position:absolute;right:10px;top:10px;z-index:3;display:grid;gap:8px}.mtools button{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#161616;display:grid;place-items:center;box-shadow:0 1px 6px #0005;font:700 14px var(--body);padding:0}.mtools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mtools [aria-pressed=true]{background:#e3222d;color:#fff}.rpv .mtools{top:calc(66px + env(safe-area-inset-top))}.rec .mtools{top:calc(64px + env(safe-area-inset-top))}
 .maplibregl-ctrl-attrib.maplibregl-compact{background-color:#ffffffe0;color:#333;min-height:24px;font-size:11px}.maplibregl-ctrl-attrib a{color:#333}.mapc .maplibregl-ctrl-bottom-right{bottom:auto;top:0;right:auto;left:0}.mapc .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:8px}.mapc .maplibregl-compact-show{padding:2px 28px 2px 8px}
 .mapfull .mapbox{position:fixed!important;inset:0;height:auto!important;max-width:440px;margin:0 auto;z-index:9;border-radius:0}.mapfull .map{border-radius:0}.mapfull .mtools{top:calc(16px + env(safe-area-inset-top));right:14px}.mapfull{overflow:hidden}.mapfull main,.mapfull main *{animation:none!important}.mapfull main .card{transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}.mapfull nav{display:none}
@@ -634,9 +635,19 @@ function runner(g,ph,o={}){if(spMode()==='hike')return hiker(g,ph); // feet at 0
  g.restore();
  if(o.ct<2.6)for(let i=0;i<18;i++){const t=o.ct-(i%3)*.16;if(t<0)continue;const a=-Math.PI/2+(i/17-.5)*2.5,v=70+i*37%50,x=c(a)*v*t*.9,y=-88+s(a)*v*t+46*t*t; // confetti
   g.save();g.globalAlpha=Math.max(0,Math.min(1,(2.3-t)*1.6));g.translate(x,y);g.rotate(t*(3+i%4)+i);g.fillStyle=['#e3222d','#fff','#ffc83d','#161616'][i%4];g.fillRect(-3,-1.8,6,3.6);g.restore()}}
-function hiker(g,ph){const s=Math.sin(ph),hip=[92,226];g.save();g.translate(0,-Math.abs(Math.cos(ph))*3);g.scale(.72,.72);g.translate(-100,-292);g.lineCap=g.lineJoin='round';const p=new Path2D();const leg=a=>{const k=[hip[0]+Math.sin(a)*36,hip[1]+Math.cos(a)*36],b=a-.35;p.moveTo(...hip);p.lineTo(...k);p.lineTo(k[0]+Math.sin(b)*34,k[1]+Math.cos(b)*34)};leg(s*.6);leg(-s*.6);p.moveTo(104,180);p.lineTo(...hip);p.moveTo(102,190);p.lineTo(126,212);p.lineTo(146+s*8,206);p.moveTo(146+s*8,192);p.lineTo(152+s*16,292);p.moveTo(96,182);p.quadraticCurveTo(68,180,66,204);p.quadraticCurveTo(68,224,88,222);p.moveTo(128,150);p.arc(112,150,16,0,7);g.strokeStyle='#fff';g.lineWidth=20;g.stroke(p);g.strokeStyle='#1f8a4c';g.lineWidth=12;g.stroke(p);g.restore()}
-function drawRunner(el,ph,o={}){const g=el.getContext('2d'),k=el.width/170;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(k,0,0,k,el.width/2,el.height-8*k);g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fillStyle='#0005';g.fill();g.scale(o.face||1,1);runner(g,ph,o)}
-const runnerEl=()=>{const e=document.createElement('canvas');e.width=340;e.height=340;e.className='mrun';e.setAttribute('aria-hidden','true');return e};
+function hiker(g,ph){const s=Math.sin(ph),hip=[92,226];g.save();g.translate(0,-Math.abs(Math.cos(ph))*3);g.scale(.72,.72);g.translate(-100,-292);g.lineCap=g.lineJoin='round';const p=new Path2D();const leg=a=>{const k=[hip[0]+Math.sin(a)*36,hip[1]+Math.cos(a)*36],b=a-.35;p.moveTo(...hip);p.lineTo(...k);p.lineTo(k[0]+Math.sin(b)*34,k[1]+Math.cos(b)*34)};leg(s*.6);leg(-s*.6);p.moveTo(104,180);p.lineTo(...hip);p.moveTo(102,190);p.lineTo(126,212);p.lineTo(146+s*8,206);p.moveTo(146+s*8,192);p.lineTo(152+s*16,292);p.moveTo(96,182);p.quadraticCurveTo(68,180,66,204);p.quadraticCurveTo(68,224,88,222);p.moveTo(128,150);p.arc(112,150,16,0,7);g.strokeStyle='#fff';g.lineWidth=20;g.stroke(p);g.strokeStyle=MC;g.lineWidth=12;g.stroke(p);g.restore()}
+function drawRunner(el,ph,o={}){if(el.grp)return drawGroup(el,ph,o);const g=el.getContext('2d'),k=el.width/170;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(k,0,0,k,el.width/2,el.height-8*k);g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fillStyle='#0005';g.fill();g.scale(o.face||1,1);runner(g,ph,o)}
+// people who run together from the same place: one line on the real map, each in an own colour with a name
+const GRC=['#7f9fc0','#8fb39a','#c9ad78','#a794c0','#c08f75','#7fb0b3','#bd90a6','#a9b184']; // GRP2: small figures, quiet colours
+function groupOn(g,ph,o,grp){const n=grp.length+1,z=.42,sp=Math.min(o.sport==='bike'?44:32,230/(n-1)),my=n>>1,all=[...grp];all.splice(my,0,{me:1,n:(st.name||tr(['Sən','You','Ты'])).replace(/^Dr\.? /,'').split(' ')[0]});
+ const at=all.map((w,i)=>({...w,i,x:(i-(n-1)/2)*sp})),keep=MC;
+ for(const w of [...at].sort((a,b)=>(a.me||0)-(b.me||0))){g.save();g.translate(w.x,0);g.scale(z,z);g.fillStyle='#0005';g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fill();g.scale(o.face||1,1);if(!w.me)MC=w.c;try{runner(g,ph+w.i*1.1,o)}finally{MC=keep}g.restore()}
+ g.font='700 12.5px Manrope,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';const rows=[];
+ for(const w of at){const tw=g.measureText(w.n).width+10;let r=0;while(rows[r]!==undefined&&w.x-tw/2<rows[r]+2)r++;rows[r]=w.x+tw/2;const y=-66-r*19;g.fillStyle='#14171bd9';g.beginPath();g.roundRect(w.x-tw/2,y-13,tw,17,5);g.fill();g.fillStyle='#fff';g.fillText(w.n,w.x,y)}}
+function drawGroup(el,ph,o){const g=el.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(2,0,0,2,el.width/2,el.height-16);groupOn(g,ph,o,el.grp)}
+const grpIn=(X,h,W)=>W<2*h+8?W/2-X:Math.max(h+4,Math.min(W-h-4,X))-X; // keeps the whole line of people on the screen
+const grpN=x=>x.grp&&x.grp.length?(x.grp.length+1)+' '+tr(['nəfər birgə','people together','чел. вместе']):'',grpCard=x=>grpN(x)?`<div class="card grwho"><b>👥 ${grpN(x)}</b><div class="grl"><i style="--c:${MC}">${esc(st.name||tr(['Sən','You','Ты']))}</i>${x.grp.map(w=>`<i style="--c:${w.c}">${esc(w.n)}${w.d>=50?' · '+(w.d/1000).toFixed(2)+' km':''}</i>`).join('')}</div></div>`:'';
+const runnerEl=grp=>{const e=document.createElement('canvas');e.width=340;e.height=340;if(grp&&grp.length){e.grp=grp;e.u=400;e.width=800;e.height=520;e.style.cssText='width:280px;aspect-ratio:400/260'}e.className='mrun';e.setAttribute('aria-hidden','true');return e};
 function arch(g){ // finish gate, 120 wide, feet at 0,0
  g.lineCap='round';g.strokeStyle='#161616';g.lineWidth=6;g.beginPath();g.moveTo(-54,0);g.lineTo(-54,-84);g.moveTo(54,0);g.lineTo(54,-84);g.stroke();g.fillStyle='#e3222d';g.beginPath();g.rect(-62,-112,124,32);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.fillStyle='#fff';g.textAlign='center';g.font='700 23px "Barlow Condensed",sans-serif';g.fillText('DOCTOR RUN',0,-88)}
 const archEl=()=>{const e=document.createElement('canvas');e.width=260;e.height=236;e.className='march';const g=e.getContext('2d');g.setTransform(2,0,0,2,130,232);arch(g);return e};
@@ -700,7 +711,7 @@ function drawMap(){
  setGeo(segs.filter(g=>g.length>1).map(g=>lineOf(g,{w:6})),[dotOf(all[0],{k:'#1e8a5a'})]);
  if(st.run.state==='done'&&all.length>1){clearMarks();runEl=null;fitTo(all,30);return}
  // while recording, our own figure runs at the head of the line
- if(!runEl||!runEl.isConnected){clearMarks();runEl=runnerEl();runEl.mk=addMark(runEl,end);cancelAnimationFrame(stepRaf);stepRaf=requestAnimationFrame(stepLive)}
+ if(!runEl||!runEl.isConnected){clearMarks();runEl=runnerEl(st.run.grp);runEl.mk=addMark(runEl,end);cancelAnimationFrame(stepRaf);stepRaf=requestAnimationFrame(stepLive)}
  const pr=all[all.length-4];if(pr&&Math.abs(end[1]-pr[1])>2e-5)runEl.face=end[1]<pr[1]?-1:1;
  runEl.mk.setLngLat(ll(end));map.jumpTo({center:ll(end),zoom:Math.max(14.8,Math.min(17,map.getZoom())),pitch:st.m3d?58:0})
 }
@@ -737,13 +748,13 @@ function countdown(sim){ // 3-2-1, a tap skips it
  countId=setInterval(()=>{if(--count<=0)end();else draw()},1000)}
 function leaveRun(end){ // after any finish: go to the photo and share screen
  end();const r=st.run;scrollTo(0,0);
- if(r.sport){st.run=null;st.act=0;st.view=r.kept?'act':'run';if(!r.kept)msg=t('tooshort');return}
+ if(r.sport){st.run=null;st.act=0;st.view=r.kept?'act':'run';if(!r.kept)msg=t('tooshort');else if(r.grp&&st.acts[0].path.length>3)replayOpen('a-0');return}
  st.card=0;st.sty='';st.step='ask';st.view='card';reach(r.dist);if(r.dist<50)st.run=null;const x=st.runs[0];if(x&&!x.short&&x.d>=300&&x.path&&x.path.length>3)replayOpen('r-0')}
 const canSend=()=>{const r=st.run;return r&&r.state==='done'&&st.reg&&!st.res&&r.mark!=null&&r.goal===st.reg};
 function startRun(sim){const n=Date.now();st.run={state:'on',sim,t0:n,clock:n,end:null,dist:0,pts:[],last:null,splits:[],mark:null,goal:sport()==='run'?st.reg:null};if(sport()==='bike')st.run.sport='bike';if(sport()==='hike')st.run.sport='hike';if(sport()==='tri'){const q=triOf();Object.assign(st.run,{sport:'tri',legs:[],plan:q.slice(2)})}st.run.spot=spot(st.run,null,n);startSensors()}
 function finishRun(){
  const r=st.run;r.end=r.pausedAt||now();r.state='done';stopSensors();if(r.sport){r.kept=keepAct(r);return}
- st.runs=st.runs.filter(x=>{if(x.short&&x.photo)keepPhoto(x.at,null);return !x.short});st.runs.unshift({short:r.dist<50,d:r.dist,s:elapsed(),total:Math.floor((r.end-r.t0)/1000),splits:r.splits.slice(),best:efforts(r.pts),post:false,at:r.t0,sim:r.sim,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});
+ st.runs=st.runs.filter(x=>{if(x.short&&x.photo)keepPhoto(x.at,null);return !x.short});st.runs.unshift({short:r.dist<50,d:r.dist,s:elapsed(),total:Math.floor((r.end-r.t0)/1000),splits:r.splits.slice(),best:efforts(r.pts),post:false,at:r.t0,sim:r.sim,grp:r.grp,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});
 }
 setInterval(()=>{if(st.run&&st.run.state!=='done'){checkIdle();live();if(!st.run.sim)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.run&&st.run.state==='on'&&!st.run.sim)startSensors()});
@@ -1254,7 +1265,7 @@ async function shareCard(){
 const recView=r=>`<section class="rec"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div><div class="rtop"><span class="chip" id="rgps" role="status"></span><button class="chip" data-a="go:home">${t('mini')}</button></div>
  <div class="sheet">${r.ask||r.fin?'':fig('kmfig',r.dist%1000/1000)}${r.ask?`<div role="alert"><h2 style="margin-top:0">${t('still')}</h2><p>${t('stilltext').replace('{}',(r.ask.dist/1000).toFixed(2)).replace('{}',fmt(Math.max(0,Math.floor((r.ask.at-r.t0-r.ask.paused)/1000))))}</p>${btn('still:yes',t('stillyes'))}${btn('still:no',t('stillno'),'alt')}</div>`
  :r.fin?`<div role="alert"><h2 style="margin-top:0">${t('finq')}</h2><p>${(r.dist/1000).toFixed(2)} km · ${fmt(elapsed())}</p>${btn('finyes',t('finyes'))}${btn('finno',t('finno'),'alt')}</div>`
- :`${r.state==='paused'?`<div class="pz">${t('isPaused')}</div>`:''}${r.legs?`<div class="legtag">${LEGS.map((k,i)=>`<i class="${i<r.legs.length?'past':i===r.legs.length?'now':''}">${spName(k)}</i>`).join('')}</div>`:''}<div class="big" id="rkm"></div><div class="lab">${r.legs&&!['bike','run'].includes(legNow(r))?spName(legNow(r))+(legNow(r)==='swim'?' · '+r.plan[0]*1000+' m':''):t('km')}</div><div class="three"><div><b id="rtime"></b><span>${t('dur')}</span></div><div><b id="rpace"></b><span>${rateL(runSport(r)==='bike'?'bike':'run')}</span></div><div><b id="rcur"></b><span>${t('curkm')}</span></div></div>
+ :`${r.state==='paused'?`<div class="pz">${t('isPaused')}</div>`:''}${grpN(r)?`<div class="grn">👥 ${grpN(r)}</div>`:''}${r.legs?`<div class="legtag">${LEGS.map((k,i)=>`<i class="${i<r.legs.length?'past':i===r.legs.length?'now':''}">${spName(k)}</i>`).join('')}</div>`:''}<div class="big" id="rkm"></div><div class="lab">${r.legs&&!['bike','run'].includes(legNow(r))?spName(legNow(r))+(legNow(r)==='swim'?' · '+r.plan[0]*1000+' m':''):t('km')}</div><div class="three"><div><b id="rtime"></b><span>${t('dur')}</span></div><div><b id="rpace"></b><span>${rateL(runSport(r)==='bike'?'bike':'run')}</span></div><div><b id="rcur"></b><span>${t('curkm')}</span></div></div>
  <div class="ctl">${r.state==='on'?`<button class="rb" data-a="pause" aria-label="${t('pause')}"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>`:`<button class="rb go2" data-a="resume" aria-label="${t('resume')}"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>`}<button class="rb fin" data-a="fin">${t('hold')}</button></div>
  ${r.legs&&r.state==='on'?btn('leg',r.legs.length<4?tr(['Növbəti','Next','Далее'])+': '+spName(LEGS[r.legs.length+1]):t('hold')):''}
  <button class="tiny" data-a="lockscreen">🔒 ${tr(['Ekranı kilidlə','Lock screen','Заблокировать экран'])}</button>
@@ -1338,7 +1349,7 @@ card:()=>{
  const x=st.runs[st.card];if(!x){st.view='run';return V.run()}
  const fresh=x.post===false,k=styleOf(x);
  if(st.step==='ask')return `<h2>${t(fresh?'great':'share')}</h2><div class="card done">${x.short?'':fig('figdone')}<div class="big">${(x.d/1000).toFixed(2)}</div><div class="lab">${t('km')}</div><div class="stats"><div><b>${fmt(x.s)}</b><span>${t('dur')}</span></div><div><b>${paceOf(x.s,x.d)}</b><span>${t('pace')}</span></div></div></div>
- ${x.short?`<p role="status">${t('tooshort')}</p>`:''}${x.sim?`<p class="mute">${t('simtag')}</p>`:''}${x.path&&x.path.length>1?replayBtn('r',st.card):''}<h2>${t('askph')}</h2><p class="mute">${t('askphsub')}</p>
+ ${x.short?`<p role="status">${t('tooshort')}</p>`:''}${x.sim?`<p class="mute">${t('simtag')}</p>`:''}${grpCard(x)}${x.path&&x.path.length>1?replayBtn('r',st.card):''}<h2>${t('askph')}</h2><p class="mute">${t('askphsub')}</p>
  <div class="two"><label class="tile file"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>${t('takeph')}<input type="file" id="cam" accept="image/*" capture="environment"></label>
  <label class="tile file"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="9" r="1"/></svg>${t('pickph')}<input type="file" id="photo" accept="image/*"></label></div>
  <p class="err" id="cmsg" role="status">${msg}</p>${btn('noph',t('noph'),'alt')}${fresh&&!x.short?adShoe():''}<h3 class="rdy">${t('ready')}</h3><div class="pics">${PICS.map((p,i)=>`<button data-a="pic:${i}"><img src="${thumb(i)}" alt="">${tr(p)}</button>`).join('')}</div><p class="mute">${t('photowarn')}</p>`;
@@ -1370,10 +1381,10 @@ run:()=>{
  if(r&&r.state!=='done')return recView(r);
  const hist=`<h2>${t('history')}</h2><div class="card"><div class="row"><span class="mute">${t('month')}</span><b>${monthKm().toFixed(1)}</b></div>${st.runs.some(x=>!x.short)?'':`<p>${t('norun')}</p>`}<ol>${st.runs.slice(0,6).map((x,i)=>x.short?'':li('›',(x.d/1000).toFixed(2)+' km',num(x.at)+(x.sim?' · '+t('simtag'):''),fmt(x.s)+`<div class="mute">${t('more')}</div>`,0,'det:'+i)).join('')}</ol></div>`;
  const mapCard=`<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div>`;
- if(!r)return `<h2>${spName(sport())}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${sportBar()}${sport()==='swim'?swimForm():''}${sport()==='tri'?triPick():''}${sport()==='swim'?'':mapCard}${sport()==='swim'?'':`<button class="go" data-a="start">${fig('gof')}${t('start')}</button>`}${btn('warm',tr(['Qaçışdan əvvəl isinmə','Warm up first','Разминка перед бегом'])+` · ${wMin(0)} ${tr(['dəq','min','мин'])}`,'dark')}${sport()==='swim'?'':wxCard()}<p class="mute">${t('screen')}</p>${(st.acts||[]).length?`<h2>${tr(['Digər idmanlar','Other sports','Другие виды спорта'])}</h2><div class="card alist">${actList(5)}</div>`:''}${hist}${st.runs.some(x=>!x.short&&x.path&&x.path.length>1)?'':btn('replay:s-0',tr(['Marşrut videosu: nümunəyə bax','Route replay: see a sample','Видео маршрута: пример']),'alt')}`;
+ if(!r)return `<h2>${spName(sport())}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${sportBar()}${sport()==='swim'?swimForm():''}${sport()==='tri'?triPick():''}${sport()==='swim'?'':(sport()==='tri'?'':grBar())+mapCard}${sport()==='swim'?'':`<button class="go" data-a="start">${fig('gof')}${t('start')}</button>`}${btn('warm',tr(['Qaçışdan əvvəl isinmə','Warm up first','Разминка перед бегом'])+` · ${wMin(0)} ${tr(['dəq','min','мин'])}`,'dark')}${sport()==='swim'?'':wxCard()}<p class="mute">${t('screen')}</p>${(st.acts||[]).length?`<h2>${tr(['Digər idmanlar','Other sports','Другие виды спорта'])}</h2><div class="card alist">${actList(5)}</div>`:''}${hist}${st.runs.some(x=>!x.short&&x.path&&x.path.length>1)?'':btn('replay:s-0',tr(['Marşrut videosu: nümunəyə bax','Route replay: see a sample','Видео маршрута: пример']),'alt')}`;
  return `<h2>${t('run')}</h2><p class="mute" id="rgps"></p><div class="card"><div class="big" id="rkm"></div><div class="mute" style="text-align:center">${t('km')}</div>
  <div class="stats"><div><b id="rtime"></b><span class="mute">${t('dur')}</span></div><div><b id="rpace"></b><span class="mute">${t('pace')}</span></div></div></div>
- ${mapCard}${r.dist>=50?btn('card:0',t('share')):''}${canSend()?btn('tosend',`${t('tosend')} · ${st.reg} km · ${fmt(r.mark)}`):''}${btn('newrun',t('run')+' +','alt')}${hist}`},
+ ${grpCard(r)}${mapCard}${r.dist>=50?btn('card:0',t('share')):''}${canSend()?btn('tosend',`${t('tosend')} · ${st.reg} km · ${fmt(r.mark)}`):''}${btn('newrun',t('run')+' +','alt')}${hist}`},
 warm:()=>warmView(),
 map:()=>{
  const l=everyone(),f=st.mapf,has=l.some(x=>x.me),cs=Object.keys(CITY),chip=(k,n)=>`<button data-a="mapf:${k}" aria-pressed="${f===k}">${n}</button>`;
@@ -1495,10 +1506,10 @@ function nextLeg(){ // triathlon: closes the current part, the clock keeps runni
 function keepAct(r){ // finished ride or triathlon
  if(r.legs&&r.legs.length<LEGS.length){const k=legNow(r);r.legs.push({k,s:elapsed()-r.legs.reduce((a,l)=>a+l.s,0),d:k[0]==='t'||k==='swim'?0:r.dist})}
  const d=r.legs?r.legs.reduce((a,l)=>a+l.d,0):r.dist;st.acts=st.acts||[];
- if(d>=50)st.acts.unshift({sport:r.sport,d,s:elapsed(),at:r.t0,sim:r.sim,legs:r.legs,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});return d>=50}
+ if(d>=50)st.acts.unshift({sport:r.sport,d,s:elapsed(),at:r.t0,sim:r.sim,grp:r.grp,legs:r.legs,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});return d>=50}
 V.act=()=>{const x=(st.acts||[])[st.act];if(!x){st.view='run';return V.run()}
  const map=x.path&&x.path.length>1;
- return `<h2>${spName(x.sport)}</h2><div class="mute">${when(x.at)}${x.sim?' · '+t('simtag'):''}</div><div class="card done acth">${spIco(x.sport)}<div class="big">${x.sport==='tri'?fmt(x.s):x.sport==='swim'?Math.round(x.d):(x.d/1000).toFixed(2)}</div><div class="lab">${x.sport==='tri'?t('dur'):x.sport==='swim'?tr(['metr','metres','метров']):t('km')}</div>${x.sport==='tri'?'':`<div class="stats"><div><b>${fmt(x.s)}</b><span>${t('dur')}</span></div><div><b>${rate(x.sport,x.s,x.d)}</b><span>${rateL(x.sport)}</span></div></div>`}</div>
+ return `<h2>${spName(x.sport)}</h2><div class="mute">${when(x.at)}${x.sim?' · '+t('simtag'):''}</div><div class="card done acth">${spIco(x.sport)}<div class="big">${x.sport==='tri'?fmt(x.s):x.sport==='swim'?Math.round(x.d):(x.d/1000).toFixed(2)}</div><div class="lab">${x.sport==='tri'?t('dur'):x.sport==='swim'?tr(['metr','metres','метров']):t('km')}</div>${x.sport==='tri'?'':`<div class="stats"><div><b>${fmt(x.s)}</b><span>${t('dur')}</span></div><div><b>${rate(x.sport,x.s,x.d)}</b><span>${rateL(x.sport)}</span></div></div>`}</div>${grpCard(x)}
  ${x.legs?`<div class="card legs">${x.legs.map(l=>`<div class="leg ${l.k}"><span>${l.k[0]==='t'?'':spIco(l.k)}<b>${spName(l.k)}</b></span><small>${l.d?kmT(+(l.d/1000).toFixed(2))+' · '+rate(l.k,l.s,l.d)+' '+rateL(l.k):l.k[0]==='t'?tr(['keçid','transition','переход']):''}</small><b>${fmt(l.s)}</b></div>`).join('')}</div>`:''}
  ${map?`<div class="card"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div><p class="mute">${t('trimnote')}</p></div>${replayBtn('a',st.act)}`:''}
  <p class="mute">${tr(['Yalnız qaçışlar reytinqə, pillələrə və rekordlara düşür.','Only runs count for the ranking, levels and records.','В рейтинг, ступени и рекорды идут только пробежки.'])}</p>${btn('actdel',tr(['Bu məşqi sil','Delete this workout','Удалить тренировку']),'alt')}${btn('go:run',t('back'),'alt')}`};
@@ -1537,7 +1548,7 @@ const bearing=(a,b)=>Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0]
 V.replay=()=>{const q=rp;if(!q){st.view='run';return V.run()}const x=q.x;
  return `<section class="rpv" id="rpv"><div class="rpstage"><div class="mapbox on" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div><div class="rpfade"></div></div>
  <div class="rptop"><button class="chip" data-a="rpclose">${BACK}${t('back')}</button><span class="chip">${q.x.demo?tr(['Nümunə marşrut','Sample route','Пример маршрута']):num(x.at)}</span></div><div class="rpkm" id="rpkm" role="status"></div>
- <div class="rpend" id="rpend"><img src="${LOGOW()}" alt="Doctor RUN"><b>${tr(['Finiş!','Finished!','Финиш!'])}</b></div>
+ <div class="rpend" id="rpend"><img src="${LOGOW()}" alt="Doctor RUN"><b>${tr(['Finiş!','Finished!','Финиш!'])}</b>${grpN(x)?`<span class="grn">${grpN(x)}</span>`:''}</div>
  <div class="rphud"><div class="three"><div><b id="rpd">0.00</b><span>km</span></div><div><b id="rpt">0:00:00</b><span>${t('dur')}</span></div><div><b id="rpp">–</b><span>${q.sp==='run'?tr(['bu km','this km','этот км']):rateL(q.sp)}</span></div></div>
  <input id="rpseek" type="range" min="0" max="1000" value="0" aria-label="${tr(['Videonun yeri','Position','Позиция'])}"><div class="rpctl"><button data-a="rpspeed" id="rpspeed">${q.speed}×</button><button class="main" data-a="rpplay" id="rpplay" aria-label="${tr(['Oynat və ya saxla','Play or pause','Пуск или пауза'])}"></button><button data-a="rpvid" id="rpvid">${VIDL()}</button></div></div></section>`};
 const LOGOW=()=>document.querySelector('.logo img')?.src||MARK,VIDL=()=>tr(['Video yüklə','Get video','Скачать видео']);
@@ -1549,7 +1560,7 @@ function replayMap(){ // called once when the page is drawn
  if(map&&mapEl.isConnected){clearMarks();runEl=null;const x=rp.x,p=x.path,pt=[dotOf(p[0],{r:7})];
   const step=x.d>42000?10000:x.d>15000?5000:1000;for(let m=step;m<x.d-150;m+=step)pt.push(dotOf(rpAt(m/x.d).p,{r:11,c:'#161616',k:'#ffffff',w:2,t:String(m/1000)}));
   rp.base=lineOf(p,{c:'#ffffff',w:5,k:'#00000055'});setGeo([rp.base],pt);
-  rp.gate=addMark(archEl(),p[p.length-1]);rp.el=runnerEl();rp.man=addMark(rp.el,p[0]);rp.man.getElement().style.zIndex=5;
+  rp.gate=addMark(archEl(),p[p.length-1]);rp.el=runnerEl(rp.x.grp);rp.man=addMark(rp.el,p[0]);rp.man.getElement().style.zIndex=5;
   // about 120 screen points a second, so neither a short nor a long route is dizzying
   rp.z=rpZoom();setTimeout(()=>mapEl.querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'),5000);rpOver()}
  else document.getElementById('rmap').innerHTML=route([rp.x.path])+route([rp.x.path]).replace('<polyline','<polyline class="rpt" pathLength="100"');
@@ -1572,7 +1583,7 @@ function rpStep(dt){ // one frame of the film: dt seconds later
   const z=L(o.zoom,q.z),n=(1-e)*2**(o.zoom-z); // the centre follows the zoom, so the figure never leaves the picture
   map.jumpTo({center:[a.p[1]+(c.lng-a.p[1])*n,a.p[0]+(c.lat-a.p[0])*n],zoom:z,pitch:(mapNow==='sat'?73:62)*e,bearing:br});
   const sx=Math.sin((w-br)*Math.PI/180);if(Math.abs(sx)>.25)q.face=sx<0?-1:1;
-  q.man.setLngLat(ll(a.p));q.size=.62+.38*e;q.el.style.width=170*q.size+'px';drawRunner(q.el,q.ph,rpPose());
+  q.man.setLngLat(ll(a.p));q.size=x.grp?.62+.2*e:.36+.2*e;if(x.grp)q.man.setOffset([grpIn(map.project(ll(a.p)).x,165*q.size,mapEl.clientWidth),0]);q.el.style.width=(q.el.u||170)*q.size+'px';drawRunner(q.el,q.ph,rpPose());
   const g=x.path.slice(0,a.j).concat([a.p]);setGeo([q.base,lineOf(g,{w:7,g:1})])}
  rpShow()}
 const rpPose=()=>({sport:rp.sp==='bike'?'bike':'run',face:rp.f>=1?1:rp.face,win:rp.f>=1&&rp.sp!=='bike',b:rp.bt,ct:rp.ct,up:rp.up});
@@ -1599,12 +1610,12 @@ async function rpVideo(){
  const frame=dt=>{rpStep(dt);map.redraw();
   const m=map.getCanvas(),cw=mapEl.clientWidth,ch=mapEl.clientHeight,s=Math.max(W/cw,H/ch),ox=(W-cw*s)/2,oy=(H-ch*s)/2,at=p=>{const r=map.project(ll(p));return [r.x*s+ox,r.y*s+oy]},put=(p,k,f)=>{const [X,Y]=at(p);g.setTransform(k,0,0,k,X,Y);f();g.setTransform(1,0,0,1,0,0)},e=q.k*q.k*(3-2*q.k);
   g.setTransform(1,0,0,1,0,0);g.drawImage(m,0,0,m.width,m.height,ox,oy,cw*s,ch*s);
-  const P=x.path,a=rpAt(q.f);put(P[P.length-1],1.5*(.62+.38*e),()=>arch(g));put(a.p,2*q.size,()=>{g.beginPath();g.ellipse(0,0,24,5,0,0,7);g.fillStyle='#0005';g.fill();const o=rpPose();g.scale(o.face,1);runner(g,q.ph,o)});
+  const P=x.path,a=rpAt(q.f);put(P[P.length-1],1.5*(.4+.2*e),()=>arch(g));put(a.p,2*q.size,()=>{g.beginPath();g.ellipse(0,0,24,5,0,0,7);g.fillStyle='#0005';if(!x.grp)g.fill();const o=rpPose();if(x.grp){g.translate(grpIn(at(a.p)[0],330*q.size,W)/(2*q.size),0);groupOn(g,q.ph,o,x.grp);return}g.scale(o.face,1);runner(g,q.ph,o)});
   let w=g.createLinearGradient(0,0,0,H);w.addColorStop(0,'#121010d8');w.addColorStop(.16,'#12101000');w.addColorStop(.62,'#12101000');w.addColorStop(.8,'#121010f0');w.addColorStop(1,'#121010');g.fillStyle=w;g.fillRect(0,0,W,H);
   const T=(s,X,Y,f,col,al='left')=>{g.font=f+(f.includes('Manrope')?'':'px "Barlow Condensed",sans-serif');g.fillStyle=col;g.textAlign=al;g.fillText(s,X,Y);return g.measureText(s).width};
   if(logo.naturalWidth){const h=86+34*(q.f>=1?1-e:0),lw=h*logo.naturalWidth/logo.naturalHeight;g.drawImage(logo,40+(W/2-lw/2-40)*(q.f>=1?1-e:0),44,lw,h)}
   if(q.pop){g.fillStyle='#fff';g.beginPath();g.roundRect(W-230,40,190,104,24);g.fill();T(q.pop[0],W-135,96,'700 56','#161616','center');T(q.pop[1],W-135,130,'700 30','#b3141f','center')}
-  const ds=(q.f*x.d/1000).toFixed(2),dw=T(ds,40,1120,'700 190','#fff');T('km',56+dw,1120,'700 64','#ff6068');T(fmt(Math.round(rpTime(q.f,q))),40,1200,'700 64','#fff');T(rate(q.sp,x.s,x.d)+(q.sp==='bike'?' km/h':' /km'),W-40,1200,'700 64','#fff','right');T(mapNow==='sat'?SATC:'OpenFreeMap © OpenMapTiles, Data from OpenStreetMap',W-40,1254,'500 17px Manrope,sans-serif','#bdb5b5','right')};
+  if(x.grp)T(grpN(x),40,950,'700 50','#fff');const ds=(q.f*x.d/1000).toFixed(2),dw=T(ds,40,1120,'700 190','#fff');T('km',56+dw,1120,'700 64','#ff6068');T(fmt(Math.round(rpTime(q.f,q))),40,1200,'700 64','#fff');T(rate(q.sp,x.s,x.d)+(q.sp==='bike'?' km/h':' /km'),W-40,1200,'700 64','#fff','right');T(mapNow==='sat'?SATC:'OpenFreeMap © OpenMapTiles, Data from OpenStreetMap',W-40,1254,'500 17px Manrope,sans-serif','#bdb5b5','right')};
  let rec,stream,file;const done=()=>{map.setPixelRatio(was);Object.assign(q,keep,{z:old,busy:false,at:0});big.classList.remove('busy');if(rp===q&&map&&mapEl.isConnected)rpOver()};
  try{frame(0);for(let i=0;i<40&&!map.areTilesLoaded();i++){await wait(100);map.redraw()}frame(0);stream=c.captureStream(30);rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:7e6});
   const out=[];rec.ondataavailable=e=>{if(e.data.size)out.push(e.data)};const fin=new Promise(ok=>rec.onstop=ok);rec.start(500);let t0=performance.now(),end=0;
@@ -2018,7 +2029,7 @@ const BIKEV={
   const dots=`<span class="wdots">${[0,1,2,3,4,5,6].map(i=>{const d=day(mon+i),k=dkey(d);return `<i class="${days.has(k)?'ran':''}${k===today?' now':''}">${d.getDate()}</i>`}).join('')}</span>`;
   return `<section class="card"><div class="row"><b class="ct">${tr(['Velosiped modu','Bike mode','Режим велосипеда'])}</b>${spIco('bike')}</div><div class="three"><div><b>${wk.toFixed(1)}</b><span>${tr(['km · 7 gün','km · 7 days','км · 7 дней'])}</span></div><div><b>${kmOf(a).toFixed(1)}</b><span>${tr(['km · cəmi','km · total','км · всего'])}</span></div><div><b>${a.length}</b><span>${tr(['sürüş','rides','поездки'])}</span></div></div></section>
 <section class="mhero">${riderFill(st.goal?Math.min(1,mk/st.goal):0)}<span class="mut">${t('thismonth')}</span><span class="num">${mk.toFixed(1)}</span><span class="of">/ ${st.goal} km</span><span class="left">${goalLeft(mk)}</span>${dots}<span class="mut">${sk} ${t('daysrow')}</span></section>${rideList()}${bikeAds()}`},
- run:()=>`<h2>${spName('bike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${riderSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${rideList()}`,
+ run:()=>`<h2>${spName('bike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${grBar()}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${riderSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${rideList()}`,
  league:()=>{const hos=st.ltab==='hosp',p=st.per||'month',now=new Date();
   const from=p==='all'?0:p==='week'?+day(-((now.getDay()+6)%7)).setHours(0,0,0,0):+new Date(now.getFullYear(),now.getMonth(),1),mine=kmOf(rides().filter(x=>x.at>=from));
   const tabs=`<h2>${t('league')} · ${spName('bike')}</h2><div class="seg">${[['month','lmonth'],['hosp','lhosp']].map(([k,l])=>`<button data-a="ltab:${k}" aria-pressed="${hos===(k==='hosp')}">${t(l)}</button>`).join('')}</div>`;
@@ -2072,7 +2083,7 @@ const HIKEV={
   const dots=`<span class="wdots">${[0,1,2,3,4,5,6].map(i=>{const d=day(mon+i),k=dkey(d);return `<i class="${days.has(k)?'ran':''}${k===today?' now':''}">${d.getDate()}</i>`}).join('')}</span>`;
   return `<section class="card"><div class="row"><b class="ct">${tr(['Dağ yürüşü modu','Hike mode','Режим похода'])}</b>${spIco('hike')}</div><div class="three"><div><b>${wk.toFixed(1)}</b><span>${tr(['km · 7 gün','km · 7 days','км · 7 дней'])}</span></div><div><b>${kmOf(a).toFixed(1)}</b><span>${tr(['km · cəmi','km · total','км · всего'])}</span></div><div><b>${a.length}</b><span>${tr(['yürüş','hikes','походы'])}</span></div></div></section>
 <section class="mhero">${hikeFill(Math.min(1,mk/hkGoal()))}<span class="mut">${t('thismonth')}</span><span class="num">${mk.toFixed(1)}</span><span class="of">/ ${hkGoal()} km</span><span class="left">${leftT(mk,hkGoal())}</span>${dots}<span class="mut">${sk} ${t('daysrow')}</span></section>${hikeList()}${hikeAds()}`},
- run:()=>`<h2>${spName('hike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${hikerSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${hikeList()}`,
+ run:()=>`<h2>${spName('hike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${grBar()}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${hikerSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${hikeList()}`,
  league:()=>{const hos=st.ltab==='hosp',p=st.per||'month',now=new Date();
   const from=p==='all'?0:p==='week'?+day(-((now.getDay()+6)%7)).setHours(0,0,0,0):+new Date(now.getFullYear(),now.getMonth(),1),mine=kmOf(hikes().filter(x=>x.at>=from));
   const tabs=`<h2>${t('league')} · ${spName('hike')}</h2><div class="seg">${[['month','lmonth'],['hosp','lhosp']].map(([k,l])=>`<button data-a="ltab:${k}" aria-pressed="${hos===(k==='hosp')}">${t(l)}</button>`).join('')}</div>`;
@@ -2100,7 +2111,7 @@ const drawMap0=drawMap;drawMap=function(){if(spMode()!=='hike'){if(map)map.pkfit
 const people0=peopleSvg;peopleSvg=(...a)=>spMode()==='hike'?'':people0(...a);
 const pp0=drawPeople;drawPeople=(...a)=>spMode()==='hike'?undefined:pp0(...a);
 const mapBase=V.map;V.map=()=>spMode()==='hike'?peakMap():mapBase();
-const hikeRun=()=>{const i=st.pk;return `<h2>${tr(['Zirvəyə yürüş','Climb a peak','Поход на вершину'])}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div>
+const hikeRun=()=>{const i=st.pk;return `<h2>${tr(['Zirvəyə yürüş','Climb a peak','Поход на вершину'])}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${grBar()}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div>
 <h2>${tr(['Zirvəni seçin','Choose a peak','Выберите вершину'])}</h2><div class="card alist">${PEAKS.map(([n,m],k)=>`<button class="arow${i===k?' pksel':''}" data-pk="${k}" aria-pressed="${i===k}"><span class="aic">${spIco('hike')}</span><span><b>${tr(n)}</b><small>${m} m${herePos()?' · '+away(k):''}</small></span><b>${i===k?'✓':''}</b></button>`).join('')}</div>
 ${herePos()?'':`<button class="modego" data-pk="me">${tr(['Harada olduğumu tap','Find where I am','Найти, где я'])}</button>`}
 <button class="go" data-a="start"${i==null?' disabled':''}>${hikerSvg('gobike')}${t('start')}</button><p class="mute">${i==null?tr(['Başlamaq üçün zirvə seçin.','Choose a peak to start.','Чтобы начать, выберите вершину.']):tr(PEAKS[i][0])+' · '+PEAKS[i][1]+' m'}. ${tr(['Məsafə düz xətlədir, bu, marşrut bələdçisi deyil.','Distance is a straight line, not route guidance.','Расстояние по прямой, это не навигация.'])}</p>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${hikeList()}`};
@@ -2280,7 +2291,7 @@ let introAt=0,introDue=true;
 const INTRO=2200;
 function introFrame(){const num=st.view==='home'&&document.querySelector('.mhero .num');if(!num){introAt=0;return}
  if(num.dataset.to===undefined)num.dataset.to=num.textContent;
- const q=Math.min(1,(performance.now()-introAt)/(spMode()==='swim'?2700:INTRO)),e=1-Math.pow(1-q,3),to=+num.dataset.to,f=document.querySelector('.mhero .gfig');
+ const q=Math.min(1,(performance.now()-introAt)/(spMode()==='swim'?2700:spMode()==='run'?1000:INTRO)),e=1-Math.pow(1-q,3),to=+num.dataset.to,f=document.querySelector('.mhero .gfig');
  num.textContent=(to*e).toFixed(num.dataset.int?0:1);
  if(f&&f.classList.contains('ftfig'))liftPose(f,(1-Math.cos(Math.PI*3*q))/2);
  if(f){const run=f.querySelector('.fb'),bike=f.querySelector('.rfill');
@@ -2526,6 +2537,472 @@ calCss.textContent+=`.cfound{display:grid;border:0!important}.cfound:empty{displ
 #nav .tcal{position:relative}#nav .tcal.dot::after{content:'';position:absolute;top:7px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff3b30}`;
 document.head.appendChild(calCss);
 
+// ---- platform ranking posts: last week, last month, last year; shown once on opening and kept on the home page
+const Y26=[['Dr. Elbrus Rəsulov',3333.2,'Gəncə ş.'],['Dr. Nicat Cəlil',2700.3,'Naxçıvan MR'],['Dr. Ziya Aşuroğlu',1884],['Dr. Murad Mehmanoğlu',1883.1],['Dr. Ağa Ağazadə',1827],['Dr. Namiq Nadirov',1763.5],['Dr. Rəşad Quliyev',1698.1],['Dr. Qədir Rüstəmov',1193.2],['Dr. Hüseyn Hüseynzadə',1191],['Dr. Samir Hüseynov',604.2],['Dr. Nabat Ağayeva',384.7]];
+let lgTab='y',lgAll=false;
+function lgRange(p){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ if(p==='w'){const b=new Date(d);b.setDate(d.getDate()-(d.getDay()+6)%7);const a=new Date(b);a.setDate(b.getDate()-7);return [a,b]}
+ if(p==='m')return [new Date(d.getFullYear(),d.getMonth()-1,1),new Date(d.getFullYear(),d.getMonth(),1)];
+ return [new Date(d.getFullYear()-1,0,1),new Date(d.getFullYear(),0,1)]}
+const lgKey=p=>p+':'+iso(lgRange(p)[0]);
+function lgTitle(p){const [a,b]=lgRange(p),e=new Date(b-864e5),dm=x=>x.getDate()+' '+calMonths()[x.getMonth()];
+ if(p==='y')return a.getFullYear()+tr(['-ci il qaçış statistikası',' running statistics',': статистика бега за год']);
+ if(p==='m')return calMonths()[a.getMonth()]+' '+a.getFullYear()+tr([' · ayın sıralaması',' · monthly ranking',' · рейтинг месяца']);
+ return dm(a)+' – '+dm(e)+tr([' · həftənin sıralaması',' · weekly ranking',' · рейтинг недели'])}
+// real members' runs where the app has them; the local demo shows labelled sample numbers
+function lgRows(p){const [a,b]=lgRange(p),inR=t=>t>=+a&&t<+b;let r,sample=false;
+ if(p==='y'&&a.getFullYear()===2026)r=Y26.map(x=>({n:x[0],km:x[1],c:x[2]}));
+ else{const m={};
+  if(typeof REAL!=='undefined')REAL.forEach(x=>{if(inR(new Date(x.at).getTime()))m[x.n]=(m[x.n]||0)+x.d/1000});
+  else{sample=true;const k=p==='w'?.021:.085;Y26.forEach((x,i)=>m[x[0]]=+(x[1]*k*(1+((i*7+a.getDate())%5-2)/12)).toFixed(1))}
+  (st.runs||[]).forEach(x=>{if(!x.short&&inR(new Date(x.at).getTime())){const n=esc(st.name||t('you'));m[n]=(m[n]||0)+x.d/1000}});
+  r=Object.entries(m).map(([n,km])=>({n,km})).filter(x=>x.km>0)}
+ return {rows:r.sort((x,y)=>y.km-x.km),sample}}
+const lgKm=v=>(Math.round(v*10)/10).toString().replace('.',st.lang==='en'?'.':',');
+const lgList=(rows,anim)=>rows.map((x,i)=>`<li class="${i<3?'m'+(i+1):''}"${anim?` style="animation-delay:${(rows.length-1-i)*.14}s"`:''}><i>${i+1}</i><span><b>${x.n}</b>${x.c?`<small>${x.c}</small>`:''}</span><strong data-km="${x.km}">${lgKm(x.km)} km</strong></li>`).join('');
+const lgLogo=()=>{const s=document.querySelector('.logo svg:not(.bk svg)');return s?s.outerHTML:''};
+function lgPost(){const have=['w','m','y'].filter(p=>lgRows(p).rows.length);if(!have.length)return null;if(!have.includes(lgTab))lgTab=have[have.length-1];
+ const {rows,sample}=lgRows(lgTab),el=document.createElement('article');el.className='lgpost';
+ el.innerHTML=`<header><span class="lgav">${fig('navf')}</span><div><b>Doctor RUN</b><small>${tr(['Platforma paylaşımı','Posted by the platform','Пост платформы'])}${sample?' · '+tr(['Nümunə','Sample','Пример']):''}</small></div></header>
+ <div class="lgtabs">${[['w',['Həftə','Week','Неделя']],['m',['Ay','Month','Месяц']],['y',['İl','Year','Год']]].filter(([p])=>have.includes(p)).map(([p,l])=>`<button data-lg="tab:${p}" aria-pressed="${p===lgTab}">${tr(l)}</button>`).join('')}</div>
+ <h3>${lgTitle(lgTab)}</h3><ol class="lgl">${lgList(lgAll?rows:rows.slice(0,3))}</ol>
+ <footer>${rows.length>3?`<button data-lg="all">${lgAll?tr(['Yığ','Show less','Свернуть']):tr(['Hamısı','All','Все'])+' ('+rows.length+')'}</button>`:''}<button data-lg="share">${tr(['Paylaş','Share','Поделиться'])}</button></footer>`;
+ return el}
+function lgPop(){if(st.view!=='home'||document.getElementById('lgpop'))return;
+ st.lgSeen=st.lgSeen||[];const p=['y','m','w'].find(p=>!st.lgSeen.includes(lgKey(p))&&lgRows(p).rows.length);if(!p)return;
+ const {rows,sample}=lgRows(p),el=document.createElement('div');el.id='lgpop';el.dataset.p=p;
+ el.innerHTML=`<div class="lgin"><div class="lgbrand">${fig('navf')}<b>DOCTOR<br>RUN</b></div><h2>${lgTitle(p)}</h2>${sample?`<p>${tr(['Nümunə rəqəmlər','Sample numbers','Пример цифр'])}</p>`:''}<ol class="lgl in">${lgList(rows,true)}</ol><button data-lg="close">${tr(['Davam et','Continue','Продолжить'])}</button></div>`;
+ document.body.appendChild(el);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const a=performance.now(),n=[...el.querySelectorAll('[data-km]')];(function up(){const q=Math.min(1,(performance.now()-a)/2200);n.forEach(x=>x.textContent=lgKm(x.dataset.km*q)+' km');if(q<1&&el.isConnected)requestAnimationFrame(up)})()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lg]');if(!b)return;const [a,v]=b.dataset.lg.split(':');
+ if(a==='close'){const p=document.getElementById('lgpop').dataset.p;st.lgSeen=[...(st.lgSeen||[]).filter(k=>k[0]!==p),lgKey(p)];
+  // older issues still waiting stay on the home post instead of popping up one after another
+  for(const q of ['y','m','w'])if(!st.lgSeen.includes(lgKey(q)))st.lgSeen.push(lgKey(q));
+  lgTab=p;document.getElementById('lgpop').remove();save();introDue=true;draw()}
+ else if(a==='tab'){lgTab=v;lgAll=false;draw()}
+ else if(a==='all'){lgAll=!lgAll;draw()}
+ else if(a==='share'){const text='Doctor RUN · '+lgTitle(lgTab)+'\n'+lgRows(lgTab).rows.map((x,i)=>`${i+1}. ${x.n} — ${lgKm(x.km)} km`).join('\n');
+  if(navigator.share)navigator.share({text}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>b.textContent=tr(['Kopyalandı','Copied','Скопировано'])).catch(()=>{})}});
+
+// ---- room: one person makes it and invites, everyone presses Ready, the host starts for all. Used by the chase race and by the group run.
+// Phones only exchange name, ready mark and distance; no location is sent. The test version brings the server line (rtNet), the demo talks between tabs of this browser
+const RM_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',RM_MAX=9,RM_COL=['#7f9fc0','#8fb39a','#c9ad78','#a794c0','#c08f75','#7fb0b3','#bd90a6','#a9b184'];
+let RM=null,rmTick=0;
+const rmRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>RM_ABC[x%RM_ABC.length]).join('');
+const rmCode=s=>{s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return s.length===6&&[...s].every(c=>RM_ABC.includes(c))?s:''};
+const rmClean=s=>String(s||'').replace(/[<>"'&:`\\\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,16);
+const rmNum=(v,max)=>typeof v==='number'&&isFinite(v)&&v>=0?Math.min(v,max):0;
+const rmMine=()=>rmClean((st.name||'').replace(/^Dr\.? /,'').split(' ')[0]),rmGuest=id=>tr(['Qonaq','Guest','Гость'])+' '+id.slice(0,2); // the name comes from the profile, nobody types it
+const rmTab=code=>{const c=new BroadcastChannel('drrun-'+code);return {send:m=>c.postMessage(m),close:()=>c.close(),on:f=>{c.onmessage=e=>f(e.data)}}};
+const rmAll=()=>RM?[RM.me,...Object.values(RM.m)].sort((a,b)=>a.j-b.j||(a.id<b.id?-1:1)):[];
+const rmHost=()=>{const l=rmAll().filter(p=>!p.sim&&(p!==RM.me||RM.own||RM.met));return l[0]||null},rmIsHost=()=>!!RM&&rmHost()===RM.me;
+const rmLink=()=>location.origin+location.pathname+'?otaq='+RM.code;
+function rmOpen(kind,code){if(st.run&&st.run.state!=='done')return alert(tr(['Əvvəl gedən məşqi bitirin.','Finish your current workout first.','Сначала завершите текущую тренировку.']));
+ rmLeave();RM={code:code||rmRnd(6),own:!code,met:false,kind:kind||'',md:spMode(),km:0,st:'lobby',m:{},at:Date.now(),me:{id:rmRnd(8),j:Date.now(),n:rmMine(),r:false,d:0},net:null,up:true};
+ if(kind==='chase')RM.km=rcKm();
+ const on=ok=>{if(RM){RM.up=ok;if(ok)rmHi();rmDraw()}};
+ try{RM.net=(window.rtNet||rmTab)(RM.code,on);RM.net.on(rmGot)}catch(e){RM.up=false}
+ clearInterval(rmTick);rmTick=setInterval(rmBeat,3000);rmHi();rcBox.hidden=false;document.body.classList.add('calopen');rmDraw(1)}
+const rmSend=m=>{if(RM&&RM.net)try{RM.net.send({...m,id:RM.me.id})}catch(e){}};
+const rmHi=ask=>{if(RM)RM.me.n=rmMine()||rmGuest(RM.me.id);rmSend({t:'hi',n:RM.me.n,r:RM.me.r,j:RM.me.j,b:RM.st!=='lobby',q:!!ask||!RM.met,...(rmIsHost()?{k:RM.kind,md:RM.md,km:RM.km}:{})});};
+function rmBeat(){if(!RM)return;const t=Date.now();
+ if(RM.st==='lobby'){rmHi();let gone=0;for(const k in RM.m)if(!RM.m[k].sim&&t-RM.m[k].at>14000){delete RM.m[k];gone=1}if(gone||!RM.met&&t-RM.at>9000)rmDraw()}
+ else if(RM.st==='race'){rmPos();if(RM.kind==='run')rmStrip()}}
+// my distance: from the race, from its result, or from the group run being recorded
+function rmPos(){if(!RM)return;let o={d:0,v:0};
+ if(RM.kind==='run'){if(st.run&&st.run.state)o={d:+(st.run.dist/1000).toFixed(3),v:0,f:st.run.state==='done'?1:0}}
+ else if(RC){const me=RC.r[0];o={d:+me.d.toFixed(3),v:+(me.now||0).toFixed(1),f:me.fin||0,o:me.out||0}}
+ else if(rcLast){const me=rcLast.c[0];o={d:+rcLast.d.toFixed(3),v:0,f:me.fin||0,o:me.out||0,e:1}}
+ rmSend({t:'d',n:RM.me.n,...o})}
+function rmGot(m){if(!RM||!m||typeof m!=='object'||typeof m.id!=='string'||!/^[A-Z0-9]{8}$/.test(m.id)||m.id===RM.me.id)return;const t=Date.now();let p=RM.m[m.id];
+ if(m.t==='bye'){if(p){if(RM.st==='lobby')delete RM.m[m.id];else p.left=1;rmDraw()}return}
+ if(m.t==='hi'){const j=rmNum(m.j,9e15),n=rmClean(m.n)||tr(['Qonaq','Guest','Гость']);
+  if(!p){if(RM.st!=='lobby'){if(m.q)rmHi();return}if(Object.keys(RM.m).length>=RM_MAX-1)return;p=RM.m[m.id]={id:m.id,d:0};rcBeep(660,.1)}
+  if(!m.b)RM.met=true;  Object.assign(p,{n,j,r:m.r===true,at:t,b:m.b===true});if(m.q&&RM.st==='lobby')rmHi();
+  if(RM.st==='lobby'){if(rmHost()===p&&['chase','run'].includes(m.k)){const md=['run','bike','hike'].includes(m.md)?m.md:'run',km=rmNum(m.km,200);if(RM.kind!==m.k||RM.md!==md||RM.km!==km){if(RM.kind&&RM.km!==km)RM.me.r=false;RM.kind=m.k;RM.md=md;RM.km=km;if(spMode()!==md){st.mode=md;st.sport=md;save();draw()}}}rmDraw()}
+  return}
+ if(!p)return;p.at=t;
+ if(m.t==='go'&&RM.st==='lobby'&&rmHost()===p&&!p.sim){if(Array.isArray(m.w)&&!m.w.includes(RM.me.id))return;rmBegin(rmNum(m.in,8000),m.w)}
+ else if(m.t==='d'){if(RM.st==='lobby'){p.b=!m.e;return}p.d=rmNum(m.d,300);p.v=rmNum(m.v,90);p.f=rmNum(m.f,4e5);p.o=rmNum(m.o,4e5);p.e=!!m.e;p.got=t;if(RM.kind==='chase')rcNet(p);else rmStrip()}}
+function rmLeave(){clearInterval(rmTick);if(!RM)return;rmSend({t:'bye'});const n=RM.net;RM.sims&&RM.sims.forEach(clearTimeout);RM=null;rcSens.stop();if(n)setTimeout(()=>{try{n.close()}catch(e){}},300)}
+const rmOk=()=>{const l=rmAll();return l.length>1&&l.every(p=>p.r&&!p.b)};
+function rmGo(){if(!rmIsHost()||!rmOk())return;const end=performance.now()+6000,w=rmAll().map(p=>p.id),send=()=>rmSend({t:'go',in:Math.max(0,end-performance.now()),w});send();[600,1400].forEach(d=>setTimeout(send,d));rmBegin(6000,w)}
+function rmBegin(ms,w){RM.st='race';RM.t0=performance.now()+ms;const ids=Array.isArray(w)?w:null;for(const k in RM.m){if(ids&&!ids.includes(k))delete RM.m[k];else Object.assign(RM.m[k],{d:0,v:0,f:0,o:0,e:false,left:0,got:Date.now()})}
+ const who=Object.values(RM.m).sort((a,b)=>a.j-b.j);who.forEach((p,i)=>p.c=RM_COL[i%RM_COL.length]);
+ if(RM.kind==='chase'){rcStart(who);return}
+ const my=RM;rcBox.innerHTML=`<div class="chset rmcd"><p>${tr(['Birlikdə başlayırıq','Starting together','Стартуем вместе'])}</p><b id="rmcd"></b><p>${who.map(p=>esc(p.n)).join(' · ')}</p></div>`;let last=0;
+ const go=()=>{if(RM!==my)return;const s=Math.ceil((my.t0-performance.now())/1000);if(s>0){const e=document.getElementById('rmcd');if(e)e.textContent=s;if(s!==last&&s<4)rcBeep(440);last=s;setTimeout(go,100);return}
+  rcBeep(880,.4);rcBox.hidden=true;document.body.classList.remove('calopen');st.view='run';startRun(who.some(p=>p.sim));st.run.grp=who.map(p=>({n:p.n,c:p.c,id:p.id}));save();draw();scrollTo(0,0);const iv=setInterval(()=>RM===my?rmStrip():clearInterval(iv),1000)};go()}
+// ---- the waiting room
+const rmAv=(p,i)=>`<i style="--c:${p===RM.me?MC:RM_COL[(i+7)%8]}">${esc((p.n||'?').slice(0,1).toUpperCase())}</i>`;
+const RM_HOW=()=>rcKey()==='run'?['gps','step','spd']:['gps','spd'];
+const rmHowL={gps:[['Çöldə','Outdoors','На улице'],['telefon üzərimdə, GPS','phone on me, GPS','телефон при мне, GPS']],step:[['Trenajorda','Treadmill','На дорожке'],['telefon üzərimdə, addım','phone on me, steps','телефон при мне, шаги']],spd:[['Trenajorda','On a machine','На тренажёре'],['telefon qarşımda, + / −','phone in front, + / −','телефон передо мной, + / −']]};
+const rmHow=()=>RM_HOW().includes(st.chHow)?st.chHow:'gps';
+const rmHowBar=()=>`<label>${tr(['Necə qaçırsan?','How are you doing it?','Как бежишь?'])}</label><div class="chpick chhow">${RM_HOW().map(k=>`<button data-rm="how:${k}" aria-pressed="${rcX===1&&rmHow()===k}">${tr(rmHowL[k][0])}<small>${tr(rmHowL[k][1])}</small></button>`).join('')}</div>`;
+function rmDraw(top){if(!RM||RM.st!=='lobby')return;RM.me.n=rmMine()||rmGuest(RM.me.id);const y=rcBox.scrollTop,l=rmAll(),h=rmHost(),host=rmIsHost(),me=RM.me,wait=!RM.own&&!RM.met,n=l.filter(p=>p.r).length,chase=RM.kind==='chase';
+
+ const busy=!RM.met&&l.some(p=>p.b);rcBox.style.setProperty('--rc',MC);
+ const title=chase?rcTitle():RM.kind?tr(RM.md==='bike'?['Qrup sürüşü','Group ride','Групповой заезд']:RM.md==='hike'?['Qrup yürüşü','Group hike','Групповой поход']:['Qrup qaçışı','Group run','Групповая пробежка']):tr(['Otaq','Room','Комната']);
+ rcBox.innerHTML=`<div class="chset rm"><div class="chtop"><button data-rm="leave" aria-label="${t('back')}">✕</button><h2>${title}</h2></div>
+ <div class="rmcode"><small>${tr(['Otağın kodu','Room code','Код комнаты'])}</small><b>${RM.code}</b><div><button class="chgo" data-rm="invite">${tr(['Dəvət et','Invite','Пригласить'])}</button><button class="chalt" data-rm="copy">${tr(['Linki kopyala','Copy link','Копировать'])}</button></div></div>
+ ${RM.up?'':`<p class="rmwarn" role="status">${tr(['Əlaqə yoxdur, yenidən qoşulur…','No connection, reconnecting…','Нет связи, подключаемся…'])}</p>`}
+ ${wait?`<p class="rmwarn" role="status">${busy?tr(['Bu otaqda artıq başlayıblar. Bitirəndə qoşula bilərsən.','They have already started. You can join when they finish.','Они уже стартовали. Можно войти, когда закончат.']):Date.now()-RM.at>8500?tr(['Otaqda heç kim tapılmadı. Kodu yoxla və ya gözlə.','Nobody found in this room. Check the code or wait.','В комнате никого нет. Проверьте код или подождите.']):tr(['Otağa qoşulur…','Joining…','Подключаемся…'])}</p>`:''}
+ <label>${tr(['Otaqdakılar','In the room','В комнате'])} · ${l.length}<span>${n} / ${l.length} ${tr(['hazırdır','ready','готовы'])}</span></label>
+ <ol class="rmlist">${l.map((p,i)=>`<li class="${p.r?'ok':''}">${rmAv(p,i)}<span><b>${esc(p.n||tr(['Sən','You','Ты']))}</b><small>${[p===me?tr(['sən','you','ты']):'',p===h?tr(['ev sahibi','host','ведущий']):'',p.sim?tr(['nümunə','sample','пример']):''].filter(Boolean).join(' · ')}</small></span><em>${p.b?tr(['yarışdadır','still running','ещё бежит']):p.r?'✓ '+tr(['Hazır','Ready','Готов']):tr(['Gözləyir','Waiting','Ждёт'])}</em></li>`).join('')}</ol>
+ ${KEY==='drg-demo'&&host&&l.length<3?`<button class="chlink" data-rm="sim">${tr(['Nümunə dostlar əlavə et (demo)','Add sample friends (demo)','Добавить примеры (демо)'])}</button>`:''}
+ ${chase?`<label>${tr(['Məsafə','Distance','Дистанция'])}</label>${host?`<div class="chq four">${rcP().km.map(v=>`<button data-rm="km:${v}" aria-pressed="${RM.km===v}">${rcN(v)} km</button>`).join('')}</div>`:`<p class="rmkm"><b>${rcN(RM.km)} km</b></p>`}${rmHowBar()}<p class="chnote" id="rmsens">${rcSens.note()}</p>`:RM.kind?`<p class="chnote">${tr(['Hamı eyni yerdən başlayır. Hər telefon öz yolunu GPS ilə yazır, burada yalnız ad və kilometr paylaşılır.','Everyone starts from the same place. Each phone records its own route by GPS; only names and kilometres are shared here.','Все стартуют из одного места. Каждый телефон пишет свой маршрут по GPS, здесь видны только имена и километры.'])}</p>`:''}
+ <div class="rmfoot">${wait?'':`<button class="${me.r?'chalt':'chgo'}" data-rm="ready">${me.r?'✓ '+tr(['Hazıram (ləğv et)','I am ready (undo)','Я готов (отменить)']):tr(['Hazıram','I am ready','Я готов'])}</button>${host?`<button class="chgo" data-rm="go" ${rmOk()?'':'disabled'}>${l.length<2?tr(['Dostlarını gözləyirik','Waiting for friends','Ждём друзей']):rmOk()?tr(['Hamı üçün başlat','Start for everyone','Старт для всех']):tr(['Hamı hazır olsun','Everyone must be ready','Все должны быть готовы'])}</button>`:`<p>${rmOk()?tr(['Hamı hazırdır. Ev sahibi başladır.','Everyone is ready. The host starts.','Все готовы. Стартует ведущий.']):tr(['Hamı hazır olanda ev sahibi başladacaq.','The host starts when everyone is ready.','Ведущий даст старт, когда все готовы.'])}</p>`}`}</div></div>`;
+ rcBox.scrollTop=top?0:y;}
+function rmSim(){RM.sims=RM.sims||[];['Serxan','Hüseyn'].forEach((n,i)=>{const id=rmRnd(8),my=RM,at=(ms,f)=>my.sims.push(setTimeout(()=>{if(RM===my&&RM.st==='lobby')f()},ms));
+ at(500+i*900,()=>{RM.m[id]={id,n,j:Date.now(),r:false,sim:1,at:Date.now(),d:0,sv:[10.6,8.3][i]*rcP().k};rmDraw()});at(2200+i*1300,()=>{RM.m[id].r=true;rmDraw()})})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;const [a,v]=b.dataset.rm.split(':');
+ if(a==='new'){rmOpen(v);return}
+ if(a==='join'){const e=b.parentElement.querySelector('input'),c=rmCode(e.value);if(!c){e.value='';e.placeholder=tr(['Kod 6 işarədir','6 characters','Код из 6 знаков']);e.focus();return}if(RM&&RM.code===c)return;rmOpen('',c);return}
+ if(a==='how'){st.chHow=v;rcX=1;save();rcSens.stop();rcSens.ask(v);if(RM&&RM.st==='lobby'){if(RM.me.r&&v!=='spd')rcSens.start(v);rmDraw()}else rcAgain();return}
+ if(!RM)return;
+ if(a==='leave'){rmLeave();rcClose()}
+ else if(a==='invite'||a==='copy'){const url=rmLink(),text=tr(['Doctor RUN: otağıma qoşul, birlikdə başlayaq. Kod: ','Doctor RUN: join my room and start together. Code: ','Doctor RUN: заходи в мою комнату, стартуем вместе. Код: '])+RM.code,cp=()=>navigator.clipboard.writeText(text+'\n'+url).then(()=>{b.textContent=tr(['Kopyalandı ✓','Copied ✓','Скопировано ✓'])}).catch(()=>prompt(tr(['Linki kopyala','Copy the link','Скопируйте ссылку']),url));
+  if(a==='invite'&&navigator.share)navigator.share({text,url}).catch(e=>{if(e.name!=='AbortError')cp()});else cp()}
+ else if(a==='ready'){
+  RM.me.r=!RM.me.r;if(RM.kind==='chase'){if(RM.me.r){rcSens.ask(rmHow());rcSens.start(rmHow())}else rcSens.stop()}else if(RM.me.r&&navigator.geolocation)navigator.geolocation.getCurrentPosition(()=>{},()=>{},{enableHighAccuracy:true});rcBeep(RM.me.r?660:330,.1);rmHi();rmDraw()}
+ else if(a==='km'){if(!rmIsHost())return;RM.km=+v;rmHi();rmDraw()}
+ else if(a==='sim')rmSim();
+ else if(a==='go')rmGo();
+ else if(a==='again'){RM.st='lobby';RM.me.r=false;RM.sims=null;for(const k in RM.m){const p=RM.m[k];if(p.left||p.sim)delete RM.m[k];else{p.r=false;p.at=Date.now();p.b=!p.e}}RC=null;rcStopVid();cancelAnimationFrame(rcRaf);rmHi();rmDraw(1)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList&&ev.target.classList.contains('rmin'))ev.target.parentElement.querySelector('button').click()});
+addEventListener('pagehide',()=>{if(RM&&RM.st==='lobby')rmSend({t:'bye'})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RM&&RM.st==='lobby')rmHi(1)});
+const rmJoin=()=>`<div class="rmjoin"><input class="rmin" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${tr(['Otağın kodu','Room code','Код комнаты'])}" placeholder="${tr(['Otağın kodu','Room code','Код комнаты'])}"><button data-rm="join">${tr(['Daxil ol','Join','Войти'])}</button></div>`;
+// opened from an invitation link: join as soon as the sign-up screen is out of the way
+{const c=rmCode(new URLSearchParams(location.search).get('otaq'));if(c){try{sessionStorage.setItem('drg-otaq',c)}catch(e){}history.replaceState(null,'',location.pathname)}
+ const w=setInterval(()=>{let k='';try{k=sessionStorage.getItem('drg-otaq')}catch(e){}if(!k){clearInterval(w);return}if(document.getElementById('gate')||document.readyState!=='complete')return;clearInterval(w);sessionStorage.removeItem('drg-otaq');const p=document.getElementById('lgpop');if(p)p.remove();rmOpen('',k)},700)}
+
+// ---- group run: friends at the same place, same start, same route. Chosen on the run page, not on the home page
+const grNow=()=>st.grp||{on:false};
+function grBar(){const on=!!grNow().on;
+ return `<div class="seg grseg"><button data-gr="on:0" aria-pressed="${!on}">${tr(['Tək','Alone','Один'])}</button><button data-gr="on:1" aria-pressed="${on}">${tr(spMode()==='bike'?['Qrup sürüşü','Group ride','Группой']:spMode()==='hike'?['Qrup yürüşü','Group hike','Группой']:['Qrup qaçışı','Group run','Группой'])}</button></div>${on?`<div class="card grp"><b>${tr(['Bir otaq, bir start','One room, one start','Одна комната, один старт'])}</b><p class="mute">${tr(['Otaq yarat, dostlarını dəvət et. Kimin gəldiyi görünür, hamı “Hazıram” basandan sonra sən hamı üçün başladırsan.','Make a room and invite friends. You see who came, and when everyone is ready you start for all.','Создай комнату и пригласи друзей. Видно, кто пришёл; когда все готовы, ты даёшь старт всем.'])}</p><button class="btn" data-rm="new:run">${tr(['Otaq yarat və dəvət et','Make a room and invite','Создать комнату'])}</button>${rmJoin()}</div>`:''}`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gr]');if(!b)return;st.grp={on:b.dataset.gr==='on:1'};save();draw()});
+// with the group chosen, the big Start opens the room: the host starts for everyone there
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a="start"],[data-a="sim"]');if(!b||!grNow().on||!['run','bike','hike'].includes(spMode())||sport()==='tri'||st.view!=='run')return;ev.stopImmediatePropagation();ev.preventDefault();rmOpen('run')},true);
+// during the run: who is in the group and how far each one is
+function rmStrip(){const e=document.getElementById('grlive');if(!e||!RM||RM.kind!=='run')return;const t=Date.now();
+ if(st.run)Object.values(RM.m).forEach(p=>{if(p.sim&&!p.f)p.d=(st.run.dist/1000)*(p.sv>9*rcP().k?1.01:.985);const w=(st.run.grp||[]).find(w=>w.id===p.id);if(w)w.d=p.d*1000});
+ e.innerHTML=rmAll().map(p=>`<li><i style="--c:${p===RM.me?MC:p.c}"></i><b>${esc(p===RM.me?tr(['Sən','You','Ты']):p.n)}</b><span>${p===RM.me?(st.run?(st.run.dist/1000).toFixed(2):'0.00'):p.d.toFixed(2)} km</span><small>${p===RM.me?'':p.f?tr(['bitirdi','finished','финиш']):p.left?tr(['çıxdı','left','вышел']):!p.sim&&t-p.got>20000?tr(['əlaqə yoxdur','offline','нет связи']):''}</small></li>`).join('')}
+const drawNoRm=draw;draw=function(){drawNoRm.apply(this,arguments);if(!RM||RM.kind!=='run'||RM.st!=='race'||st.view!=='run'||!st.run||st.run.state==='done')return;const m=document.querySelector('.sheet .grn');if(!m||document.getElementById('grlive'))return;m.insertAdjacentHTML('afterend','<ol class="grlive" id="grlive"></ol>');m.remove();rmStrip()};
+const finNoRm=finishRun;finishRun=function(){if(RM&&RM.kind==='run'&&st.run){rmStrip();if(st.run.grp)for(const w of st.run.grp){const p=RM.m[w.id];if(p)w.d=Math.round(p.d*1000);delete w.id}}finNoRm.apply(this,arguments);if(RM&&RM.kind==='run'&&RM.st==='race'){rmPos();rmPos();rmLeave()}};
+// ---- chase race: a game for people in different places (run and bike only). Everyone starts at the same time and the Doctor RUN ambulance chases us
+const RC_BOTS=[['Serxan',11.2,'m',0],['Hüseyn',9.6,'m',1],['Samir',12.4,'m',2],['Nabat',8.8,'f',3],['Aysel',9.2,'f',4],['Orxan',10.4,'m',5],['Leyla',8.5,'f',6],['Rauf',11.6,'m',7]];
+const RC_CITY=[['Bakı','Baku','Баку'],['Gəncə','Ganja','Гянджа'],['Şəki','Sheki','Шеки'],['Sumqayıt','Sumgait','Сумгаит'],['Quba','Guba','Губа'],['Lənkəran','Lankaran','Ленкорань'],['Şuşa','Shusha','Шуша'],['Naxçıvan','Nakhchivan','Нахчыван']]; // sample places
+const RC_ADS=[['adidas','#0b0b0d','#fff'],['VELOLIDER','#e8730c','#fff'],['DECATHLON','#0a63b0','#fff']];
+// k = speed against running; km = quick choices; step; sp = speed buttons; top speed; road colours; dropped = rival colours too close to the mode colour
+const RC_MODE={
+ run:{k:1,km:[1,3,5,10],st:1,sp:[6,8,10,12,14],ds:.5,max:22,v:10,bg:['#17221b','#1c2a21','#34343c'],no:[],w:84,t:['Birgə qaçış','Run together','Бежим вместе'],q:['Neçə km qaçırıq?','How many km?','Сколько км бежим?'],did:['qaçdıq','done together','пробежали'],on:['Trenajorda','On a treadmill','На дорожке'],how:['Telefonu trenajorun üstünə qoy və qaç. Trenajorun sürətini ekranda da <b>+ / −</b> ilə seç.','Put the phone on the treadmill and run. Set the treadmill speed on the screen with <b>+ / −</b>.','Положи телефон на дорожку и беги. Скорость дорожки выставь на экране кнопками <b>+ / −</b>.']},
+ bike:{k:2.5,km:[10,20,40,60],st:5,sp:[15,20,25,30,35],ds:1,max:60,v:25,bg:['#17221b','#1c2a21','#34343c'],no:['#ff8a3d','#ffc53d'],w:112,t:['Birgə sürüş','Ride together','Едем вместе'],q:['Neçə km sürürük?','How many km?','Сколько км едем?'],did:['sürdük','ridden together','проехали'],on:['Velotrenajorda','On a bike trainer','На велотренажёре'],how:['Telefonu velotrenajorun üstünə qoy və sür. Sürəti ekranda da <b>+ / −</b> ilə seç.','Put the phone on the bike trainer and ride. Set your speed on the screen with <b>+ / −</b>.','Положи телефон на велотренажёр и крути. Скорость выставь на экране кнопками <b>+ / −</b>.']}};
+const rcP=()=>RC_MODE[spMode()]||RC_MODE.run,rcKey=()=>spMode(),rcHas=()=>!!RC_MODE[spMode()],rcN=v=>String(+v.toFixed(2));
+// every mode has its own icon: its figure in its colour
+const rcIcon=()=>{const k=spMode();return k==='run'?MARK:rcIcon[k]||(rcIcon[k]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 126 170 170" width="680" height="680"><g fill="none" stroke="${MC}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${FIG[k]}</g></svg>`))};
+const rcCols=()=>[spMode()==='run'?'#e5484d':MC,...RM_COL];
+let RC=null,rcPick=['Serxan','Hüseyn'],rcMy=0,rcX=1,rcRaf=0,rcLast=null,rcLock=null,rcAu=null;
+const rcKm=()=>(st.chKms||{})[rcKey()]||rcP().km[rcKey()==='run'?2:1];
+const rcBox=document.createElement('div');rcBox.id='chase';rcBox.hidden=true;document.body.appendChild(rcBox);
+const rcStage=document.createElement('div');rcStage.className='chstage';
+// Doctor RUN waits one minute per chosen km, then runs 8, 9, 10 and 11 km/h, a quarter of the distance each (other modes: scaled by k)
+const rcHead=()=>RC.km*60/rcP().k;
+const rcCar=(s,d)=>s<rcHead()?0:rcP().k*[8.5,10,12,14][Math.min(3,Math.floor(4*d/RC.km))];
+const rcName=r=>r.me?tr(['Sən','You','Ты']):r.n;
+const rcTitle=()=>tr(['Təqib yarışı','Chase race','Погоня']);
+const rcTime=s=>{s=Math.floor(s);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const rcM=m=>Math.abs(m)>=1000?(Math.abs(m)/1000).toFixed(2)+' km':Math.round(Math.abs(m))+' m';
+// finished first by time, then those still running or caught by distance
+const rcSort=l=>[...l].sort((a,b)=>(a.fin||1e9)-(b.fin||1e9)||b.d-a.d),rcOrder=()=>rcSort(RC.r);
+const rcGone=r=>r.quit?tr(['dayandı','stopped','остановился']):tr(['tutuldu','caught','пойман']);
+const rcTop=()=>Math.max(rcKey()==='run'?st.chBest||0:0,...(st.chLog||[]).filter(l=>(l.m||'run')===rcKey()).map(l=>l.d));
+const rcCard=()=>{if(!rcHas())return '';const b=rcTop();return `<button class="card chcard" data-ch="open"><span class="chic"><img src="${rcIcon()}" alt=""></span><span><b>${rcTitle()}</b><small>${tr(['Hərə öz yerində, yarış bir yerdə. Ambulans çatmadan finişə çat!','Everyone in their own city, one race. Finish before the ambulance gets you!','Каждый в своём городе, гонка общая. Успей до финиша раньше скорой!'])+(b?' · '+tr(['rekord','best','рекорд'])+' '+rcN(b)+' km':'')}</small></span><b>›</b></button>`};
+function rcBeep(f,d=.14){if(st.chMute)return;try{rcAu=rcAu||new (window.AudioContext||window.webkitAudioContext)();const o=rcAu.createOscillator(),g=rcAu.createGain(),n=rcAu.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(rcAu.destination);o.start();o.stop(n+d)}catch(e){}}
+async function rcAwake(on){try{if(on)rcLock=await navigator.wakeLock.request('screen');else if(rcLock){rcLock.release();rcLock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RC)rcAwake(true)});
+// spoken aloud too: in the app language, or by a Turkish voice when the phone has no Azerbaijani one
+function rcTalk(s){if(st.chMute||!window.speechSynthesis)return;try{const V=speechSynthesis.getVoices(),f=l=>V.find(v=>v.lang.toLowerCase().startsWith(l)),v=f(st.lang)||(st.lang==='az'?f('tr'):null);if(!v)return;
+ s=s.replace(/[^\p{L}\p{N}\s.,!?:-]/gu,'').replace(/(\d) m(?=[ .,!]|$)/g,(x,n)=>n+tr([' metr',' metres',' метров'])).replace(/(\d) km/g,(x,n)=>n+tr([' kilometr',' kilometres',' километров']));
+ if(st.lang==='az'&&!v.lang.toLowerCase().startsWith('az'))s=s.replace(/ə/g,'e').replace(/Ə/g,'E').replace(/x/g,'h').replace(/X/g,'H').replace(/q/g,'g').replace(/Q/g,'G');
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}catch(e){}}
+function rcSay(s,bad){rcTalk(s);const e=document.getElementById('chsay');if(!e)return;e.textContent=s;e.className='chsay on'+(bad?' bad':'');clearTimeout(rcSay.t);rcSay.t=setTimeout(()=>e.className='chsay',2600)}
+const rcField=who=>[{n:'',me:true,d:0,c:rcCols()[0]},...(who?who.map(p=>({n:p.n,id:p.id,net:!p.sim,v:p.sv||0,d:0,c:p.c,got:Date.now()})):rcX===1?[]:rcPick.map((n,i)=>{const b=RC_BOTS.find(b=>b[0]===n);return {n,v:b[1]*rcP().k,city:b[3],d:0,c:rcCols()[i+1]}}))];
+// ---- my own distance with the phone on the body: GPS outside, steps on a treadmill. Nothing is stored or sent but the kilometres
+const rcSens={how:'',d:0,w:0,v:0,acc:0,err:'',watch:null,last:null,f:[],
+ live(){return !!RC&&RC.s>=0&&!RC.pause&&!RC.over},
+ ask(how){if(how==='step'&&window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().then(x=>{if(x!=='granted'){rcSens.err='no';rcSens.show()}}).catch(()=>{})}, // iPhone asks once, only on a tap
+ start(how){if(this.how===how)return;this.stop();this.how=how;this.err='';this.acc=0;this.last=null;this.f=[];this.seen=0;
+  if(how==='gps'){if(!navigator.geolocation){this.err='no';return}this.watch=navigator.geolocation.watchPosition(p=>this.fix(p.coords.latitude,p.coords.longitude,p.coords.accuracy,p.timestamp),e=>{if(e.code===1){this.err='no';this.show()}},{enableHighAccuracy:true,maximumAge:0})}
+  else if(how==='step')addEventListener('devicemotion',this.move)},
+ stop(){if(this.watch!==null){navigator.geolocation.clearWatch(this.watch);this.watch=null}removeEventListener('devicemotion',this.move);this.how=''},
+ zero(){this.d=this.w=this.v=0;this.last=null;this.f=[]},
+ fix(la,lo,acc,t){this.acc=acc;this.show();if(acc>30)return;const p=[la,lo,t],l=this.last;if(!l||!this.live()){this.last=p;this.f=[];return}
+  const m=hav(l,p),s=(t-l[2])/1000;if(s<=0||m<4)return;if(m/s*3.6>(rcKey()==='bike'?85:30)){if((this.jump=(this.jump||0)+1)>=5){this.last=p;this.jump=0}return} // GPS jump or a vehicle
+  this.jump=0;this.last=p;this.d+=m/1000;this.f=[...this.f.filter(x=>t-x[1]<12000),[m,t,s]];const q=this.f.reduce((a,x)=>[a[0]+x[0],a[1]+x[2]],[0,0]);this.v=q[0]/q[1]*3.6;this.at=performance.now()},
+ move:e=>{const S=rcSens,a=e.accelerationIncludingGravity;if(!a||a.x===null)return;S.seen=1;const n=performance.now(),m=Math.hypot(a.x,a.y,a.z);S.g=S.g===undefined?m:S.g*.9+m*.1;const h=m-S.g;
+  if(h>2&&!S.up&&n-(S.sa||0)>250){S.up=1;const gap=n-(S.sa||0);S.sa=n;if(!S.live())return;const c=6e4/gap,len=(st.stepM||.95)*(gap<1500&&c>=135?1:.75);S.w+=len/(st.stepM||.95);S.d+=len/1000;S.at=n;if(gap<1500){S.f=[...S.f.slice(-7),[len,gap]];S.v=S.f.reduce((a,x)=>a+x[0],0)/S.f.reduce((a,x)=>a+x[1],0)*3600}}else if(h<.5)S.up=0},
+ tick(){if(performance.now()-(this.at||0)>8000)this.v=0},
+ note(){const h=rmHow(),no=this.err==='no';return h==='gps'?no?tr(['GPS-ə icazə yoxdur. Brauzerin ayarlarında məkana icazə ver.','No GPS permission. Allow location in the browser settings.','Нет доступа к GPS. Разрешите геолокацию в настройках.']):this.acc?(this.acc>30?tr(['GPS zəifdir, açıq yerə çıx','Weak GPS, move to an open place','Слабый GPS, выйдите на открытое место']):tr(['GPS hazırdır','GPS is ready','GPS готов']))+' · ±'+Math.round(this.acc)+' m':this.how==='gps'?tr(['GPS axtarılır…','Looking for GPS…','Ищем GPS…']):tr(['Telefon cibində və ya qolunda, məsafəni GPS ölçür. Ekran açıq qalsın.','Phone in a pocket or on the arm; GPS measures the distance. Keep the screen on.','Телефон в кармане или на руке, дистанцию меряет GPS. Экран не выключайте.'])
+  :h==='step'?no?tr(['Hərəkət sensoruna icazə verilmədi.','Motion sensor permission was refused.','Нет доступа к датчику движения.']):st.stepM?tr(['Addım uzunluğun yadda qalıb: ','Your step length is saved: ','Длина шага сохранена: '])+st.stepM.toFixed(2)+' m':tr(['Telefon cibində, addımlarını sayır. Birinci dəfə təxminidir: sonda trenajorun göstərdiyi km-i yaz, növbəti dəfə dəqiq olacaq.','Phone in a pocket, it counts your steps. The first time is approximate: enter the treadmill km at the end and the next time will be accurate.','Телефон в кармане, считает шаги. В первый раз примерно: в конце введите км с дорожки, дальше будет точнее.'])
+  :tr(['Telefonu qarşına qoy, trenajorun sürətini + / − ilə seç.','Put the phone in front of you and set the machine speed with + / −.','Положите телефон перед собой и выставьте скорость кнопками + / −.'])},
+ show(){const e=document.getElementById('rmsens');if(e)e.textContent=this.note()}};
+// news from another phone, during the race or after mine has ended
+function rcNet(p){const L=RC?RC.r:rcLast&&rcLast.room?rcLast.c:[],r=L.find(r=>r.id===p.id);if(!r)return;const km=RC?RC.km:rcLast.km,was=r.fin&&!r.est||r.out&&!r.est;r.got=Date.now();
+ if(was)return;r.nd=p.d;const end=p.f||p.o||p.e;
+ if(RC){r.d=Math.min(km,p.d);r.v=p.v;r.now=p.v;if(p.f){r.fin=p.f;r.d=km;rcSay(tr([`${r.n} finişə çatdı`,`${r.n} finished`,`${r.n} на финише`]))}else if(end){r.out=p.o||RC.s||1;r.quit=!p.o;rcSay(r.quit?tr([`${r.n} dayandı`,`${r.n} stopped`,`${r.n} остановился`]):tr([`Ambulans tutdu: ${r.n}`,`The ambulance caught ${r.n}`,`Скорая догнала: ${r.n}`]));rcBeep(330,.3)}return}
+ if(end){r.est=false;r.fin=p.f||0;r.out=p.f?0:p.o||1;r.quit=!p.f&&!p.o;r.d=p.f?km:p.d}
+ rcLast.r=rcSort(rcLast.c);const b=document.getElementById('chbd');if(b)b.innerHTML=rcBoard()}
+
+function rcSetup(){RC=null;rcX=1;rcSens.stop();rcAwake(false);rcStopVid();const km=rcKm(),P=rcP(),K=rcN(km),wait=Math.round(km/P.k*10)/10;
+ rcBox.style.setProperty('--rc',MC);if(rcMy<P.sp[0]/2||rcMy>P.max||rcSetup.m!==rcKey()){rcMy=P.v;rcSetup.m=rcKey()}
+ const log=(st.chLog||[]).filter(l=>(l.m||'run')===rcKey()).slice(0,3);
+ rcBox.innerHTML=`<div class="chset"><div class="chhero"><div class="chtop"><button data-ch="close" aria-label="${t('back')}">✕</button><h2>${rcTitle()}</h2></div></div>
+ <p class="chlead2">${tr([`Hamı eyni anda başlayır. <b>${wait} dəqiqə</b> sonra Dr. Run ambulansla arxanızca çıxır və getdikcə sürətlənir. Çatmadan finişə çat.`,`Everyone starts together. After <b>${wait} min</b> Dr. Run sets off in the ambulance and keeps getting faster. Reach the finish before he does.`,`Все стартуют вместе. Через <b>${wait} мин</b> Dr. Run выезжает на скорой и всё ускоряется. Успейте к финишу раньше.`])}</p>
+ <label>${tr(P.q)}</label><div class="chspd chkm"><button data-ch="k:-1" aria-label="−">−</button><span><b>${K} km</b></span><button data-ch="k:1" aria-label="+">+</button></div>
+ <div class="chq four">${P.km.map(v=>`<button data-ch="km:${v}" aria-pressed="${km===v}">${rcN(v)} km</button>`).join('')}</div>
+ <button class="chgo" data-rm="new:chase">${tr(['Otaq yarat və dəvət et','Make a room and invite','Создать комнату'])}</button>
+ ${rmJoin()}
+ ${rmHowBar()}<p class="chnote" id="rmsens">${rcSens.note()}</p>
+ <button class="chalt" data-ch="start">${tr(['Tək başla','Start alone','Начать одному'])}</button>
+ <button class="chlink" data-ch="sample">${tr(['Sınaq yarışına bax (1 dəqiqə)','Watch a sample race (1 minute)','Посмотреть пробную гонку (1 минута)'])}</button>
+ ${log.length?`<label>${tr(['Son yarışların','Your last races','Последние гонки'])}</label><ol class="chlog">${log.map(l=>`<li><span>${new Date(l.at).toLocaleDateString('ru-RU')}</span><b>${l.d.toFixed(2)} km</b><span>${rcTime(l.s)}</span></li>`).join('')}</ol>`:''}</div>`;
+ rcBox.querySelector('.chhero').prepend(rcStage);rcIdle=[{n:'',me:true,d:0,c:rcCols()[0]},...RC_BOTS.slice(0,4).map((b,i)=>({n:b[0],city:b[3],d:0,c:rcCols()[i+1]}))];rcDemo={x:[],ph:0,sc:0,at:0,t:0};rcGo()}
+let rcIdle=null,rcDemo=null;
+function rcGo(){cancelAnimationFrame(rcRaf);rcRaf=requestAnimationFrame(rcTick)}
+function rcStart(who){const how=rcX===1?rmHow():'spd',body=how!=='spd';if(body)rcSens.start(how);else rcSens.stop();rcSens.zero();
+ RC={s:who?-Math.max(0,RM.t0-performance.now())/1000:-4,at:performance.now(),car:0,x:rcX,room:!!who,how,body,game:true,v:{x:[],ph:0,sc:0},km:who?RM.km:rcKm(),h:[],r:rcField(who),say:{},pos:null};rcBox.style.setProperty('--rc',MC);
+ rcBox.innerHTML=`<div class="chrun"><div class="chtop chhead"><button data-ch="quit" aria-label="${t('back')}">✕</button><div class="chgap" id="chcar"></div><button data-ch="mute" aria-label="${tr(['Səs','Sound','Звук'])}">${st.chMute?'🔇':'🔊'}</button></div>
+ <div class="chview"><div class="chred" id="chred"></div> <div class="chsay" id="chsay" role="status"></div><div class="chcount" id="chcount"></div></div>
+ <div class="chnums"><div><b id="chdist">0.00</b><small>/ ${rcN(RC.km)} km</small></div><div><b id="chclock">0:00:00</b><small>${tr(['vaxt','time','время'])}</small></div><div><b id="chpos">1</b><small>${tr(['yer','place','место'])}</small></div></div>
+ <div class="chpanel">${body?`<div class="chspd chbody"><span><b id="chv">0.0</b><small>km/h · ${tr(['sürətin','your speed','твоя скорость'])}</small></span><p id="chsens"></p></div>`:`<div class="chspd"><button data-ch="v:-1" aria-label="−">−</button><span><b id="chv">${rcMy.toFixed(1)}</b><small>km/h · ${tr(['sürətin','your speed','твоя скорость'])}</small></span><button data-ch="v:1" aria-label="+">+</button></div>
+ <div class="chq">${rcP().sp.map(v=>`<button data-ch="set:${v}">${v}</button>`).join('')}</div>`}
+ <div class="chq ${who?'one':'two'}">${who?'':`<button data-ch="pause" id="chpause">${tr(['Fasilə','Pause','Пауза'])}</button>`}<button data-ch="finish">${tr(['Bitir','Finish','Завершить'])}</button></div></div></div>`;
+ rcBox.querySelector('.chview').prepend(rcStage);rcBox.scrollTop=0;if(!body)rcSpeed(rcMy);rcAwake(true);rcGo()}
+function rcSpeed(v){rcMy=+Math.max(0,Math.min(rcP().max,v)).toFixed(1);const e=document.getElementById('chv');if(e)e.textContent=rcMy.toFixed(1);rcBox.querySelectorAll('[data-ch^="set:"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch.slice(4)===rcMy))}
+// where everyone was during the race, for the video at the end
+function rcLog(force){const l=RC.h[RC.h.length-1];if(force||!l||RC.s-l[0]>=RC.km*18/rcP().k)RC.h.push([RC.s,RC.car,...RC.r.map(r=>r.out?null:r.d)])}
+function rcStep(dt){let left=dt;while(left>0&&!RC.over){const h=Math.min(1,left);left-=h;RC.s+=h;RC.car+=rcCar(RC.s,RC.car)*h/3600;rcLog();
+  RC.r.forEach((r,i)=>{if(r.out||r.fin)return;const t=Date.now();if(r.net){if(t-r.got<12000)r.d=Math.min(RC.km-.001,r.d+r.v*h/3600);else if(t-r.got>60000&&RC.car>=r.d)r.out=RC.s;return} // other phones decide for themselves
+   if(r.me&&RC.body){r.now=rcSens.v;r.d=Math.max(r.d,rcSens.d);if(RC.hold>performance.now()&&r.d<RC.km)return}else{r.now=r.me?rcMy:r.v*(1+.06*Math.sin(RC.s/240+i*2));r.d+=r.now*h/3600}
+   if(r.d>=RC.km){r.fin=Math.round((RC.s-(r.now?Math.min(h,(r.d-RC.km)/r.now*3600):0))*10)/10;r.d=RC.km;if(!r.me&&!RC.quiet)rcSay(tr([`${r.n} finişə çatdı`,`${r.n} finished`,`${r.n} на финише`]))}
+   else if(RC.car>0&&RC.car>=r.d){r.out=RC.s;if(!r.me&&!RC.quiet){rcSay(tr([`Ambulans tutdu: ${r.n}`,`The ambulance caught ${r.n}`,`Скорая догнала: ${r.n}`]));rcBeep(330,.3)}}});
+  if(RC.r[0].out||RC.r[0].fin)RC.over=true}}
+function rcTick(now){if(rcBox.hidden)return;
+ if(RC){const dt=Math.max(0,now-RC.at)/1000;RC.at=now;
+  rcSens.tick();if(dt>3&&RC.body)RC.hold=now+8000; // back from a locked screen: wait for a fresh position before judging
+  if(!RC.pause){if(RC.s<0){const a=Math.ceil(RC.s);RC.s+=RC.room?dt:Math.min(dt,.25);const b=Math.ceil(RC.s),c=document.getElementById('chcount');if(RC.s>=0){RC.s=0;c.textContent='';rcSay(tr(['Başladıq!','Go!','Старт!']));rcBeep(880,.4)}else if(a!==b||!c.textContent){c.textContent=b<-3?'':Math.max(1,-b)||1;if(c.textContent)rcBeep(440)}}
+   else rcStep(dt*RC.x)}
+  rcNews();rcHud(now);if(RC.over){rcEnd();return}}
+ rcDraw(now);rcRaf=requestAnimationFrame(rcTick)}
+// short messages: overtakes, Doctor RUN setting off and getting near
+function rcNews(){if(RC.s<=0)return;const me=RC.r[0],S=RC.say,once=(k,f)=>{if(!S[k]){S[k]=1;f()}};
+ RC.r.filter(r=>!r.out).forEach(r=>{if(!r.me&&!r.fin){const g=(r.d-me.d)*1000,w=S['a'+r.n]||0;if(g>6&&w!==1){if(w)rcSay(tr([`${r.n} səni keçdi`,`${r.n} passed you`,`${r.n} обогнал(а) тебя`]));S['a'+r.n]=1}else if(g<-6&&w!==-1){if(w){rcSay(tr([`${r.n} arxada qaldı!`,`You passed ${r.n}!`,`${r.n} позади!`]));rcBeep(660)}S['a'+r.n]=-1}}});
+ const km=Math.floor(me.d);if(RC.x===1&&km&&S.km!==km)rcSay(tr([`${km} km tamamdır!`,`${km} km done!`,`${km} км позади!`]));S.km=km;
+ if(RC.km-me.d<.5&&RC.km>=1)once('end',()=>rcSay(tr(['Son 500 metr!','Last 500 metres!','Последние 500 метров!'])));
+ const H=rcHead();if(RC.s>H-60&&RC.s<H)once('5',()=>rcSay(tr(['Ambulans 1 dəqiqəyə çıxır','The ambulance starts in 1 minute','Скорая выезжает через минуту'])));
+ if(RC.s>=H){const g=(me.d-RC.car)*1000;once('go',()=>{for(const k of [200,100,50])if(g<k)S['g'+k]=1;rcSay(tr(['Ambulans arxanca çıxdı!','The ambulance is after you!','Скорая выехала за тобой!']),1);rcBeep(300,.5)});
+  for(const k of [200,100,50])if(g<k)once('g'+k,()=>{rcSay(tr([`Ambulans ${k} m arxandadır!`,`The ambulance is ${k} m behind!`,`Скорая в ${k} м позади!`]),1);rcBeep(520,.25);if(navigator.vibrate)navigator.vibrate(k<200?[120,60,120]:80)})}}
+// if I keep this speed: seconds until Doctor RUN reaches me, or 0 when I finish first
+function rcEta(){let d=RC.car,m=RC.r[0].d,s=RC.s;const a=s;while(d<m&&s-a<36e3){s+=5;d+=rcCar(s,d)/720;m+=(RC.body?rcSens.v:rcMy)/720;if(m>=RC.km)return 0}return s-a}
+function rcHud(now){const $=i=>document.getElementById(i);if(!$('chclock'))return;const me=RC.r[0],gap=(me.d-RC.car)*1000,on=RC.s>=rcHead(),s=Math.max(0,RC.s);
+ $('chclock').textContent=rcTime(s);if(RC.body){$('chv').textContent=rcSens.v.toFixed(1);$('chsens').textContent=RC.how==='gps'?rcSens.note():rcSens.seen?tr(['Addımlar sayılır','Counting your steps','Считаем шаги']):tr(['Bu cihazda hərəkət sensoru tapılmadı','No motion sensor found on this device','Датчик движения не найден'])}$('chdist').textContent=me.d.toFixed(2);
+ if(on&&(!RC.eta||now-RC.eta[0]>1000||RC.pause))RC.eta=[now,rcEta()];const mn=on&&Math.max(1,Math.round(RC.eta[1]/60));
+ const eta=!on?'':RC.eta[1]?tr([`Bu sürətlə ${mn} dəqiqəyə çatacaq`,`Reaches you in ${mn} min at this speed`,`С этой скоростью догонит через ${mn} мин`]):tr(['Bu sürətlə finişə çatırsan','At this speed you make the finish','С этой скоростью успеваешь к финишу']);
+ $('chcar').innerHTML=on?`<small>${tr(['Ambulans səndən arxada','The ambulance is behind you by','Скорая позади тебя'])}</small><b>${rcM(gap)}</b><small class="${RC.eta[1]?'':'ok'}">${eta}</small>`:`<small>${tr(['Ambulans yola çıxır','The ambulance sets off in','Скорая выедет через'])}</small><b>${rcTime(rcHead()-s).slice(2)}</b><small>${tr(['İndi uzaqlaş!','Get ahead now!','Отрывайся!'])}</small>`;$('chcar').classList.toggle('bad',on&&gap<100);
+ $('chred').style.opacity=on?Math.max(0,Math.min(1,1-gap/150)):0;
+ const ord=rcOrder();$('chpos').textContent=(ord.findIndex(r=>r.me)+1)+' / '+ord.length}
+function rcEnd(){const me=RC.r[0],stop=RC.stopD!=null,s=stop?RC.stopS:me.fin||RC.s,rest=RC.r.slice(1).filter(r=>!r.out&&!r.fin);
+ // the others run on to the finish or until caught, so the final order is complete
+ if(rest.length){RC.quiet=true;let n=0;while(rest.some(r=>!r.out&&!r.fin)&&n++<1e5){RC.s++;rcLog();RC.car+=rcCar(RC.s,RC.car)/3600;for(const r of rest)if(!r.out&&!r.fin){if(r.net&&!r.est){r.est=true;r.nd=r.d;if(r.v<1)r.v=Math.max(3,Math.min(rcP().max,r.d/Math.max(60,RC.s)*3600))}r.d+=r.v/3600;if(r.d>=RC.km){r.d=RC.km;r.fin=RC.s}else if(RC.car>=r.d)r.out=RC.s}}}
+ rcLog(1);if(stop)me.quit=true;rcLast={room:RC.room,how:RC.how,w:rcSens.w,at0:Date.now(),h:RC.h,c:RC.r.map(r=>({...r})),d:me.d,s,x:RC.x,stop,km:RC.km,win:!!me.fin,r:rcOrder().map(r=>({...r}))};
+ if(RC.x===1&&me.d>=.05){const old=(st.chLog||[]).filter(l=>(l.m||'run')===rcKey()&&l.k===RC.km&&l.w),e={at:Date.now(),k:RC.km,m:rcKey(),w:me.fin?1:0,d:+me.d.toFixed(2),s:Math.round(s)};st.chLog=[e,...(st.chLog||[])].slice(0,20);rcLast.at=e.at;rcLast.rec=!!me.fin&&old.every(l=>l.s>e.s);rcBest()}
+ RC=null;rcSens.stop();rcAwake(false);if(rcLast.room)rmPos();if(navigator.vibrate)navigator.vibrate([200,80,200]);rcResult()}
+function rcFinish(){const me=RC.r[0];RC.stopS=Math.max(0,RC.s);RC.stopD=me.d;if(RC.s<0)RC.s=0;rcEnd()}
+function rcBest(){st.chBest=Math.max(0,...(st.chLog||[]).filter(l=>(l.m||'run')==='run').map(l=>l.d));save()}
+const rcBoard=()=>rcLast.r.map((r,i)=>`<li class="${r.me?'me':''}"><i style="background:${r.c}">${i+1}</i><b>${rcName(r)}</b><span>${r.est?tr(['hələ qaçır · ','still running · ','ещё бежит · '])+(r.nd||0).toFixed(2)+' km':r.fin?rcTime(r.fin):(r.out||r.quit?rcGone(r)+' · ':'')+r.d.toFixed(2)+' km'}</span></li>`).join('');
+function rcResult(){const L=rcLast,o=L.r,place=o.findIndex(r=>r.me)+1,rec=L.rec;cancelAnimationFrame(rcRaf);
+ const pace=L.d>.05?L.s/L.d:0;
+ rcBox.innerHTML=`<div class="chset chend"><div class="chcup"><img src="${rcIcon()}" alt=""></div><h2>${L.win?tr(['Finiş! Ambulans sənə çatmadı','Finish! The ambulance did not catch you','Финиш! Скорая тебя не догнала']):L.stop?tr(['Yarış bitdi','Race finished','Гонка завершена']):tr(['Ambulans səni tutdu','The ambulance caught you','Скорая тебя догнала'])}</h2>
+ <div class="chbig">${L.d.toFixed(2)}<small>${L.win?'':' / '+rcN(L.km)} km</small></div>${rec?`<div class="chrec">${tr(['Yeni rekord','New best','Новый рекорд'])}</div>`:''}
+ ${L.d>=.01?`<canvas class="chvid" id="chvid" width="720" height="1280"></canvas><button class="chgo" data-ch="vid" id="chvb">${VIDL()}</button>
+ <div class="chfix"><input id="chig" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="Instagram" placeholder="@instagram ${tr(['adın (istəsən)','name (optional)','(по желанию)'])}" value="${esc(st.chIg||'')}"></div>`:''}
+ <div class="chsteps"><div><b>${rcTime(L.s)}</b>${tr(['vaxt','time','время'])}</div><div><b>${pace?Math.floor(Math.round(pace)/60)+':'+String(Math.round(pace)%60).padStart(2,'0'):'–'}</b>${tr(['dəq/km','min/km','мин/км'])}</div><div><b>${place} / ${o.length}</b>${tr(['yer','place','место'])}</div></div>
+ <ol class="chboard" id="chbd">${rcBoard()}</ol>
+ ${L.at&&L.how!=='gps'?`<label for="chreal">${tr(['Trenajor neçə km göstərdi?','What distance did the treadmill show?','Сколько км показала дорожка?'])}</label><div class="chfix"><input id="chreal" inputmode="decimal" autocomplete="off" placeholder="${L.d.toFixed(2)}"><button data-ch="fix">${tr(['Düzəlt','Correct','Исправить'])}</button></div><p class="chnote" id="chfixn"></p>`:L.x===1||L.how==='gps'?'':`<p class="chnote">${tr(['Sınaq idi, nəticə yazılmadı.','This was a preview, the result is not saved.','Это была проба, результат не записан.'])}</p>`}
+ <button class="chgo" data-${L.room&&RM?'rm="again':'ch="open'}">${L.room&&RM?tr(['Otağa qayıt','Back to the room','Назад в комнату']):tr(['Yenidən','Again','Ещё раз'])}</button><button class="chalt" data-ch="close">${tr(['Bağla','Close','Закрыть'])}</button></div>`;rcBox.scrollTop=0;rcPlay()}
+function rcFix(){const v=parseFloat(document.getElementById('chreal').value.replace(',','.')),e=(st.chLog||[]).find(l=>l.at===rcLast.at);
+ if(!e||!(v>0&&v<100)||v/(e.s/3600)>25){document.getElementById('chfixn').textContent=tr(['Məsafə düzgün görünmür, yenidən yoxla.','That distance does not look right.','Проверь расстояние.']);return}
+ if(rcLast.how==='step'&&rcLast.w>50)st.stepM=+Math.max(.4,Math.min(2,v*1000/rcLast.w)).toFixed(3);e.d=+v.toFixed(2);rcLast.d=e.d;rcLast.r.find(r=>r.me).d=e.d;rcBest();rcResult()}
+const rcClose=()=>{rmLeave();RC=null;rcSens.stop();rcStopVid();rcAwake(false);cancelAnimationFrame(rcRaf);rcBox.hidden=true;document.body.classList.remove('calopen');draw()};
+
+// ---- the scene: everyone side by side on one road seen from the side, the ambulance comes from behind. Live race, start page demo and film all use it
+const rcAgain=()=>{const y=rcBox.scrollTop;rcSetup();rcBox.scrollTop=y};
+const rcMark=new Image();let rcCv=null;
+const rcText=(g,x,X,Y,f,c,al='left')=>{g.font=f;g.textAlign=al;g.fillStyle=c;g.fillText(x,X,Y);return g.measureText(x).width},RCF='Manrope,sans-serif',RCB='"Barlow Condensed",sans-serif';
+// the Doctor RUN ambulance; Dr. Run leans out of the window and looks ahead. x = front bumper, y = road; about 236 by 120 units
+function rcCarPic(g,x,y,k,ph,small){const R='#d92c34';g.save();g.translate(x,y);g.scale(k,k);g.lineJoin=g.lineCap='round';g.fillStyle='#0006';g.beginPath();g.ellipse(-116,1,122,6,0,0,7);g.fill();
+ if(!small){const b=g.createLinearGradient(0,0,170,0);b.addColorStop(0,'#fff6d840');b.addColorStop(1,'#fff6d800');g.fillStyle=b;g.beginPath();g.moveTo(-4,-40);g.lineTo(170,-64);g.lineTo(170,2);g.lineTo(-4,-28);g.fill()}
+ g.translate(0,small?0:.8*Math.sin(ph*2));
+ const lit=Math.sin(ph*1.1)>0;g.fillStyle=lit?'#6fb4ff':'#2c5f9e';g.beginPath();g.roundRect(-92,-121,24,10,4);g.fill();if(lit&&!small){g.fillStyle='#6fb4ff22';g.beginPath();g.arc(-80,-116,30,0,7);g.fill()}
+ g.fillStyle='#eef0f3';g.beginPath();g.roundRect(-236,-112,176,96,7);g.fill(); // box
+ g.beginPath();g.moveTo(-62,-98);g.lineTo(-44,-98);g.quadraticCurveTo(-38,-98,-34,-92);g.lineTo(-18,-60);g.lineTo(-5,-53);g.quadraticCurveTo(0,-50,0,-42);g.lineTo(0,-22);g.quadraticCurveTo(0,-16,-6,-16);g.lineTo(-62,-16);g.fill();
+ g.fillStyle='#c9ced6';g.fillRect(-62,-98,2,82);g.fillStyle=R;g.fillRect(-236,-44,236,9);
+ g.fillStyle='#2a3038';g.beginPath();g.moveTo(-56,-91);g.lineTo(-45,-91);g.quadraticCurveTo(-41,-91,-39,-87);g.lineTo(-26,-59);g.lineTo(-56,-59);g.fill();
+ g.fillStyle=R;g.font='800 43px '+RCB;g.textAlign='center';g.textBaseline='alphabetic';g.fillText('DR. RUN',-148,-60);
+ g.fillStyle='#ffe9a8';g.beginPath();g.roundRect(-9,-43,9,11,3);g.fill();g.fillStyle='#3a414b';g.fillRect(-236,-20,236,6);
+ for(const w of [-190,-40]){g.fillStyle='#14171b';g.beginPath();g.arc(w,-15,17,0,7);g.fill();g.fillStyle='#aab1bb';g.beginPath();g.arc(w,-15,8,0,7);g.fill();g.strokeStyle='#4a515c';g.lineWidth=2.5;g.beginPath();g.moveTo(w-7*Math.cos(ph),-15-7*Math.sin(ph));g.lineTo(w+7*Math.cos(ph),-15+7*Math.sin(ph));g.stroke()}
+ // the logo figure: head and shoulders out of the window, one arm on the door, the other pointing ahead
+ const b=Math.sin(ph*.5)*1.5,p=new Path2D();p.moveTo(-50,-62);p.quadraticCurveTo(-44,-76,-29,-82+b);p.moveTo(-31,-80+b);p.lineTo(-14,-74+b);p.lineTo(3,-84+b);const h=new Path2D();h.arc(-20,-101+b,11,0,7);
+ g.strokeStyle='#fff';g.lineWidth=15;g.stroke(p);g.fillStyle='#fff';g.beginPath();g.arc(-20,-101+b,14.5,0,7);g.fill();g.strokeStyle=R;g.lineWidth=8.5;g.stroke(p);g.fillStyle=R;g.fill(h);
+ g.restore()}
+// a small round marker instead of a drawn person
+function rcPin(g,x,y,r,rad){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y+2,rad*.7,4,0,0,7);g.fill();y-=rad+5;g.beginPath();g.arc(x,y,rad,0,7);g.fillStyle=r.me?r.c:'#1b1f25';g.fill();g.lineWidth=r.me?4:3.5;g.strokeStyle=r.me?'#fff':r.c;g.stroke();g.textBaseline='middle';rcText(g,(r.me?st.name.replace(/^Dr\.? /,'')||rcName(r):r.n).slice(0,1).toUpperCase(),x,y+1,`800 ${Math.round(rad*.95)}px ${RCF}`,'#fff','center');g.textBaseline='alphabetic'}
+// standings with a thin progress line, used in the race and in the film
+function rcTable(g,x,y,w,rh,rows,km){rows.forEach((q,i)=>{const r=q.r,Y=y+rh*i,f=Math.min(25,rh*.5),mid=Y+rh*.56;rcText(g,i+1,x+4,mid,`700 ${f}px ${RCF}`,'#8b93a0');g.fillStyle=r.c;g.beginPath();g.arc(x+44,mid-f*.34,f*.28,0,7);g.fill();rcText(g,r.me?(st.name||rcName(r)):r.n,x+62,mid,`${r.me?800:600} ${f}px ${RCF}`,q.dim?'#7b828d':'#fff');rcText(g,q.x,x+w-4,mid,`600 ${f}px ${RCF}`,q.dim?'#7b828d':'#d5dae1','right');
+  g.fillStyle='#ffffff14';g.fillRect(x,Y+rh-4,w,2);g.fillStyle=r.me?r.c:'#ffffff55';g.fillRect(x,Y+rh-4,w*Math.min(1,q.d/km),2)})}
+/* S keeps the smooth movement: x, ph, sc, cx. o: c people, D km of each (null = caught), car km or 0, out = seconds since the finish,
+   stop = standing still, line = final order (indexes, best first), H height, base = road line, nm(r,i) = name lines */
+function rcScene(g,S,dt,o){const W=720,{c:C,D,car,out,stop,H,base}=o,hz=base-128,n=C.length;S.ph+=dt*(stop?3:10);S.sc+=stop?0:dt*240;
+ const tile=(v,w,fn)=>{for(let i=Math.floor(S.sc*v/w);i*w-S.sc*v<W;i++)fn(i*w-S.sc*v,i)},rnd=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)},T2=(...a)=>rcText(g,...a);
+ g.textBaseline='alphabetic';g.globalAlpha=1;let w=g.createLinearGradient(0,0,0,hz);w.addColorStop(0,'#101317');w.addColorStop(1,'#2a323c');g.fillStyle=w;g.fillRect(0,0,W,H);
+ for(const [v,a,ww,hh] of [[.08,'#222932',110,230],[.16,'#1b2027',150,140]])tile(v,ww,(x,i)=>{const h=hh*(.3+.7*rnd(i+ww));g.fillStyle=a;g.fillRect(x,hz-h,ww+1,h+2)});
+ g.fillStyle='#171a1f';g.fillRect(0,hz,W,H-hz);
+ tile(.6,560,(x,i)=>{const a=RC_ADS[((i%3)+3)%3];g.fillStyle='#20252c';g.fillRect(x,hz+6,290,54);g.strokeStyle='#3a414c';g.lineWidth=2;g.strokeRect(x,hz+6,290,54);T2(a[0],x+18,hz+43,`800 28px ${RCF}`,'#e4e7ec');T2(tr(['Reklam','Ad','Реклама']),x+278,hz+43,`600 13px ${RCF}`,'#8b93a0','right')});
+ g.fillStyle='#23272e';g.fillRect(0,base-44,W,96);g.fillStyle='#4a515c';g.fillRect(0,base-44,W,2);g.fillRect(0,base+50,W,2);g.fillStyle='#5b636f';tile(1,110,x=>g.fillRect(x,base+24,46,3));
+ const gate=(x,s)=>{g.fillStyle='#e4e7ec';g.fillRect(x,base-190,5,200);g.fillStyle=MC;g.fillRect(x,base-190,128,38);T2(s,x+66,base-161,`800 28px ${RCB}`,'#fff','center')};
+ if(o.from!=null&&o.from<4)gate(300-o.from*240,tr(['START','START','СТАРТ']));
+ if(out>0&&C.some(r=>r.fin)){const gx=800-Math.min(1.3,out)*520;gate(Math.max(124,gx),tr(['FİNİŞ','FINISH','ФИНИШ']))}
+ // one line: true order and gaps; markers keep one size however few we are
+ const near=D.map((d,i)=>({i,d})).filter(x=>x.d!==null||out>0),chase=car>0&&out<.4,rank=i=>o.line.indexOf(i);near.sort((a,b)=>out>0?rank(b.i)-rank(a.i):a.d-b.d);
+ const rad=n>6?19:22,X0=chase?292:60,X1=W-60,m=near.length,low=m>1?Math.min(rad*2+12,(X1-X0)/(m-1)):0,span=m>1?(near[m-1].d-near[0].d)*1000:0,free=Math.max(0,X1-X0-low*(m-1))*Math.min(1,span/400),want=[];let tot=0;
+ near.forEach((x,q)=>{if(q)tot+=out>0?Math.max(low,Math.min(104,(X1-X0)/Math.max(1,m-1))):low+free*(x.d-near[q-1].d)*1000/(span||1);want[x.i]=tot});const mid=(X0+X1)/2;
+ C.forEach((r,i)=>{const gone=want[i]===undefined,to=gone?-260:mid-tot/2+want[i];S.x[i]=S.x[i]===undefined?to:S.x[i]+(to-S.x[i])*(1-Math.exp(-dt*(gone?1.4:3)))});
+ if(chase){const lead=near.length?near[0].d-car:1,cx=Math.max(206,Math.min(...near.map(x=>S.x[x.i]))-rad-14-Math.max(0,Math.min(1,lead*1000/300))*60);S.cx=S.cx===undefined?-40:S.cx+(cx-S.cx)*(1-Math.exp(-dt*(S.cx<40?1.6:3)));rcCarPic(g,S.cx,base+8,.92,S.ph)}
+ else if(S.cx!==undefined&&out>0){S.cx-=dt*200;if(S.cx>-60)rcCarPic(g,S.cx,base+8,.92,S.ph)}else S.cx=undefined;
+ const order=C.map((r,i)=>i).sort((a,b)=>S.x[a]-S.x[b]),tags=[],rows=[],fs=n>6?19:22;
+ for(const i of order){const r=C[i],x=S.x[i];if(x<-120)continue;const [nm,sub]=o.nm(r,i);g.font=`700 ${fs}px ${RCF}`;const a=g.measureText(nm).width;g.font=`600 ${fs-4}px ${RCF}`;const tw=Math.max(a,sub?g.measureText(sub).width:0)+20,bx=Math.max(tw/2+(chase&&S.cx>0&&x>S.cx?S.cx+14:6),Math.min(W-tw/2-6,x));let q=0;while(rows[q]!==undefined&&bx-tw/2<rows[q]+4)q++;rows[q]=bx+tw/2;tags.push({r,x,bx,tw,nm,sub,y:base-rad*2-30-q*56})}
+ for(const q of tags){g.fillStyle='#ffffff40';g.fillRect(q.x-1,q.y+6,2,base-rad*2-8-q.y-6)}
+ for(const q of tags)rcPin(g,q.x,base,q.r,q.r.me?rad+3:rad);
+ for(const q of tags){g.fillStyle='#0d1013d8';g.beginPath();g.roundRect(q.bx-q.tw/2,q.y-(q.sub?42:22),q.tw,q.sub?50:30,8);g.fill();T2(q.nm,q.bx,q.y-(q.sub?21:0),`700 ${fs}px ${RCF}`,q.sub===undefined?'#ff8a8f':'#fff','center');if(q.sub)T2(q.sub,q.bx,q.y+1,`600 ${fs-4}px ${RCF}`,'#aab1bb','center')}}
+const rcWho=r=>r.me?rcName(r):r.n;
+// the screen during the race, and the demo on the start page
+function rcDraw(now){const w=rcStage.clientWidth,h=rcStage.clientHeight,V=RC?RC.v:rcDemo;if(!V||!w||!h||now-rcDraw.t<30)return;const dt=Math.min(.1,(now-rcDraw.t)/1000);rcDraw.t=now;if(rcMark.src!==rcIcon())rcMark.src=rcIcon();
+ if(!rcCv){rcCv=document.createElement('canvas');rcStage.append(rcCv)}
+ const q=Math.min(2.5,devicePixelRatio||1),g=rcCv.getContext('2d'),cw=Math.round(w*q),ch=Math.round(h*q);if(rcCv.width!==cw||rcCv.height!==ch){rcCv.width=cw;rcCv.height=ch}
+ const k=cw/720,H=ch/k,T2=(...a)=>rcText(g,...a);g.setTransform(k,0,0,k,0,0);
+ if(!RC){rcPlayDemo(g,V,dt,H);return}
+ const me=RC.r[0],go=RC.s>=0&&!RC.pause,sm=RC.v,car=RC.s>=rcHead()?Math.max(RC.car,1e-6):0;sm.go=(sm.go||0)+(go&&RC.s>0?dt:0);
+ const ord=rcOrder();rcScene(g,sm,go&&RC.s>0?dt:0,{c:RC.r,D:RC.r.map(r=>r.out?null:r.d),car,out:0,stop:false,H,base:H-76,top:80,from:sm.go,line:[],nm:r=>r.out?[r.n+' '+rcGone(r)]:[(r.fin?'✓ ':ord.indexOf(r)+1+'. ')+rcWho(r),r.me?'':r.fin?rcTime(r.fin).replace(/^0:/,''):(r.d>=me.d?'+':'−')+rcM((r.d-me.d)*1000)]});
+ // whole distance: start on the left, finish on the right
+ g.fillStyle='#121215d9';g.fillRect(0,0,720,72);const x0=44,bx=m=>x0+(540)*Math.min(1,m/RC.km);g.fillStyle='#ffffff38';g.beginPath();g.roundRect(x0,33,540,6,3);g.fill();g.fillStyle=MC;g.beginPath();g.roundRect(x0,31,Math.max(8,bx(me.d)-x0),6,3);g.fill();T2(rcN(RC.km)+' km',692,44,`700 22px ${RCF}`,'#d5dae1','right');
+ for(const r of [...RC.r].reverse()){if(r.out)continue;g.beginPath();g.arc(bx(r.d),36,r.me?11:8,0,7);g.fillStyle=r.c;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}
+ if(car)rcCarPic(g,Math.max(56,bx(car)),50,.2,0,1);
+ const room=H-76-72-250,rh=ord.length<5?Math.max(34,Math.min(54,room/ord.length)):40,fit=Math.min(ord.length,Math.floor(room/rh+.01));if(ord.length>1&&fit>1)rcTable(g,24,92,672,rh,ord.slice(0,fit).map(r=>({r,d:r.d,dim:!!r.out,x:r.out?rcGone(r):r.fin?rcTime(r.fin):r.d.toFixed(2)+' km'})),RC.km)}
+rcDraw.t=0;
+// 16 seconds that show the whole game: everyone starts at home, the ambulance comes, catches the slow ones, the others finish
+function rcPlayDemo(g,V,dt,H){V.t+=dt;if(V.t>16){V.t=0;V.x=[];V.cx=undefined}const s=Math.max(0,V.t-1.6),C=rcIdle,run=Math.min(s,10),out=s-10,v=i=>[1,1.13,.72,1.06,.82,1.1,.9,.78,1.03][i],car=run>3.2?(run-3.2)*1.4:0;
+ C.forEach((r,i)=>{const d=v(i)*run;r.d=Math.min(.5,d*.05);r.fin=v(i)>=1&&s>=10/v(i)?1:0;const hit=v(i)<1&&3.2*1.4/(1.4-v(i));r.out=hit&&hit<run?1:0});
+ const line=C.map((r,i)=>i).sort((a,b)=>v(b)-v(a)),caught=C.some(r=>r.out),stop=out>1.3;
+ rcScene(g,V,s>0||V.t===0?dt:0,{c:C,D:C.map(r=>r.out?null:r.d),car:car*.05,out:Math.max(0,out),stop,H,base:H-100,top:150,from:s,line,nm:r=>r.out?[r.n+' '+rcGone(r)]:[(stop?line.indexOf(C.indexOf(r))+1+'. ':'')+rcWho(r),r.me?'':tr(RC_CITY[r.city])]});
+ const x=out>0?tr(['Finişə çatan qalib gəlir','Reach the finish and you win','Добежал до финиша: победа']):caught?tr(['Ambulansın çatdığı adam oyundan çıxır','Anyone the ambulance catches is out','Кого догнала скорая, тот выбыл']):car?tr(['Sonra arxanızca maşın çıxır','Then the ambulance comes after you','Потом за вами выезжает скорая']):tr(['Hərə öz şəhərində, eyni anda başlayır','Each in their own city, same start','Каждый в своём городе, старт общий']);
+ g.fillStyle='#121215d9';g.fillRect(0,H-62,720,62);rcText(g,x,360,H-21,`800 30px ${RCF}`,'#fff','center')}
+// ---- the video at the end: everyone on one line, 9:16, 15 s; drawn live on the result page and recorded from the same canvas
+let rcVr=0,rcVs=null,rcBusy=false;
+const rcStopVid=()=>{cancelAnimationFrame(rcVr);rcVs=null};
+const RC_RUN=10.5,RC_LEN=15.5;
+function rcPlay(){rcStopVid();const c=document.getElementById('chvid');if(!c)return;const L=rcLast,S=rcVs={L,x:[],ph:0,sc:0,at:0,t:0,logo:new Image()};S.logo.src=LOGOW();rcMark.src=rcIcon();const g=c.getContext('2d');
+ const loop=now=>{if(rcVs!==S||rcBox.hidden||!c.isConnected)return;if(!S.rec&&now-S.at>30){const dt=S.at?Math.min(.1,(now-S.at)/1000):0;S.at=now;S.t+=dt;if(S.t>RC_LEN+1){S.t=0;S.x=[]}rcFrame(g,S,Math.min(S.t,RC_LEN),dt)}rcVr=requestAnimationFrame(loop)};rcVr=requestAnimationFrame(loop)}
+function rcFrame(g,S,t,dt){const L=S.L,H=L.h,W=720,n=L.c.length,T=H[H.length-1][0],s=Math.min(1,t/RC_RUN)*T,F=RCF,B=RCB,T2=(...a)=>rcText(g,...a);
+ let j=1;while(j<H.length-1&&H[j][0]<s)j++;const A=H[j-1]||H[0],Z=H[j]||A,k=Z[0]>A[0]?Math.min(1,(s-A[0])/(Z[0]-A[0])):1,at=i=>Z[i]===null||A[i]===null?null:A[i]+(Z[i]-A[i])*k;
+ const D=L.c.map((r,i)=>{const v=at(i+2);return v===null?v:Math.max(0,v)}),car=at(1),out=t-RC_RUN,hz=650;let w;g.setTransform(1,0,0,1,0,0);
+ const ig=(st.chIg||'').trim().replace(/^@?/,'@');
+ rcScene(g,S,dt,{c:L.c,D,car,out:Math.max(0,out),stop:out>1.3,H:1280,base:890,from:null,line:L.r.map(r=>L.c.findIndex(c=>c.c===r.c)),nm:(r,i)=>D[i]===null&&out<=0?[r.n+' '+rcGone(r)]:[r.me?(st.name||rcName(r)).split(' ')[0]:r.n,r.me?(ig.length>1?ig:''):r.city==null?'':tr(RC_CITY[r.city])]});
+ // top: logo and title; bottom: my numbers
+ w=g.createLinearGradient(0,0,0,210);w.addColorStop(0,'#0c0c10d0');w.addColorStop(1,'#0c0c1000');g.fillStyle=w;g.fillRect(0,0,W,210);if(S.logo.naturalWidth)g.drawImage(S.logo,40,44,84*S.logo.naturalWidth/S.logo.naturalHeight,84);
+ T2(rcTitle(),680,86,`800 46px ${B}`,'#fff','right');T2(new Date(L.at0).toLocaleDateString('ru-RU'),680,122,`600 24px ${F}`,'#ffffffb0','right');
+ g.fillStyle='#121215';g.fillRect(0,hz+330,W,300);const ms=Math.min(s,L.s),md2=D[0]===null||s>=L.s?L.d:Math.min(D[0],L.d),pr=Math.min(1,md2/L.km);
+ g.fillStyle='#ffffff26';g.fillRect(0,hz+330,W,10);g.fillStyle=MC;g.fillRect(0,hz+330,W*pr,10);
+ const dw=T2(md2.toFixed(2),40,1130,`800 150px ${B}`,'#fff');T2('km',54+dw,1130,`700 60px ${B}`,MC);T2(rcTime(ms),680,1130,`800 78px ${B}`,'#fff','right');
+ T2(car>0&&out<0&&D[0]!==null?tr(['Ambulans ','Ambulance ','Скорая '])+rcM((md2-car)*1000)+tr([' arxada',' behind',' позади']):n<2?rcN(L.km)+' km':n+' '+tr(['nəfər, hərə öz yerində','people, each at home','чел., каждый у себя']),40,1192,`700 28px ${F}`,'#ffffffd0');if(!L.room&&n>1)T2(tr(['Yoldaşlar simulyasiyadır','Others are simulated','Остальные симулируются']),680,1236,`600 20px ${F}`,'#ffffff90','right');
+ // standings above the road, live and then final
+ const fin=out>1.5,rh=Math.min(56,400/n),ls=(fin?L.r.map(r=>({r,d:r.d})):L.c.map((r,i)=>({r,d:D[i]===null?r.d:D[i],o:D[i]===null})).sort((a,b)=>b.d-a.d)).map(q=>{const r=q.r,f=r.fin&&(fin||s>=r.fin);return {...q,dim:fin?!!(r.out||r.quit)&&!r.est:q.o,x:fin&&r.est?tr(['hələ qaçır','still running','ещё бежит']):(fin?(r.out||r.quit):q.o)?rcGone(r)+' · '+r.d.toFixed(2)+' km':f?rcTime(r.fin):q.d.toFixed(2)+' km'}});
+ T2(fin?tr(['Nəticə','Result','Результат']):tr(['Canlı sıralama','Live standings','Ход гонки']),40,206,`700 24px ${F}`,'#8b93a0');T2(rcN(L.km)+' km',680,206,`700 24px ${F}`,'#8b93a0','right');rcTable(g,40,222,640,rh,ls,L.km)}
+async function rcRec(b){const S=rcVs,c=document.getElementById('chvid');if(!S||!c||rcBusy)return;
+ if(S.file){const f=S.file;if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return}
+ const type=window.MediaRecorder&&c.captureStream?['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(v=>MediaRecorder.isTypeSupported(v)):null;
+ if(!type){b.textContent=tr(['Bu brauzerdə olmur','Not supported here','Не поддерживается']);return}
+ rcBusy=true;S.rec=true;S.x=[];S.cx=undefined;S.ph=S.sc=0;const g=c.getContext('2d'),out=[];let ok=false;
+ try{rcFrame(g,S,0,0);const stream=c.captureStream(30),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:7e6});rec.ondataavailable=e=>{if(e.data.size)out.push(e.data)};const fin=new Promise(r=>rec.onstop=r);rec.start(500);let t=0,at=performance.now();
+  while(t<RC_LEN&&rcVs===S){const n=performance.now(),dt=Math.min(.12,(n-at)/1000);at=n;t+=dt;S.t=t;rcFrame(g,S,Math.min(t,RC_LEN),dt);b.textContent=Math.round(Math.min(.99,t/RC_LEN)*100)+'%';await new Promise(r=>setTimeout(r,Math.max(4,33-(performance.now()-n))))}
+  rec.stop();await fin;stream.getTracks().forEach(v=>v.stop());ok=rcVs===S;if(ok)S.file=new File(out,'doctor-run-teqib'+(type.includes('mp4')?'.mp4':'.webm'),{type:type.split(';')[0]})}catch(e){console.error(e)}
+ rcBusy=false;S.rec=false;S.at=0;S.t=0;S.x=[];if(rcVs===S)b.textContent=ok?tr(['Saxla və paylaş','Save or share','Сохранить']):tr(['Alınmadı','Failed','Не вышло'])}
+document.addEventListener('input',e=>{if(e.target.id!=='chig')return;st.chIg=e.target.value.replace(/[^\w.@]/g,'');save();if(rcVs&&!rcBusy){rcVs.file=null;document.getElementById('chvb').textContent=VIDL()}});
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ch]');if(!b)return;const [a,v]=b.dataset.ch.split(':');
+ if(a==='open'){rcBox.hidden=false;document.body.classList.add('calopen');rcSetup();rcBox.scrollTop=0}
+ else if(a==='quit'){if(RC&&RC.s>5&&!confirm(tr(['Yarışdan çıxım? Nəticə saxlanmayacaq.','Leave the race? The result will not be saved.','Выйти? Результат не сохранится.'])))return;rmLeave();rcSetup()}
+ else if(a==='close')rcClose();
+ else if(a==='sample'){rcX=60;rcMy=rcP().v;rcStart()}
+ else if(a==='vid')rcRec(b);
+ else if(a==='km'||a==='k'){const P=rcP();st.chKms={...st.chKms,[rcKey()]:a==='km'?+v:Math.max(P.st,Math.min(Math.max(42,P.km[3]*3),rcKm()+v*P.st))};save();rcAgain()}
+ else if(a==='start'){rcX=1;rcSens.ask(rmHow());rcStart()}
+ else if(a==='mute'){st.chMute=!st.chMute;save();b.textContent=st.chMute?'🔇':'🔊';if(st.chMute&&window.speechSynthesis)speechSynthesis.cancel()}
+ else if(a==='pause'&&RC){RC.pause=!RC.pause;b.textContent=RC.pause?tr(['Davam et','Resume','Продолжить']):tr(['Fasilə','Pause','Пауза'])}
+ else if(a==='finish'&&RC){if(confirm(tr(['Yarışı bitirim?','Finish the race?','Завершить гонку?'])))rcFinish()}
+ else if(a==='fix')rcFix();
+ else if(a==='set')rcSpeed(+v);
+ else if(a==='v')rcSpeed(rcMy+v*rcP().ds)});
+const drawNoLg=draw;
+draw=function(){drawNoLg();if(st.view!=='home')return;const m=document.getElementById('main'),seg=m.querySelector('.seg'),hero=m.querySelector('.mhero');
+ // run home has a feed, the other modes' homes do not
+ const p=lgPost();if(p){if(seg)seg.before(p);else m.append(p)}
+ {if(hero)hero.insertAdjacentHTML('afterend',rcCard());else m.insertAdjacentHTML('afterbegin',rcCard())}
+ lgPop()};
+const lgCss=document.createElement('style');lgCss.textContent=`.lgpost{background:#17171b;color:#fff;border-radius:20px;padding:14px;margin:12px 0}.lgpost header{display:flex;gap:10px;align-items:center}.lgpost header div{display:grid}.lgpost header small{color:#a5a5ad;font-size:12px}
+.lgav{width:42px;height:42px;border-radius:50%;background:#e3222d;display:grid;place-items:center;overflow:hidden}.lgav svg,.lgbrand svg{width:30px;height:32px}.lgbrand svg{width:60px;height:64px}
+.lgtabs{display:flex;gap:6px;margin:12px 0 4px}.lgtabs button{flex:1;border:0;border-radius:12px;padding:8px;background:#ffffff12;color:#fff;font:700 13px var(--body)}.lgtabs button[aria-pressed=true]{background:#e3222d}
+.lgpost h3,#lgpop h2{font:800 22px/1.1 var(--disp);text-transform:uppercase;margin:10px 0;text-align:center;color:#fff}
+.lgl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lgl li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff1f;color:#fff}.lgl i{font:800 20px var(--disp);font-style:normal;width:24px;text-align:center}.lgl span{display:grid;margin-right:auto;min-width:0}.lgl span b{font:700 14px var(--body)}.lgl small{font-size:11px;opacity:.8}.lgl strong{font:800 15px var(--body);color:#ff6b6b;white-space:nowrap}
+.lgl .m1{background:linear-gradient(100deg,#8a6a16,#d9b44a)}.lgl .m2{background:linear-gradient(100deg,#5d626b,#a9aeb6)}.lgl .m3{background:linear-gradient(100deg,#7a4526,#c07a4c)}.lgl .m1 strong,.lgl .m2 strong,.lgl .m3 strong{color:#fff}
+.lgl.in li{animation:lgin .5s cubic-bezier(.2,.9,.3,1.2) both}@keyframes lgin{from{transform:translateY(60px);opacity:0}}
+.lgpost footer{display:flex;gap:8px;margin-top:10px}.lgpost footer button{flex:1;border:0;border-radius:12px;padding:10px;background:#ffffff14;color:#fff;font:700 13px var(--body)}
+#lgpop{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 50% at 50% 0,#33181b,#121215 60%);overflow-y:auto;color:#fff}.lgin{max-width:440px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}.lgbrand{display:flex;justify-content:center;align-items:center;gap:10px;font:800 26px/1 var(--disp)}#lgpop p{text-align:center;color:#a5a5ad;margin:0 0 8px;font-size:12px}#lgpop .lgl{padding-bottom:10px}
+#lgpop [data-lg=close]{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));display:block;width:100%;margin:6px 0 14px;border:0;border-radius:16px;padding:15px;background:#e3222d;color:#fff;font:800 16px var(--body);box-shadow:0 6px 20px #000a}
+.chcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:linear-gradient(115deg,#5a1a22,#1d2447);color:#fff}.chcard>span:nth-child(2){display:grid;gap:2px;margin-right:auto}.chcard small{font-size:12px;opacity:.85}.chic{font-size:28px}
+#chase{position:fixed;inset:0;z-index:50;background:#111418;color:#fff;overflow-y:auto}#chase[hidden]{display:none}.chset{max-width:440px;margin:0 auto;padding:0 14px 24px;display:flex;flex-direction:column;gap:10px}
+.chhero{position:relative;height:min(46vh,380px);margin:0 -14px 4px;overflow:hidden;border-radius:0 0 24px 24px}.chhero .chtop{position:relative;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+.chtop{display:flex;align-items:center;gap:12px}.chtop h2{margin:0 auto 0 0;font:800 26px var(--disp);color:#fff;text-shadow:0 1px 8px #0008}.chtop button{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:#121215a8;color:#fff;font-size:17px}
+.chsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.chsteps div{background:#ffffff0d;border-radius:14px;padding:10px 8px;font:600 12px/1.3 var(--body);color:#c9c9d0}.chsteps b{display:block;font:800 22px/1.1 var(--disp);color:#fff;margin-bottom:2px}
+.chrule{list-style:none;margin:0;padding:0;display:grid;gap:9px}.chrule li{display:flex;align-items:center;gap:12px;font:500 14px/1.35 var(--body);color:#c9c9d0}.chrule b{color:#fff}.chrule i{width:36px;height:36px;flex:none;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font-size:18px;font-style:normal}.chrule i:has(img){background:#fff}.chrule img{width:22px;height:24px}.chlead span img{width:18px;height:20px;display:block}.chcup img{width:66px;height:72px;padding:12px 15px;border-radius:50%;background:#fff}.chgap small.ok{color:#3ddc84}.chspd.chkm button{height:48px}.chspd.chkm b{font-size:38px}#chase .chq.four{grid-template-columns:repeat(4,1fr)}
+.chwho{grid-auto-flow:row!important;grid-template-columns:repeat(4,1fr)}.chwho button{min-height:44px;align-content:center}.chvid{width:min(100%,38vh);min-width:210px;aspect-ratio:9/16;border-radius:20px;align-self:center;display:block}.chic img{width:28px;height:28px;object-fit:contain;display:block}.chrule img,.chlead span img,.chcup img{object-fit:contain}
+#chase p{margin:0;color:#c9c9d0;font-size:14px}#chase .chnote{font-size:12px;color:#a5a5ad}#chase label span{float:right;font-weight:600;color:#aab1bb}#chase label{color:#fff;font:700 13px var(--body);margin:6px 0 0}
+.chpick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.chpick button{border:0;border-radius:14px;padding:10px 2px;background:#ffffff10;color:#fff;font:700 13px var(--body);display:grid;justify-items:center}.chpick small{font-size:11px;opacity:.8}.chpick [aria-pressed=true],.chq [aria-pressed=true]{background:var(--rc)}
+.chgo,.chalt{border:0;border-radius:16px;padding:15px;background:var(--rc);color:#fff;font:800 16px var(--body)}.chalt{background:#ffffff14}
+.chlog{list-style:none;margin:0;padding:0}.chlog li{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #ffffff14;font-size:13px;color:#c9c9d0}.chlog b{color:#fff}
+.chstage{position:absolute;inset:0;overflow:hidden;background:#2a2a31}.chstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.chrun{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}.chview{position:relative;flex:1;min-height:270px;overflow:hidden}
+.chhead{align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}.chhead button{background:#ffffff18}.chgap{flex:1;display:grid;justify-items:center;text-align:center}.chgap small{font:600 13px/1.3 var(--body);color:#c9c9d0}.chgap b{font:800 58px/1 var(--disp);font-variant-numeric:tabular-nums}.chgap.bad b{color:#ff5a63}
+.chnums{display:grid;grid-template-columns:1fr 1.3fr 1fr;padding:8px 8px 6px;text-align:center}.chnums div{display:grid}.chnums b{font:800 32px/1 var(--disp);font-variant-numeric:tabular-nums}.chnums small{font-size:12px;color:#a5a5ad}
+.chlead{list-style:none;margin:0;padding:0 14px;font:700 14px var(--body)}.chlead li{display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid #ffffff1f}.chlead li.me{color:#ff8087}.chlead li.out{opacity:.55}.chlead i,.chboard i{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 12px var(--body);font-style:normal;color:#121215}.chlead span{margin-left:auto;font-variant-numeric:tabular-nums}
+.chred{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;box-shadow:inset 0 0 60px 4px #d92c3499}
+.chsay{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:.25s;z-index:2;padding:10px 18px;border-radius:16px;background:#fff;color:#121215;font:800 17px var(--body);text-align:center;width:max-content;max-width:84%;pointer-events:none}.chsay.on{opacity:1;transform:translate(-50%,-50%)}.chsay.bad{background:var(--rc);color:#fff}
+.chcount{position:absolute;inset:0;display:grid;place-items:center;font:800 150px var(--disp);text-shadow:0 4px 30px #000a;pointer-events:none}
+.chlead2{font-size:15px!important;line-height:1.5}.chlead2 b{color:#fff}.chlink{border:0;background:none;color:#aab1bb;font:600 14px var(--body);min-height:44px;text-decoration:underline;text-underline-offset:3px}.chbody{gap:16px}.chbody p{flex:1;text-align:right}
+.chpanel{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;background:#121215}.chspd{display:flex;align-items:center;justify-content:space-between}.chspd button{width:84px;height:62px;border:0;border-radius:18px;background:#ffffff18;color:#fff;font-size:34px}.chspd span{display:grid;justify-items:center}.chspd b{font:800 46px/1 var(--disp)}.chspd small{color:#a5a5ad;font-size:11px}
+.chq{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.chq.two{grid-template-columns:1fr 1fr}.chq button{min-height:44px;border:0;border-radius:12px;background:#ffffff12;color:#fff;font:700 14px var(--body)}
+.chboard{list-style:none;margin:0;padding:0;display:grid;gap:5px;text-align:left}.chboard li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#ffffff0d}.chboard li.me{background:#ffffff1f}.chboard b{margin-right:auto;font-size:14px}.chboard span{font:700 13px var(--body)}
+.chend{text-align:center;padding-top:calc(20px + env(safe-area-inset-top))}.chcup{font-size:60px;line-height:1}.chend h2{margin:0;color:#fff}.chbig{font:800 72px/1 var(--disp)}.chbig small{font-size:24px}.chrec{justify-self:center;align-self:center;padding:4px 12px;border-radius:10px;background:#d9b44a;color:#121215;font:800 13px var(--body)}
+.chfix{display:flex;gap:8px}.chfix input{flex:1;min-width:0;border:1px solid #ffffff3a;border-radius:14px;padding:12px;background:#ffffff0d;color:#fff;font:700 18px var(--body)}.chfix button{border:0;border-radius:14px;padding:0 18px;background:#ffffff1f;color:#fff;font:700 14px var(--body)}
+.chq.one{grid-template-columns:1fr}.rm .chtop{padding-top:calc(12px + env(safe-area-inset-top))}.rmcode{display:grid;justify-items:center;gap:4px;padding:16px;border-radius:18px;background:#1b2026}.rmcode small{color:#aab1bb;font-size:12px}.rmcode>b{font:800 46px/1 var(--disp);letter-spacing:.14em;margin-right:-.14em;user-select:all}.rmcode>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}.rmcode button{padding:13px 6px;font-size:15px}
+.rmlist{list-style:none;margin:0;padding:0;border-radius:18px;background:#1b2026;overflow:hidden}.rmlist li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #ffffff12}.rmlist li:first-child{border:0}.rmlist i{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;border:2px solid var(--c);font:800 14px var(--body);font-style:normal}.rmlist span{flex:1;min-width:0;display:grid}.rmlist b{font-size:15px;overflow:hidden;text-overflow:ellipsis}.rmlist small{font-size:12px;color:#aab1bb}.rmlist em{font:600 13px var(--body);color:#aab1bb}.rmlist .ok em{color:#5cc98a}
+.rmwarn{padding:12px 14px;border-radius:14px;background:#2a2416;color:#f0d9a0!important}.rmkm b{color:#fff;font:800 30px var(--disp)}.rmjoin input{min-width:0;width:100%;margin:0;border:1px solid #ffffff2e;border-radius:14px;padding:13px;background:#ffffff0d;color:#fff;font:700 16px var(--body)}.rmjoin{display:flex;gap:8px}.rmjoin input{flex:1;text-transform:uppercase}.rmjoin input::placeholder{text-transform:none}.rmjoin button{border:0;border-radius:14px;padding:0 18px;background:#ffffff1f;color:#fff;font:700 14px var(--body);white-space:nowrap}
+.grp .rmjoin{margin-top:8px}.grp .rmjoin input{background:transparent;color:inherit;border-color:var(--line,#8886)}.grp .rmjoin button{background:#3a3f47}
+.rmfoot{position:sticky;bottom:0;display:grid;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#11141800,#111418 18%)}.rmfoot p{text-align:center;padding:6px 0}.chgo:disabled{background:#ffffff14;color:#8b93a0}.chhow small{text-align:center;line-height:1.25}.rmcd{min-height:100%;justify-content:center;text-align:center}.rmcd b{font:800 150px/1 var(--disp);min-height:150px}
+.grlive{list-style:none;position:relative;margin:0 0 6px;padding:2px 14px;border-radius:16px;background:#ffffff10;color:#fff;max-height:150px;overflow-y:auto}.grlive li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.grlive li+li{border-top:1px solid #8883}.grlive i{width:10px;height:10px;border-radius:50%;background:var(--c)}.grlive b{flex:1}.grlive small{color:#aab1bb}.grlive small:empty{display:none}`;
+document.head.appendChild(lgCss);
+
 draw();loadPhotos();
 // ---- test version: accounts and shared runs (Supabase). The key below is the public one; access is enforced by database rules
 const SB='https://kdrxpnndfoesnfnrvflk.supabase.co',PUB='sb_publishable_4GGAV9mmH4BHK4dgN1zltQ_U2c5EqxO',AUTH='drg-test-auth';
@@ -2626,6 +3103,14 @@ async function sync(){
  finally{busy=false;if(again){again=false;sync()}}
 }
 // ---- training invitations between members (table public.invites, see schema.sql)
+// ---- room line: short messages between phones with the same room code (name, ready, distance). Nothing is written to the database
+window.rtNet=(code,up)=>{const topic='realtime:drrun-'+code;let w=null,f=null,n=0,hb=0,bad=0,end=false,ok=false;
+ const put=o=>{if(w&&w.readyState===1)w.send(JSON.stringify({ref:String(++n),...o}))};
+ const open=()=>{if(end)return;ok=false;w=new WebSocket(SB.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+PUB+'&vsn=1.0.0');
+  w.onopen=()=>{put({topic,event:'phx_join',join_ref:'1',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}}});clearInterval(hb);hb=setInterval(()=>put({topic:'phoenix',event:'heartbeat',payload:{}}),25000)};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.topic!==topic)return;if(m.event==='phx_reply'&&!ok){if(m.payload&&m.payload.status==='ok'){ok=true;bad=0;up(true)}else w.close()}else if(m.event==='broadcast'&&m.payload&&m.payload.event==='m'&&f)f(m.payload.payload);else if(m.event==='phx_close'||m.event==='phx_error')w.close()};
+  w.onclose=()=>{clearInterval(hb);if(end)return;up(false);setTimeout(open,Math.min(15000,1000*2**bad++))}};
+ open();return {send:m=>{if(ok)put({topic,event:'broadcast',join_ref:'1',payload:{type:'broadcast',event:'m',payload:m}})},on:g=>{f=g},close:()=>{end=true;clearInterval(hb);if(w)w.close()}}};
 window.calNet={
  async members(){const l=await call('/rest/v1/profiles?select=id,name&order=name');return l.filter(p=>p.id!==ses.id).map(p=>({id:p.id,name:safeName(p.name),img:faces&&faces[p.id]&&JPG.test(faces[p.id].img)?faces[p.id].img:''}))},
  send:(ids,ev)=>call('/rest/v1/invites',ids.map(to=>({to_id:to,ev}))),
@@ -2809,7 +3294,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='16669f652c';
+const BUILD='3585393576';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
