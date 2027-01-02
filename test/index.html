@@ -259,6 +259,12 @@ html{touch-action:pan-x pan-y;overscroll-behavior-y:none;-webkit-text-size-adjus
 main.back{transition:transform .28s cubic-bezier(.2,.8,.3,1)}@media (prefers-reduced-motion:reduce){#ptr.load .fb{animation:none}main.back{transition:none}}
 .avi{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.av{overflow:hidden}.tops button{width:80px}.tops{gap:6px}.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium .nm{font-size:13px}.phead{grid-template-columns:40px minmax(0,1fr) auto}.phead b{overflow-wrap:anywhere}.okmsg{font-weight:600;margin:12px 0 0}.oldsh .row{padding:6px 0}.avbtn{border:0;background:none;padding:0;color:inherit;position:relative;border-radius:50%}.avbtn>u{position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:50%;background:#fff;color:#161616;display:grid;place-items:center;text-decoration:none}.avbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.card.link b{min-width:0}
 button,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}nav .trun[aria-current="page"] i{display:grid;place-items:center}
+.mtabs{display:flex;margin:4px 0 12px;border-bottom:1px solid var(--line)}.mtabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 2px;color:var(--mute);font:600 13px var(--body)}.mtabs button[aria-pressed="true"]{color:#fff;border-bottom-color:var(--hot)}
+.line12{width:100%;display:block}.line12 text{fill:var(--mute);font-size:10px}.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.chg .card{margin:0;display:flex;flex-direction:column;gap:6px}.chg .btn{padding:10px;font-size:14px;margin-top:auto}.chg svg{width:58px;height:58px}
+.wlog{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;justify-items:center;min-height:52px}.wlog i{display:block;border-radius:50%;background:var(--line);width:6px;height:6px}.wlog button{border:0;border-radius:50%;background:var(--blue);color:#fff;font:700 10px var(--body);padding:0}
+.ivl{display:flex;align-items:flex-end;gap:2px;height:70px;margin:8px 0}.ivl i{flex:1;background:var(--hot);border-radius:2px}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin-bottom:10px}
 #gate{position:fixed;left:0;right:0;top:0;height:100%;z-index:3000;background:radial-gradient(120% 46% at 50% 0,#45171a 0,#1d1213 55%,#121212 100%) #121212;color:#fff;color-scheme:dark;overflow:hidden}
 #gate .gin{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
 #gate .gtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;min-height:48px}.gback{width:44px;height:44px;border:0;background:none;color:#fff;margin-left:-12px}#gate svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gback svg{width:26px;height:26px}
@@ -733,7 +739,7 @@ const canSend=()=>{const r=st.run;return r&&r.state==='done'&&st.reg&&!st.res&&r
 function startRun(sim){const n=Date.now();st.run={state:'on',sim,t0:n,clock:n,end:null,dist:0,pts:[],last:null,splits:[],mark:null,goal:sport()==='run'?st.reg:null};if(sport()==='bike')st.run.sport='bike';if(sport()==='tri'){const q=triOf();Object.assign(st.run,{sport:'tri',legs:[],plan:q.slice(2)})}st.run.spot=spot(st.run,null,n);startSensors()}
 function finishRun(){
  const r=st.run;r.end=r.pausedAt||now();r.state='done';stopSensors();if(r.sport){r.kept=keepAct(r);return}
- st.runs=st.runs.filter(x=>{if(x.short&&x.photo)keepPhoto(x.at,null);return !x.short});st.runs.unshift({short:r.dist<50,d:r.dist,s:elapsed(),total:Math.floor((r.end-r.t0)/1000),splits:r.splits.slice(),post:false,at:r.t0,sim:r.sim,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});
+ st.runs=st.runs.filter(x=>{if(x.short&&x.photo)keepPhoto(x.at,null);return !x.short});st.runs.unshift({short:r.dist<50,d:r.dist,s:elapsed(),total:Math.floor((r.end-r.t0)/1000),splits:r.splits.slice(),best:efforts(r.pts),post:false,at:r.t0,sim:r.sim,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});
 }
 setInterval(()=>{if(st.run&&st.run.state!=='done'){checkIdle();live();if(!st.run.sim)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.run&&st.run.state==='on'&&!st.run.sim)startSensors()});
@@ -1686,7 +1692,7 @@ if(document.fonts)document.fonts.load('700 40px "Barlow Condensed"','Dr. ƏĞİ�
 const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',map:'<path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.500"/>',run:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',league:'<path d="M5 21v-8M12 21V4M19 21v-11"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'};
 let lastV='';
 const BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',TABS=['home','map','run','league','me'];
-const UP={shop:'home',net:'home',events:'home',admin:'home',today:'home',feed:'home',body:'home',race:'home',card:'run',detail:'run',warm:'run',act:'run',edit:'me',awards:'me',connect:'me',shoes:'me'};
+const UP={shop:'home',net:'home',events:'home',admin:'home',today:'home',feed:'home',body:'home',race:'home',card:'run',detail:'run',warm:'run',act:'run',edit:'me',awards:'me',connect:'me',shoes:'me',stats:'me',log:'me',set:'me',ch:'league',plans:'run',str:'run'};
 let trail=[],held=false,backing=false;
 const inner=()=>!TABS.includes(st.view)||document.body.classList.contains('mapfull')||st.view==='warm';
 function goBack(){
@@ -1708,7 +1714,7 @@ function draw(){
  document.body.classList.toggle('fresh',lastV!==st.view);lastV=st.view;backBar();
  document.documentElement.lang=st.lang;
  document.getElementById('langs').innerHTML=L.map(l=>`<button data-a="lang:${l}" aria-pressed="${st.lang===l}">${l.toUpperCase()}</button>`).join('');
- const cur={shop:'home',net:'home',events:'home',admin:'home',today:'home',feed:'home',body:'home',card:'run',detail:'run',warm:'run',replay:'run',act:'run',edit:'me',awards:'me',connect:'me',shoes:'me'}[st.view]||st.view;
+ const cur={shop:'home',net:'home',events:'home',admin:'home',today:'home',feed:'home',body:'home',card:'run',detail:'run',warm:'run',replay:'run',act:'run',edit:'me',awards:'me',connect:'me',shoes:'me',stats:'me',log:'me',set:'me',ch:'league',plans:'run',str:'run'}[st.view]||st.view;
  document.getElementById('nav').innerHTML=Object.keys(ICON).map(k=>`<button data-a="go:${k}"${cur===k?' aria-current="page"':''} class="t${k}">${k==='run'?`<i>${fig('navf')}</i>`:`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`}${t(k)}</button>`).join('');
  document.getElementById('main').innerHTML=(V[st.view]||V.home)();
  document.body.classList.toggle('full',!!count||st.view==='run'&&!!st.run&&st.run.state!=='done');
@@ -1719,7 +1725,7 @@ function draw(){
  if(st.view==='card'&&document.getElementById('car')){slideTo(styleOf(st.runs[st.card]));markStyle();makeCards()}
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
-function readProfile(){for(const k of ['name','cty','spec','hosp']){const e=document.getElementById(k);if(e)st[k]=e.value.trim()}}
+function readProfile(){for(const k of ['name','cty','spec','hosp','bio','town','born','sex','wkg']){const e=document.getElementById(k);if(e)st[k]=e.value.trim()}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const [a,v]=b.dataset.a.split(':');if(a==='back'){if(st.view==='edit')readProfile();goBack();return}const was=msg;msg='';
@@ -1830,6 +1836,145 @@ let tapped={};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[role=button]:not(button)'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 st.runs.forEach((x,i)=>{if(x.fill&&!x.splits)sampleTrack(x,i)});
 st.won=st.won||{};LV.forEach(l=>{const x=st.runs.filter(x=>!x.short&&x.d>=l[0]*1000).pop();if(x&&!st.won[l[0]])st.won[l[0]]=x.at});
+// ---- progress, statistics, challenges, training plans, strength. Everything here is computed on the phone from the runs it already has
+const good=()=>st.runs.filter(x=>!x.short);
+const DISTS=[['400 m',400],['1/2 mil',805],['1K',1000],['1 mil',1609],['2 mil',3219],['5K',5000],['10K',10000],['15K',15000],['10 mil',16093],['20K',20000],[['Yarım marafon','Half marathon','Полумарафон'],21097],[['Marafon','Marathon','Марафон'],42195]];
+const dn=q=>Array.isArray(q[0])?tr(q[0]):q[0];
+function efforts(segs){ // fastest stretch of each distance inside one recording
+ const d=[0],t=[0];let first=true;
+ for(const g of segs){for(let i=1;i<g.length;i++){d.push(d[d.length-1]+hav(g[i-1],g[i]));t.push(t[t.length-1]+(g[i][2]-g[i-1][2])/1000)}first=false}
+ const out={};
+ for(const [,m] of DISTS){let i=0,b=0;for(let j=1;j<d.length;j++){if(d[j]-d[0]<m)continue;while(d[j]-d[i+1]>=m)i++;const v=t[j]-t[i];if(v>0&&(!b||v<b))b=v}if(b)out[m]=Math.round(b)}
+ return out}
+function effortsOf(x){ // older runs only have kilometre splits
+ const o={...x.best},sp=x.splits||[];
+ for(const [,m] of DISTS){let v=o[m];if(m%1000===0){const n=m/1000;for(let i=n-1;i<sp.length;i++){const q=sp[i]-(i>=n?sp[i-n]:0);if(!v||q<v)v=q}}
+  if(!v&&x.d>=m&&x.d<=m*1.02)v=x.s;if(v)o[m]=v}
+ return o}
+function bestOf(m,list=good()){const a=[];list.forEach(x=>{const v=effortsOf(x)[m];if(v)a.push({s:v,at:x.at,i:st.runs.indexOf(x)})});return a.sort((p,q)=>p.s-q.s)}
+const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=n=>String(n).padStart(2,'0');return h?h+':'+z(m)+':'+z(s%60):m+':'+z(s%60)};
+const hm=s=>{const m=Math.round(s/60);return (m<60?'':Math.floor(m/60)+' '+tr(['saat','h','ч'])+' ')+m%60+' '+tr(['dəq','min','мин'])};
+const monday=(k=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+k*7);return d.getTime()};
+const plus=(at,n)=>{const d=new Date(at);d.setDate(d.getDate()+n);return d.getTime()};
+const between=(l,a,b)=>l.filter(x=>x.at>=a&&x.at<b);
+const sumD=l=>l.reduce((a,x)=>a+x.d,0),sumS=l=>l.reduce((a,x)=>a+x.s,0);
+const H=a=>`<h2>${tr(a)}</h2>`,mu=a=>`<p class="mute">${tr(a)}</p>`,row=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+const sbtn=(s,label,cls='')=>`<button class="btn ${cls}" data-s="${s}">${label}</button>`;
+const link=(v,name,val='')=>`<button class="card link" data-a="go:${v}"><span>${name}</span><b class="r">${val||'›'}</b></button>`;
+function effortPts(x){const g=good(),ref=sumS(g)/(sumD(g)||1),p=x.s/(x.d||1);return Math.round(x.s/60*Math.min(2,Math.max(.5,(ref/p)**2)))}
+const kcal=m=>+st.wkg>30?Math.round(m/1000*st.wkg*1.036):0;
+const predict=(m,list=good())=>{let best=0;for(const [,d] of DISTS){if(d<1000)continue;const b=bestOf(d,list)[0];if(b){const v=b.s*(m/d)**1.06;if(!best||v<best)best=v}}return best};
+
+function line12(){
+ const w=[...Array(12)].map((_,i)=>{const a=monday(i-11);return {a,km:sumD(between(good(),a,plus(a,7)))/1000}}),mx=Math.max(5,...w.map(x=>x.km)),X=i=>8+i*25,Y=v=>92-v/mx*80,pts=w.map((x,i)=>X(i)+','+Y(x.km).toFixed(1));
+ let last=-1;const months=w.map((x,i)=>{const m=new Date(x.a).getMonth();if(m===last)return '';last=m;return `<text x="${X(i)}" y="108">${st.lang==='az'?AZM[m].slice(0,3):new Date(x.a).toLocaleDateString(loc(),{month:'short'})}</text>`}).join('');
+ const cur=between(good(),monday(),plus(monday(),7));
+ return `<section class="card"><b class="ct">${tr(['Bu həftə','This week','Эта неделя'])}</b><div class="three"><div><b>${(sumD(cur)/1000).toFixed(1)}</b><span>km</span></div><div><b>${Math.round(sumS(cur)/60)}</b><span>${tr(['dəqiqə','minutes','минут'])}</span></div><div><b>${paceOf(sumS(cur),sumD(cur))}</b><span>${t('pace')}</span></div></div>
+ <svg class="line12" viewBox="0 0 320 112" role="img" aria-label="${tr(['Son 12 həftə','Last 12 weeks','Последние 12 недель'])}: ${w.map(x=>x.km.toFixed(1)).join(', ')} km"><path d="M${X(0)},92 L${pts.join(' L')} L${X(11)},92Z" fill="var(--blue)" opacity=".22"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--hot)" stroke-width="2"/>${w.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.km).toFixed(1)}" r="3" fill="#121212" stroke="var(--hot)" stroke-width="2"/>`).join('')}<text x="318" y="${Y(mx)-3}" text-anchor="end">${mx.toFixed(0)} km</text>${months}</svg>
+ <button class="btn alt" data-a="go:log">${tr(['Məşq gündəliyi','Training log','Дневник тренировок'])}</button></section>`}
+function weekCards(){
+ const n=st.wg||3,done=between(good(),monday(),plus(monday(),7)).length,e=k=>between(good(),monday(k),monday(k+1)).reduce((a,x)=>a+effortPts(x),0),R=2*Math.PI*26;
+ return `<div class="two"><section class="card"><b>${tr(['Həftəlik hədəf','Weekly goal','Цель на неделю'])}</b><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="6" stroke-dasharray="${Math.min(1,done/n)*R} ${R}" transform="rotate(-90 32 32)"/></svg><div>${done} / ${n} ${tr(['qaçış','runs','пробежки'])}</div><div class="seg">${[2,3,4,5].map(k=>`<button data-s="wg:${k}" aria-pressed="${n===k}">${k}</button>`).join('')}</div></section>
+ <section class="card"><b>${tr(['Yük xalı','Effort','Нагрузка'])}</b><div class="num">${e(0)}</div><div class="mute">${tr(['bu həftə','this week','эта неделя'])}</div><div class="num"><small>${e(-1)}</small></div><div class="mute">${tr(['keçən həftə','last week','прошлая неделя'])}</div><small class="mute">${tr(['vaxt × temp, nəbzsiz','time × pace, no heart rate','время × темп, без пульса'])}</small></section></div>`}
+function predictCard(){
+ const old=good().filter(x=>x.at<Date.now()-30*864e5),rows=[['5K',5000],['10K',10000],['21.1',21097],['42.2',42195]].map(([n,m])=>{const v=predict(m);if(!v)return '';const o=predict(m,old),d=o?o-v:0;return row(`<b>${n}</b> <span class="mute">${paceOf(v,m)} /km</span>`,mmss(v)+(Math.abs(d)>=1?` <small style="color:var(${d>0?'--ok':'--warn'})">${d>0?'▼':'▲'} ${mmss(Math.abs(d))}</small>`:''))}).join('');
+ return `${H(['Yarış proqnozu','Race prediction','Прогноз на забег'])}<div class="card">${rows||mu(['Proqnoz üçün ən azı 1 km qaçış lazımdır.','Run at least 1 km to get a prediction.','Для прогноза пробегите хотя бы 1 км.'])}${rows?mu(['Ən yaxşı nəticənizdən təxmini hesablanır (Riegel düsturu).','Estimated from your best effort (Riegel formula).','Оценка по лучшему результату (формула Ригеля).']):''}</div>`}
+function prCard(){
+ const rows=[5000,1000,10000].map(m=>{const b=bestOf(m);if(!b.length)return '';const n=m/1000+'K';return b.slice(0,2).map((q,i)=>`<button class="arow" data-a="det:${q.i}"><span class="aic">${i?'🥈':'🥇'}</span><span><b>${i?tr(['İkinci ən sürətli ','Second fastest ','Второй результат ']):''}${n}${i?'':' PR'}</b><small>${num(q.at)}</small></span><b>${mmss(q.s)}</b></button>`).join('')}).join('');
+ return rows?`${H(['Ən yaxşı dərəcələr','Best efforts','Лучшие результаты'])}<div class="card alist">${rows}</div>`:''}
+
+const BIO=()=>[st.bio,st.town].filter(Boolean).map(esc).join(' · ');
+const oldMe=V.me;
+V.me=()=>{
+ const tab=st.mt||'p',head=meHead(),tabs=`${BIO()?`<p class="mute">${BIO()}</p>`:''}<div class="mtabs">${[['p',['İrəliləyiş','Progress','Прогресс']],['a',['Fəaliyyət','Activities','Активности']],['g',['Qalereya','Gallery','Галерея']],['m',['Daha çox','More','Ещё']]].map(([k,n])=>`<button data-s="mt:${k}" aria-pressed="${tab===k}">${tr(n)}</button>`).join('')}</div>`;
+ if(tab==='p')return oldMe().replace(head,()=>head+tabs+line12()+weekCards()+predictCard()+prCard());
+ if(tab==='a'){const all=[...good().map(x=>({at:x.at,h:`<button class="arow" data-a="det:${st.runs.indexOf(x)}"><span class="aic">${spIco('run')}</span><span><b>${(x.d/1000).toFixed(2)} km</b><small>${num(x.at)} · ${paceOf(x.s,x.d)} /km${kcal(x.d)?' · '+kcal(x.d)+' '+tr(['kkal','kcal','ккал']):''}</small></span><b>${mmss(x.s)}</b></button>`})),...(st.acts||[]).map((x,i)=>({at:x.at,h:`<button class="arow" data-a="act:${i}"><span class="aic">${spIco(x.sport)}</span><span><b>${spName(x.sport)}</b><small>${num(x.at)} · ${actSub(x)}</small></span><b>${x.sport==='tri'?fmt(x.s):kmT(+(x.d/1000).toFixed(2))}</b></button>`}))].sort((a,b)=>b.at-a.at);
+  return head+tabs+(all.length?`<div class="card alist">${all.map(x=>x.h).join('')}</div>`:mu(['Hələ fəaliyyət yoxdur.','No activities yet.','Активностей пока нет.']))}
+ if(tab==='g'){const ph=good().filter(x=>x.photo&&PH[x.at]);return head+tabs+(ph.length?`<div class="gal">${ph.map(x=>`<button class="card" style="padding:0;border:0" data-a="det:${st.runs.indexOf(x)}"><img alt="${num(x.at)}" src="${PH[x.at]}"></button>`).join('')}</div>`:mu(['Qaçışdan sonra əlavə etdiyiniz şəkillər burada görünəcək.','Photos you add after runs show up here.','Здесь появятся фото с ваших пробежек.']))}
+ return head+tabs+link('stats',tr(['Statistika','Statistics','Статистика']))+link('log',tr(['Məşq gündəliyi','Training log','Дневник тренировок']))+link('ch',tr(['Çağırışlar','Challenges','Испытания']))+link('plans',tr(['Məşq planları','Training plans','Планы тренировок']))+link('str',tr(['Qaçışçılar üçün güc','Strength for runners','Силовые для бегунов']))+link('shoes',tr(['Ayaqqabılarım','My shoes','Мои кроссовки']))+link('awards',tr(['Mükafatlar','Awards','Награды']))+link('set',tr(['Ayarlar','Settings','Настройки']))};
+
+V.stats=()=>{
+ const s=st.stab||'run',list=s==='run'?good():(st.acts||[]).filter(x=>x.sport===s),w4=between(list,plus(Date.now(),-28),Date.now()+1),y=between(list,new Date(new Date().getFullYear(),0,1).getTime(),Date.now()+1),
+  dist=l=>(sumD(l)/1000).toFixed(1)+' km',n=tr(['Say','Count','Количество']),tm=tr(['Vaxt','Time','Время']),ds=tr(['Məsafə','Distance','Дистанция']);
+ return `${H(['Statistika','Statistics','Статистика'])}<div class="seg">${['run','bike','swim'].map(k=>`<button data-s="stab:${k}" aria-pressed="${s===k}" aria-label="${spName(k)}">${spIco(k)} ${spName(k)}</button>`).join('')}</div>
+ ${H(['Həftəlik orta (son 4 həftə)','Weekly average (last 4 weeks)','В среднем за неделю (4 недели)'])}<div class="card">${row(n,(w4.length/4).toFixed(1))}${row(tm,hm(sumS(w4)/4))}${row(ds,(sumD(w4)/4000).toFixed(1)+' km')}</div>
+ ${H(['İlin əvvəlindən','Year to date','С начала года'])}<div class="card">${row(n,y.length)}${row(tm,hm(sumS(y)))}${row(ds,dist(y))}${s==='run'&&kcal(sumD(y))?row(tr(['Kalori (təxmini)','Calories (approx.)','Калории (примерно)']),kcal(sumD(y))):''}</div>
+ ${H(['Bütün vaxtlar','All time','Всё время'])}<div class="card">${row(n,list.length)}${row(tm,hm(sumS(list)))}${row(ds,dist(list))}</div>
+ ${s==='run'?`${H(['Ən yaxşı dərəcələr','Best efforts','Лучшие результаты'])}<div class="card">${DISTS.map(q=>{const b=bestOf(q[1])[0];return row(dn(q),b?mmss(b.s):'–')}).join('')}</div>`:''}`};
+V.log=()=>`${H(['Məşq gündəliyi','Training log','Дневник тренировок'])}${[...Array(12)].map((_,i)=>{const a=monday(-i),l=between(good(),a,plus(a,7));return `<div class="card"><div class="row"><span class="mute">${num(a)} – ${num(plus(a,6))}</span><b>${(sumD(l)/1000).toFixed(1)} km</b></div><div class="wlog">${[0,1,2,3,4,5,6].map(d=>{const q=between(l,plus(a,d),plus(a,d+1)),km=sumD(q)/1000;if(!q.length)return '<i></i>';const z=Math.round(Math.min(48,20+km*3));return `<button style="width:${z}px;height:${z}px" data-a="det:${st.runs.indexOf(q[0])}" aria-label="${num(q[0].at)}: ${km.toFixed(1)} km">${km.toFixed(1)}</button>`}).join('')}</div></div>`}).join('')}`;
+
+// monthly challenges: joined by choice, counted from this month's activities
+const CH=[['k5','5K',['Bir qaçışda 5 km','5 km in one run','5 км за одну пробежку'],'one',5],['k10','10K',['Bir qaçışda 10 km','10 km in one run','10 км за одну пробежку'],'one',10],['hm','21.1',['Bir qaçışda yarım marafon','A half marathon in one run','Полумарафон за одну пробежку'],'one',21.097],['m50','50km',['Ayda cəmi 50 km','50 km in the month','50 км за месяц'],'sum',50],['m100','100km',['Ayda cəmi 100 km','100 km in the month','100 км за месяц'],'sum',100],['d10','10×',['10 gün ən azı 10 dəqiqə hərəkət','10 days with 10+ minutes','10 дней по 10+ минут'],'days',10],['s60','60′',['Bir dəfəyə 60 dəqiqə','60 minutes in one go','60 минут за раз'],'long',60],['t400','400′',['Ayda cəmi 400 dəqiqə','400 minutes in the month','400 минут за месяц'],'mins',400]];
+const moKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const moName=d=>st.lang==='az'?AZM[d.getMonth()]:d.toLocaleDateString(loc(),{month:'long'});
+function chVal(c,d){
+ const a=new Date(d.getFullYear(),d.getMonth(),1).getTime(),b=new Date(d.getFullYear(),d.getMonth()+1,1).getTime(),runs=between(good(),a,b),all=[...runs,...between(st.acts||[],a,b),...between(st.sdone||[],a,b)];
+ if(c[3]==='one')return Math.max(0,...runs.map(x=>x.d))/1000;if(c[3]==='sum')return sumD(runs)/1000;if(c[3]==='long')return Math.max(0,...all.map(x=>x.s))/60;if(c[3]==='mins')return sumS(all)/60;
+ const days={};all.forEach(x=>{const k=dkey(x.at);days[k]=(days[k]||0)+x.s});return Object.values(days).filter(v=>v>=600).length}
+const chBadge=(x,on)=>`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2l7 6 9-1 3 9 8 5-3 9 3 9-8 5-3 9-9-1-7 6-7-6-9 1-3-9-8-5 3-9-3-9 8-5 3-9 9 1z" fill="${on?'var(--blue)':'#ffffff1f'}"/><text x="30" y="35" text-anchor="middle" font-size="${x.length>4?11:15}" font-weight="800" fill="#fff">${x}</text></svg>`;
+V.ch=()=>{
+ const now=new Date(),mk=moKey(now),prev=new Date(now.getFullYear(),now.getMonth()-1,1),j=st.ch||{},end=new Date(now.getFullYear(),now.getMonth()+1,0);
+ const card=c=>{const on=!!j[mk+':'+c[0]],v=chVal(c,now),done=v>=c[4];return `<section class="card">${chBadge(c[1],on&&done)}<b>${moName(now)}: ${c[1]}</b><small>${tr(c[2])}</small><small class="mute">${num(new Date(now.getFullYear(),now.getMonth(),1))} – ${num(end)}</small>${on?`<div class="meter"><i style="width:${Math.min(100,v/c[4]*100)}%"></i></div><small>${done?'✓ '+tr(['Tamamlandı','Completed','Выполнено']):(Math.floor(v*10)/10)+' / '+(c[0]==='hm'?'21.1':c[4])}</small>`:''}${sbtn('ch:'+c[0],on?tr(['Çıx','Leave','Выйти']):tr(['Qoşul','Join','Участвовать']),on?'alt':'')}</section>`};
+ const old=CH.filter(c=>j[moKey(prev)+':'+c[0]]);
+ return `${H(['Çağırışlar','Challenges','Испытания'])}<div class="chg">${CH.map(card).join('')}</div>${old.length?`${H(['Keçən ay','Last month','Прошлый месяц'])}<div class="card">${old.map(c=>row(tr(c[2]),chVal(c,prev)>=c[4]?'✓':'–')).join('')}</div>`:''}${mu(['Nəticələr bu telefonda saxlanan fəaliyyətlərdən hesablanır.','Counted from the activities saved on this phone.','Считается по активностям на этом телефоне.'])}`};
+
+// training plans: three runs a week, every fourth week lighter, two weeks of tapering
+const PL={5:[3,7,6],10:[5,13,8],21:[8,19,10],42:[12,32,16]}; // first long run, longest, default weeks
+function planWeeks(p){const [a,b]=PL[p.d];return [...Array(p.w)].map((_,i)=>{const taper=i>=p.w-2,build=Math.min(1,i/Math.max(1,p.w-3));let long=a+(b-a)*build;if((i+1)%4===0&&!taper)long*=.75;if(taper)long=b*(i===p.w-1?.4:.65);
+ const easy=Math.max(2,Math.round(long*.45)),fast=Math.max(3,Math.round(long*.5));return [['easy',easy],[i%2?'tempo':'int',fast],i===p.w-1?['race',p.d===21?21.1:p.d===42?42.2:p.d]:['long',Math.round(long)]]})}
+const KIND={easy:['Rahat qaçış','Easy run','Лёгкий бег'],int:['400 m intervallar','400 m repeats','Интервалы 400 м'],tempo:['Tempo qaçışı','Tempo run','Темповый бег'],long:['Uzun qaçış','Long run','Длительный бег'],race:['Yarış günü','Race day','День забега']};
+const SHAPE={easy:[30,30,30,30,30,30],int:[25,25,95,20,95,20,95,20,95,20,95,20,95,25],tempo:[25,25,70,70,70,70,70,25],long:[40,40,40,40,40,40,40,40,40,40],race:[70,70,70,70,70,70,70]};
+const FAC={easy:1.3,int:1,tempo:1.08,long:1.3,race:1.06};
+const ivl=k=>`<div class="ivl" aria-hidden="true">${SHAPE[k].map(h=>`<i style="height:${h}%;opacity:${h<35?.45:1}"></i>`).join('')}</div>`;
+const p5=()=>{const v=predict(5000);return v?v/5:0};
+const pz=f=>p5()?paceOf(p5()*f,1000)+' /km':'';
+V.plans=()=>{
+ const p=st.plan;
+ if(!p){const d=st.pd||5,w=st.pw||PL[d][2];
+  return `${H(['Məşq planları','Training plans','Планы тренировок'])}<p>${tr(['5 km-dən marafona qədər, həftədə 3 qaçış.','From 5 km to the marathon, 3 runs a week.','От 5 км до марафона, 3 пробежки в неделю.'])}</p><div class="seg">${[5,10,21,42].map(k=>`<button data-s="pd:${k}" aria-pressed="${d===k}">${k===21?'21.1':k===42?'42.2':k} km</button>`).join('')}</div><div class="seg">${[6,8,10,12,16,20,26].map(k=>`<button data-s="pw:${k}" aria-pressed="${w===k}">${k}</button>`).join('')}</div><p class="mute">${tr(['Həftə sayı','Number of weeks','Число недель'])}</p>${sbtn('pgo',tr(['Planımı qur','Build my plan','Составить план']))}${mu(['Ümumi plandır, tibbi məsləhət deyil. Ağrı olsa, dayanın.','A general plan, not medical advice. Stop if it hurts.','Общий план, не медицинская рекомендация. При боли остановитесь.'])}`}
+ const W=planWeeks(p),cur=Math.max(0,Math.min(p.w-1,Math.floor((monday()-p.start)/6048e5+.5))),i=st.pv==null?cur:Math.min(p.w-1,st.pv),a=plus(p.start,i*7),runs=between(good(),a,plus(a,7)).map(x=>x.d/1000).sort((x,y)=>x-y),met=[];
+ W[i].map((q,j)=>j).sort((x,y)=>W[i][y][1]-W[i][x][1]).forEach(j=>{const n=runs.findIndex(v=>v>=W[i][j][1]*.8);if(n>=0){met[j]=1;runs.splice(n,1)}}); // longest session first, shortest run that is enough
+ return `${H(['Planım','My plan','Мой план'])}<div class="card"><div class="row"><b>${p.d===21?'21.1':p.d===42?'42.2':p.d} km · ${p.w} ${tr(['həftə','weeks','недель'])}</b><span class="mute">${i+1} / ${p.w}</span></div><div class="meter"><i style="width:${(cur+1)/p.w*100}%"></i></div><div class="seg"><button data-s="pv:${Math.max(0,i-1)}">‹</button><button data-s="pv:${i+1}">›</button></div></div>
+ ${W[i].map(([k,km],j)=>{const ok=met[j];return `<div class="card"><div class="row"><b>${tr(KIND[k])}</b><span class="pill ${ok?'ok':'wait'}">${ok?'✓':km+' km'}</span></div>${ivl(k)}<div class="mute">${km} km ${pz(FAC[k])?'· '+pz(FAC[k]):''}</div></div>`}).join('')}
+ ${sbtn('pdel',tr(['Planı sil','Delete the plan','Удалить план']),'alt')}${mu(['Ümumi plandır, tibbi məsləhət deyil.','A general plan, not medical advice.','Общий план, не медицинская рекомендация.'])}`};
+
+const STR=[['a',['Zərbə və ayaq basışı','Impact and landing','Удар и приземление'],[[['Çömbəlmə','Squat','Приседания'],'3 × 12'],[['Geriyə addım (lunge)','Reverse lunge','Обратные выпады'],'3 × 10'],[['Baldır qaldırma','Calf raise','Подъёмы на носки'],'3 × 15'],[['Tək ayaqda tarazlıq','Single-leg balance','Баланс на одной ноге'],'3 × 30″']]],
+ ['b',['Gövdə əzələləri','Core','Мышцы кора'],[[['Plank','Plank','Планка'],'3 × 30″'],[['Yan plank','Side plank','Боковая планка'],'3 × 20″'],[['Ölü böcək','Dead bug','«Мёртвый жук»'],'3 × 10'],[['Çanaq körpüsü','Glute bridge','Ягодичный мостик'],'3 × 15']]],
+ ['c',['Güc və duruş','Strength and posture','Сила и осанка'],[[['Tək ayaqla körpü','Single-leg bridge','Мостик на одной ноге'],'3 × 8'],[['Pilləyə qalxma','Step-up','Зашагивания'],'3 × 10'],[['Rumın dartması (tək ayaq)','Single-leg deadlift','Тяга на одной ноге'],'3 × 8'],[['Quş-it','Bird dog','«Птица-собака»'],'3 × 10']]]];
+V.str=()=>`${H(['Qaçışçılar üçün güc','Strength for runners','Силовые для бегунов'])}${STR.map(([k,n,ex])=>{const done=(st.sdone||[]).some(x=>x.k===k&&dkey(x.at)===dkey(Date.now()));return `<div class="card"><div class="row"><b>${tr(n)}</b><span class="mute">~20 ${tr(['dəq','min','мин'])}</span></div>${ex.map(([e,r])=>row(tr(e),r)).join('')}${sbtn('sd:'+k,done?'✓ '+tr(['Bu gün edildi','Done today','Сделано сегодня']):tr(['Etdim','I did it','Сделал(а)']),done?'alt':'')}</div>`}).join('')}${mu(['Hərəkətlər məşqçi tərəfindən təsdiqlənməlidir. Ağrı olsa, dayanın.','A coach still has to approve these moves. Stop if it hurts.','Упражнения ещё должен одобрить тренер. При боли остановитесь.'])}`;
+
+V.set=()=>{
+ const seg=(items,cur,act)=>`<div class="seg">${items.map(([k,n])=>`<button data-a="${act}:${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`,z=[[['Rahat','Easy','Лёгкая'],1.3],[['Marafon','Marathon','Марафонская'],1.16],[['Tempo','Tempo','Темповая'],1.08],[['İnterval','Interval','Интервальная'],1],[['Sürət','Speed','Скоростная'],.94]];
+ return `${H(['Ayarlar','Settings','Настройки'])}${link('edit',tr(['Profili redaktə et','Edit profile','Редактировать профиль']))}
+ ${H(['Gizlilik','Privacy','Конфиденциальность'])}${sw()}${mu(['Paylaşılan marşrutun ilk və son 200 metri gizlədilir.','The first and last 200 m of a shared route are hidden.','Первые и последние 200 м маршрута скрываются.'])}
+ ${H(['Lent sıralaması','Feed order','Порядок ленты'])}${seg([['new',t('sNew')],['km',t('sKm')],['kudo',t('sKudo')]],st.fsort,'fsort')}
+ ${H(['Əsas idman növü','Main sport','Основной спорт'])}${seg(['run','bike','swim'].map(k=>[k,spName(k)]),sport(),'sport')}
+ ${H(['Məşq zonaları (temp)','Training zones (pace)','Тренировочные зоны (темп)'])}<div class="card">${p5()?z.map(([n,f])=>row(tr(n),pz(f))).join(''):mu(['Zonalar ilk qaçışdan sonra görünəcək.','Zones appear after your first run.','Зоны появятся после первой пробежки.'])}</div>
+ ${link('connect',tr(['Apple Watch və saatlar','Apple Watch and watches','Apple Watch и часы']))}${link('shoes',tr(['Ayaqqabılarım','My shoes','Мои кроссовки']))}`};
+
+const oldEdit=V.edit;
+V.edit=()=>{const f=(id,n,type='text',extra='')=>`<label>${tr(n)}<input id="${id}" type="${type}" value="${esc(st[id]||'')}" ${extra} autocomplete="off"></label>`,save0=btn('save',t('save'));
+ return oldEdit().replace(save0,()=>f('bio',['Özünüz haqqında','About you','О себе'],'text','maxlength="120"')+f('town',['Şəhər','City','Город'],'text','maxlength="40"')+f('born',['Doğum tarixi','Date of birth','Дата рождения'],'date')+`<label>${tr(['Cins','Sex','Пол'])}<select id="sex"><option value="">–</option>${opts({m:['Kişi','Male','Мужской'],f:['Qadın','Female','Женский']},st.sex)}</select></label>`+f('wkg',['Çəki (kq)','Weight (kg)','Вес (кг)'],'number','min="30" max="250" inputmode="numeric"')+mu(['Bu xanalar yalnız bu telefonda qalır. Çəki kalorini hesablamaq üçündür.','These stay on this phone. Weight is used for calories.','Эти поля остаются на телефоне. Вес нужен для калорий.'])+save0)};
+document.addEventListener('change',e=>{if(['bio','town','born','sex','wkg'].includes(e.target.id)){readProfile();save()}});
+
+const oldLeague=V.league;
+V.league=()=>link('ch',`<b>${tr(['Aylıq çağırışlar','Monthly challenges','Испытания месяца'])}</b>`)+oldLeague();
+const oldRun=V.run;
+V.run=()=>{const h=oldRun();return st.run?h:h+link('plans',tr(['Məşq planları','Training plans','Планы тренировок']))+link('str',tr(['Qaçışçılar üçün güc','Strength for runners','Силовые для бегунов']))};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-s]');if(!b)return;const [a,v]=b.dataset.s.split(':');
+ if(a==='mt'||a==='stab')st[a]=v;
+ else if(a==='wg')st.wg=+v;
+ else if(a==='ch'){const k=moKey(new Date())+':'+v;st.ch=st.ch||{};if(st.ch[k])delete st.ch[k];else st.ch[k]=1}
+ else if(a==='pd'){st.pd=+v;delete st.pw}
+ else if(a==='pw')st.pw=+v;
+ else if(a==='pgo'){const d=st.pd||5;st.plan={d,w:st.pw||PL[d][2],start:monday()};delete st.pv}
+ else if(a==='pv')st.pv=+v;
+ else if(a==='pdel'){if(!confirm(tr(['Plan silinsin?','Delete the plan?','Удалить план?'])))return;delete st.plan}
+ else if(a==='sd'){st.sdone=st.sdone||[];if(!st.sdone.some(x=>x.k===v&&dkey(x.at)===dkey(Date.now())))st.sdone.push({k:v,at:Date.now(),s:1200})}
+ draw();
+});
 draw();loadPhotos();
 // ---- test version: accounts and shared runs (Supabase). The key below is the public one; access is enforced by database rules
 const SB='https://kdrxpnndfoesnfnrvflk.supabase.co',PUB='sb_publishable_4GGAV9mmH4BHK4dgN1zltQ_U2c5EqxO',AUTH='drg-test-auth';
@@ -2077,7 +2222,7 @@ function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yer
  return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -2099,7 +2244,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='98237ece47';
+const BUILD='ca5023bb37';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
