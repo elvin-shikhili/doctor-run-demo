@@ -2344,7 +2344,7 @@ function calForm(){const f=CAL.form,dur=f.s&&f.e?calMin(f.e)-calMin(f.s):0;
  <div class="chero">${calIc(SP[f.sp][2])}<input class="ctitle" name="ti" maxlength="60" value="${esc(f.ti)}" placeholder="${esc(tr(SP[f.sp][0]))}" aria-label="${tr(['Başlıq','Title','Название'])}" autocomplete="off"></div>
  <div class="csports">${Object.keys(CAL_C).map(k=>`<button type="button" data-c="sp:${k}" aria-pressed="${f.sp===k}" style="--c:${CAL_C[k]}">${calIc(SP[k][2])}<span>${tr(SP[k][0])}</span></button>`).join('')}</div>
  <div class="cpanel"><label class="cline cpick">${calIc(CAL_I.date)}<b>${f.d?calLong(f.d):tr(['Günü seçin','Pick a date','Выберите дату'])}</b><input type="date" name="d" value="${f.d}" aria-label="${tr(['Gün','Date','Дата'])}"></label>
-  <div class="ctimes">${[['s',tr(['Başlanır','Starts','Начало'])],['e',tr(['Bitir','Ends','Конец'])]].map(([k,l])=>`<label class="cpick"><small>${l}</small><strong>${f[k]||'--:--'}</strong><input type="time" name="${k}" value="${f[k]}" aria-label="${l}"></label>`).join('<i>→</i>')}</div>
+  <div class="ctimes">${[['s',tr(['Başlanır','Starts','Начало'])],['e',tr(['Bitir','Ends','Конец'])]].map(([k,l])=>`<div class="ctime"><small>${l}</small><span>${calSel(k,0,24,f[k],l)}<em>:</em>${calSel(k,1,60,f[k],l)}</span><input type="hidden" name="${k}" value="${f[k]}"></div>`).join('<i>→</i>')}</div>
   <div class="cdur">${[30,45,60,90,120].map(m=>`<button type="button" data-c="dur:${m}" aria-pressed="${dur===m}">${m<60?m+' '+tr(['dəq','min','мин']):m/60+' '+tr(['saat','h','ч'])}</button>`).join('')}</div>
   <label class="cline">${calIc(CAL_I.rep)}<b>${tr(['Hər həftə təkrarlansın','Repeat every week','Повторять каждую неделю'])}</b><input type="checkbox" class="csw" name="rep" ${f.rep?'checked':''}></label></div>
  <div class="cpanel"><label class="cline">${calIc(CAL_I.pin)}<input name="pl" maxlength="60" value="${esc(f.pl)}" placeholder="${f.sp==='fit'?tr(['Zalın və ya məkanın adı','Gym or place name','Название зала или места']):f.sp==='swim'?tr(['Hovuzun və ya məkanın adı','Pool or place name','Название бассейна или места']):tr(['Haradan başlayacaqsınız?','Where will you start?','Откуда начнёте?'])}" autocomplete="off"></label>
@@ -2364,6 +2364,7 @@ const calMapUrl=p=>'https://www.google.com/maps/search/?api=1&query='+p[0]+','+p
 const calPlaces=()=>st.places||(st.cal||[]).filter(e=>e.pl).reverse().reduce((l,e)=>l.some(x=>x.pl===e.pl)?l:l.concat({pl:e.pl,ll:e.ll||null}),[]).slice(0,8);
 function calKeep(pl,ll){if(!pl)return;const l=calPlaces(),old=l.find(x=>x.pl===pl);st.places=[{pl,ll:ll||(old&&old.ll)||null},...l.filter(x=>x.pl!==pl)].slice(0,8);save()}
 const calChips=f=>calPlaces().length?`<div class="cmine">${calPlaces().map((x,i)=>`<span${x.pl===f.pl?' class="on"':''}><button type="button" data-c="mine:${i}">${calIc(CAL_I.pin)}${esc(x.pl)}</button><button type="button" data-c="unmine:${i}" aria-label="${tr(['Siyahıdan sil','Remove','Убрать'])}">×</button></span>`).join('')}</div>`:'';
+const calSel=(k,part,n,val,label)=>`<select data-t="${k}" aria-label="${label}">${Array.from({length:n},(_,i)=>{const v=String(i).padStart(2,'0');return `<option${v===String(val||'').split(':')[part]?' selected':''}>${v}</option>`}).join('')}</select>`;
 async function calSearch(q){const box=calBox.querySelector('.cfound');if(!box)return;if(q.length<3){box.innerHTML='';return}
  try{const d=await(await fetch('https://photon.komoot.io/api/?limit=6&lat=40.39&lon=49.87&q='+encodeURIComponent(q))).json();
   if(!CAL||!CAL.form||CAL.form.pl.trim()!==q)return;
@@ -2437,7 +2438,7 @@ document.addEventListener('click',ev=>{
  else if(a==='draft')calNew(CAL.day,CAL.sel);
  else if(a==='day'){CAL.day=v;CAL.view='day';CAL.sel=null;calDraw()}
  else if(a==='add')calNew(CAL.day,CAL.sel??8*60);
- else if(a==='slot'){const y=ev.clientY-b.getBoundingClientRect().top;const sc=b.closest('.cscroll');CAL.keep=sc.scrollTop;CAL.day=v;CAL.sel=Math.min(23,Math.max(0,Math.floor(y/+sc.dataset.h)))*60;navigator.vibrate&&navigator.vibrate(12);calDraw()}
+ else if(a==='slot'){const y=ev.clientY-b.getBoundingClientRect().top;const sc=b.closest('.cscroll');CAL.keep=sc.scrollTop;CAL.day=v;CAL.sel=Math.min(95,Math.max(0,Math.floor(y/+sc.dataset.h*4)))*15;navigator.vibrate&&navigator.vibrate(12);calDraw()}
  else if(a==='ev'){const e=(st.cal||[]).find(x=>x.id===+v);if(e){CAL.form={...e,at:w};if(e.rep)CAL.form.d=e.d;calDraw()}}
  else if(a==='sp'){calRead();CAL.form.sp=v;calDraw()}
  else if(a==='cancel'){CAL.form=null;calDraw()}
@@ -2452,6 +2453,8 @@ document.addEventListener('click',ev=>{
  else if(a==='later'){const i=calInv();if(i)calLater.add(i.id);calDraw()}
  else if(a==='ics')calIcs(st.cal.find(x=>x.id===CAL.form.id));
 });
+// hour and minute are separate lists, so any minute can be picked; moving the start keeps the length
+calBox.addEventListener('change',ev=>{const k=ev.target.dataset.t;if(!k||!CAL||!CAL.form)return;const box=ev.target.closest('.ctime'),v=[...box.querySelectorAll('select')].map(x=>x.value).join(':');calRead();const f=CAL.form,len=calMin(f.e)-calMin(f.s);f[k]=v;if(k==='s'&&len>0)f.e=calHm(Math.min(1439,calMin(v)+len));calDraw()});
 calBox.addEventListener('change',ev=>{if(CAL&&CAL.form&&/^(d|s|e)$/.test(ev.target.name)){calRead();calDraw()}});
 calBox.addEventListener('click',ev=>{const l=ev.target.closest('.cpick');if(l){ev.preventDefault();try{l.querySelector('input').showPicker()}catch(e){l.querySelector('input').focus()}}});
 calBox.addEventListener('input',ev=>{if(!CAL)return;const t=ev.target;
@@ -2493,7 +2496,7 @@ const calCss=document.createElement('style');calCss.textContent=`body.calopen{ov
 .cpanel{background:#1d1d20;border-radius:22px;padding:2px 14px}.cpanel>*+*{border-top:1px solid #ffffff14}
 .cform .cline{display:flex;align-items:center;gap:12px;padding:14px 0;margin:0;color:inherit;position:relative}.cline.top{align-items:flex-start}#cal .cline>svg{width:20px;height:20px;flex:none;stroke:#9a9aa0}.cline b{font:700 15px var(--body);margin-right:auto}.cform textarea{resize:none}
 .cpick{cursor:pointer;position:relative}.cform .cpick input{position:absolute;inset:0;height:100%;opacity:0;pointer-events:none}
-.ctimes{display:flex;align-items:center;gap:8px;padding:12px 0 8px}.ctimes i{font-style:normal;color:#77777d;font-size:18px}.cform .ctimes label{flex:1;display:grid;justify-items:center;margin:0;padding:8px 0;border-radius:16px;background:#ffffff0d;color:inherit}.ctimes small{font:700 10px var(--body);letter-spacing:1px;text-transform:uppercase;color:#9a9aa0}.ctimes strong{font:800 38px/1.1 var(--disp)}
+.ctimes{display:flex;align-items:center;gap:8px;padding:12px 0 8px}.ctimes i{font-style:normal;color:#77777d;font-size:18px}.cform .ctimes .ctime{flex:1;display:grid;justify-items:center;margin:0;padding:8px 0;border-radius:16px;background:#ffffff0d;color:inherit}.ctimes small{font:700 10px var(--body);letter-spacing:1px;text-transform:uppercase;color:#9a9aa0}.ctime span{display:flex;align-items:center}.ctime em{font:800 32px var(--disp);font-style:normal;color:#9a9aa0}.cform .ctime select{appearance:none;-webkit-appearance:none;width:auto;min-width:0;margin:0;padding:2px 6px;border:0;border-radius:10px;background:#ffffff12;color:#fff;font:800 34px/1.1 var(--disp);text-align:center;text-align-last:center;cursor:pointer}.cform .ctime select option{background:#222;color:#fff;font-size:18px}
 .cdur{display:flex;gap:6px;padding:0 0 12px;overflow-x:auto;border:0!important}#cal .cdur button{flex:1;white-space:nowrap;padding:7px 8px;border-radius:12px;background:#ffffff0d;font:700 12px var(--body)}#cal .cdur button[aria-pressed=true]{background:var(--c);color:#fff}
 .cform .csw{appearance:none;-webkit-appearance:none;width:46px;height:28px;flex:none;margin:0;border:0;border-radius:14px;background:#ffffff24;position:relative;cursor:pointer}.csw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.cform .csw:checked{background:var(--c)}.csw:checked::after{left:21px}
 #cal .cinvite{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:22px;border:1.5px dashed color-mix(in srgb,var(--c) 80%,#fff);background:color-mix(in srgb,var(--c) 14%,transparent)}#cal .cinvite>svg{width:28px;height:28px;flex:none}.cinvite span{display:grid;gap:2px}.cinvite b{font:800 15px var(--body)}.cinvite small{font:600 12px var(--body);color:#b9b9c0}
@@ -2806,7 +2809,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='5e6ee0029a';
+const BUILD='16669f652c';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
