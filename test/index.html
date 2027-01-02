@@ -419,6 +419,7 @@ const HOSP={A:['Klinika Alfa','Alfa Clinic','Клиника Альфа'],B:['Kli
 const HS={A:[24,612],B:[9,261],C:[41,870],U:[56,1288]}; // sample: members, km this month
 const MONTH=[];
 const KEY='drg-test';const REAL=[],RX={},FACE=Object.create(null);
+const BETA=true; // sport modes are open to everyone
 let st={lang:'az',view:'home',owner:'',dist:10,rdist:10,tab:'solo',fc:'',fs:'',role:'doctor',ltab:'month',hosp:'',goal:50,shifts:{},joined:{},kudos:{},hide:false,fsort:'new',mapf:'c:Bakı',sty:'',fmt:'post',myev:[],card:0,run:null,runs:[],name:'',cty:'AZ',spec:'sport',reg:null,res:null,doc:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 let msg='';
@@ -600,7 +601,7 @@ function miles(q,d,dt){ // call every frame with the metres so far
  if(d>was&&d-was<1500){if(Math.floor(d/1000)>Math.floor(was/1000)&&q.bt>.5)q.bt=0;if([10000,21000,42000].some(k=>was<k&&d>=k))q.ct=0}
  else if(d<was)q.bt=q.ct=9;
  q.up=(q.up||0)+((q.ct<2.8||q.win?1:0)-(q.up||0))*(1-Math.exp(-dt*9))}
-function runner(g,ph,o={}){ // feet at 0,0; about 115 units tall; faces right
+function runner(g,ph,o={}){if(spMode()==='hike')return hiker(g,ph); // feet at 0,0; about 115 units tall; faces right
  const s=Math.sin,c=Math.cos,RED='#e3222d',bike=o.sport==='bike',up=o.win,lift=o.up||0,bt=beatOf(o.b),hx=82.4,hy=234.8,L=24.43,R=15.83;
  const at=(a,b)=>{const k=[hx+s(a)*L,hy+c(a)*L];return [[hx,hy],k,[k[0]+s(b)*L,k[1]+c(b)*L]]};
  const leg=f=>{const a=Math.PI/4*s(f),k=1.55*Math.max(0,c(f)),m=.3*Math.max(0,-c(f));return at(a+k*.3+m,a-k*.7-m)};
@@ -632,6 +633,7 @@ function runner(g,ph,o={}){ // feet at 0,0; about 115 units tall; faces right
  g.restore();
  if(o.ct<2.6)for(let i=0;i<18;i++){const t=o.ct-(i%3)*.16;if(t<0)continue;const a=-Math.PI/2+(i/17-.5)*2.5,v=70+i*37%50,x=c(a)*v*t*.9,y=-88+s(a)*v*t+46*t*t; // confetti
   g.save();g.globalAlpha=Math.max(0,Math.min(1,(2.3-t)*1.6));g.translate(x,y);g.rotate(t*(3+i%4)+i);g.fillStyle=['#e3222d','#fff','#ffc83d','#161616'][i%4];g.fillRect(-3,-1.8,6,3.6);g.restore()}}
+function hiker(g,ph){const s=Math.sin(ph),hip=[92,226];g.save();g.translate(0,-Math.abs(Math.cos(ph))*3);g.scale(.72,.72);g.translate(-100,-292);g.lineCap=g.lineJoin='round';const p=new Path2D();const leg=a=>{const k=[hip[0]+Math.sin(a)*36,hip[1]+Math.cos(a)*36],b=a-.35;p.moveTo(...hip);p.lineTo(...k);p.lineTo(k[0]+Math.sin(b)*34,k[1]+Math.cos(b)*34)};leg(s*.6);leg(-s*.6);p.moveTo(104,180);p.lineTo(...hip);p.moveTo(102,190);p.lineTo(126,212);p.lineTo(146+s*8,206);p.moveTo(146+s*8,192);p.lineTo(152+s*16,292);p.moveTo(96,182);p.quadraticCurveTo(68,180,66,204);p.quadraticCurveTo(68,224,88,222);p.moveTo(128,150);p.arc(112,150,16,0,7);g.strokeStyle='#fff';g.lineWidth=20;g.stroke(p);g.strokeStyle='#1f8a4c';g.lineWidth=12;g.stroke(p);g.restore()}
 function drawRunner(el,ph,o={}){const g=el.getContext('2d'),k=el.width/170;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.setTransform(k,0,0,k,el.width/2,el.height-8*k);g.beginPath();g.ellipse(0,0,o.sport==='bike'?48:24,5,0,0,7);g.fillStyle='#0005';g.fill();g.scale(o.face||1,1);runner(g,ph,o)}
 const runnerEl=()=>{const e=document.createElement('canvas');e.width=340;e.height=340;e.className='mrun';e.setAttribute('aria-hidden','true');return e};
 function arch(g){ // finish gate, 120 wide, feet at 0,0
@@ -663,18 +665,19 @@ function inView(){ // people the chosen filter shows
  if(f[0]==='p')return l.filter(x=>x.n===f.slice(2)&&!x.me);
  return l.filter(x=>x.city===f.slice(2))}
 function groups(){const g={};everyone().forEach(x=>{const k=x.city||'me';(g[k]=g[k]||[]).push(x)});return Object.entries(g).map(([k,l])=>({k,me:l.some(x=>x.me),at:mid(l[0]),label:k==='me'?l[0].n:`${tr(CITY[k])} · ${l.length}`}))}
-const init=n=>esc(n.replace('Dr. ','').slice(0,1).toUpperCase());
+const init=n=>BETA?pinIco():esc(n.replace('Dr. ','').slice(0,1).toUpperCase());
+function pinIco(a=''){return `<svg class="pi" ${a} viewBox="${figNow()?'23 132 164 166':'18 124 162 176'}">${figNow()?figNow():`<circle cx="117" cy="155.5" r="15.85"/><path d="${BODY}"/>`}</svg>`}
 function peopleSvg(){ // used when street tiles cannot load
  const all=st.mapf==='all',here=herePos(),g=groups(),l=inView(),W=340,H=360,P=[...(all?g.map(x=>x.at):l.flatMap(x=>x.path)),...(here&&(st.mapf==='me'||st.mapf==='here')?[here]:[])];if(!P.length)return '';
  const c=Math.cos(P[0][0]*Math.PI/180),X=P.map(p=>p[1]*c),Y=P.map(p=>-p[0]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,z=Math.min((W-100)/(w||1e-3),(H-110)/(h||1e-3)),q=p=>[(p[1]*c-x0-w/2)*z+W/2,(-p[0]-y0-h/2)*z+H/2];
- const pin=(p,label,ch,me,a)=>{const [x,y]=q(p);return `<g data-a="${a}" class="sp${me?' me':''}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+4.5}" class="in">${ch}</text><text x="${x}" y="${me&&!all?y-20:y+28}">${esc(label)}</text></g>`};
+ const pin=(p,label,ch,me,a)=>{const [x,y]=q(p);return `<g data-a="${a}" class="sp${me?' me':''}"><circle cx="${x}" cy="${y}" r="13"/>${BETA?pinIco(`x="${x-9}" y="${y-9}" width="18" height="18"`):`<text x="${x}" y="${y+4.5}" class="in">${ch}</text>`}<text x="${x}" y="${me&&!all?y-20:y+28}">${esc(label)}</text></g>`};
  return (all?g.map(x=>pin(x.at,x.label,x.k==='me'?init(x.label):x.label.split(' · ')[1],x.me,x.k==='me'?'mapf:me':'mapf:c:'+x.k)).join(''):l.map(x=>`<polyline class="${x.me?'me':''}" points="${x.path.map(p=>q(p).map(v=>v.toFixed(1)).join()).join(' ')}"/>`).join('')+l.slice().reverse().map(x=>pin(mid(x),x.n,init(x.n),x.me,x.me?'mapf:me':'mapf:p:'+esc(x.n))).join(''))
   +(here&&(st.mapf==='me'||st.mapf==='here')?`<circle class="here" cx="${q(here)[0]}" cy="${q(here)[1]}" r="7"/>`:'')}
 let meL=null;
 const hue=x=>x.me?'#e3222d':['#1769aa','#1e8a5a','#7b3fa0','#d97a00','#0f7f8c','#33415c'][[...x.n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6];
 function drawPeople(){ // far away: one pin per city; close up: every runner by name
  clearMarks();const rt=[],pt=[];
- const pin=(at,label,ch,me,f,c)=>{const e=document.createElement('button');e.type='button';e.className='pinw';e.title=label;e.style.zIndex=me?3:1;e.innerHTML=`<div class="pin${me?' me':''}"><i${c?` style="background:${c}"`:''}>${ch}</i><span>${esc(label)}</span></div>`;e.onclick=()=>{st.mapf=f;draw()};addMark(e,at,{anchor:'center'})};
+ const pin=(at,label,ch,me,f,c)=>{const e=document.createElement('button');e.type='button';e.className='pinw';e.title=label;e.style.zIndex=me?3:1;e.innerHTML=`<div class="pin${me?' me':''}"><i${!BETA&&c?` style="background:${c}"`:''}>${BETA?pinIco():ch}</i><span>${esc(label)}</span></div>`;e.onclick=()=>{st.mapf=f;draw()};addMark(e,at,{anchor:'center'})};
  if(map.getZoom()<8)groups().forEach(g=>pin(g.at,g.label,g.k==='me'?init(g.label):g.label.split(' · ')[1],g.me,g.k==='me'?'me':'c:'+g.k));
  else inView().slice().reverse().forEach(x=>{const c=hue(x);rt.push(lineOf(x.path,{c}));pt.push(dotOf(x.path[0],{k:c}),dotOf(x.path[x.path.length-1],{c,k:'#ffffff'}));pin(mid(x),`${x.n} · ${(x.d/1000).toFixed(1)} km`,init(x.n),x.me,x.me?'me':'p:'+x.n,c)});
  setGeo(rt,pt);drawMe()}
@@ -736,7 +739,7 @@ function leaveRun(end){ // after any finish: go to the photo and share screen
  if(r.sport){st.run=null;st.act=0;st.view=r.kept?'act':'run';if(!r.kept)msg=t('tooshort');return}
  st.card=0;st.sty='';st.step='ask';st.view='card';reach(r.dist);if(r.dist<50)st.run=null;const x=st.runs[0];if(x&&!x.short&&x.d>=300&&x.path&&x.path.length>3)replayOpen('r-0')}
 const canSend=()=>{const r=st.run;return r&&r.state==='done'&&st.reg&&!st.res&&r.mark!=null&&r.goal===st.reg};
-function startRun(sim){const n=Date.now();st.run={state:'on',sim,t0:n,clock:n,end:null,dist:0,pts:[],last:null,splits:[],mark:null,goal:sport()==='run'?st.reg:null};if(sport()==='bike')st.run.sport='bike';if(sport()==='tri'){const q=triOf();Object.assign(st.run,{sport:'tri',legs:[],plan:q.slice(2)})}st.run.spot=spot(st.run,null,n);startSensors()}
+function startRun(sim){const n=Date.now();st.run={state:'on',sim,t0:n,clock:n,end:null,dist:0,pts:[],last:null,splits:[],mark:null,goal:sport()==='run'?st.reg:null};if(sport()==='bike')st.run.sport='bike';if(sport()==='hike')st.run.sport='hike';if(sport()==='tri'){const q=triOf();Object.assign(st.run,{sport:'tri',legs:[],plan:q.slice(2)})}st.run.spot=spot(st.run,null,n);startSensors()}
 function finishRun(){
  const r=st.run;r.end=r.pausedAt||now();r.state='done';stopSensors();if(r.sport){r.kept=keepAct(r);return}
  st.runs=st.runs.filter(x=>{if(x.short&&x.photo)keepPhoto(x.at,null);return !x.short});st.runs.unshift({short:r.dist<50,d:r.dist,s:elapsed(),total:Math.floor((r.end-r.t0)/1000),splits:r.splits.slice(),best:efforts(r.pts),post:false,at:r.t0,sim:r.sim,path:trim(r.pts.flat()).map(p=>[p[0],p[1]])});
@@ -1096,7 +1099,7 @@ const mini=(p,c)=>p&&p.length>1?`<svg class="${c}" viewBox="0 0 320 170" aria-hi
 const rankOf=x=>1+monthRows().findIndex(m=>x.me?m.me:m.n===x.n);
 // own photo wherever the member appears, else the first letter. Long names take two even lines
 const pic=x=>x.me?st.avatar:FACE[x.n];
-const face1=x=>pic(x)?`<img class="avi" src="${pic(x)}" alt="">`:x.n.replace(/^Dr\.? /,'').slice(0,1).toUpperCase();
+const face1=x=>pic(x)?`<img class="avi" src="${pic(x)}" alt="">`:BETA?pinIco():x.n.replace(/^Dr\.? /,'').slice(0,1).toUpperCase();
 const nm2=(n,all)=>{const p=n.replace(/^Dr\.? /,'').split(/\s+/),two=all.some(x=>/\S\s+\S/.test(x.n.replace(/^Dr\.? /,'')));return `<span class="nm" title="${n}">${p[0]}</span>${two?`<span class="nm">${p.slice(1).join(' ')||'&nbsp;'}</span>`:''}`};
 const post=x=>{const bg=x.photo?`<img class="ph" src="${x.photo}" alt="">${mini(x.path,'mr')}`:mini(x.path,'full'),rk=rankOf(x);
  return `<article class="post"><div class="phead"><span class="av">${pic(x)?face1(x):esc(x.n.replace('Dr. ','').slice(0,1).toUpperCase())}</span><div><b>${esc(x.n)}</b><div class="mute">${x.h?tr(HOSP[x.h])+' · ':''}${x.pl}</div></div>${rk?`<button class="rk" data-a="league:month">#${rk}</button>`:''}</div>
@@ -1465,6 +1468,7 @@ const orderInfo=o=>`${esc(o.name||t('knoname'))} · ${o.size} · ${o.qty} × ${P
 const SP={run:[['Qaçış','Run','Бег'],8,'<circle cx="14.500" cy="4.500" r="1.800"/><path d="M9 21l2.500-5.500L9 12l3-4.500 3 3h3.500M12 8L8 8.500 6.500 11.500M11.500 15.500L15 17v4"/>'],
  bike:[['Velosiped','Bike','Велосипед'],25,'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9l3 7h-7M14 6h2.500L16 9"/>'],
  swim:[['Üzgüçülük','Swim','Плавание'],4,'<path d="M3 17q2.250-2 4.500 0t4.500 0 4.500 0 4.500 0M3 21q2.250-2 4.500 0t4.500 0 4.500 0 4.500 0M6 14l5-4-2.500-3L13 5"/><circle cx="17" cy="11" r="2"/>'],
+ hike:[['Dağ yürüşü','Hike','Поход'],8,'<path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>'],
  tri:[['Triatlon','Triathlon','Триатлон'],8,'<path d="M3 20q2.250-2 4.500 0t4.500 0 4.500 0 4.500 0"/><circle cx="6" cy="11" r="3.500"/><circle cx="18" cy="11" r="3.500"/><path d="M6 11l3-5h6l3 5"/>']};
 const TRI=[['sup',['Super sprint','Super sprint','Супер-спринт'],.4,10,2.5],['spr',['Sprint','Sprint','Спринт'],.75,20,5],['std',['Standart','Standard','Стандарт'],1.5,40,10],['mid',['Orta','Middle','Средняя'],2.5,80,20],['lng',['Uzun','Long','Длинная'],4,120,30]];
 const LEGS=['swim','t1','bike','t2','run'];
@@ -1474,7 +1478,7 @@ const legNow=r=>r&&r.legs?LEGS[r.legs.length]:null,runSport=r=>legNow(r)||(r&&r.
 const topSpeed=r=>(SP[runSport(r)]||[0,8])[1];
 const rate=(k,s,d)=>k==='bike'?(s?(d/1000/(s/3600)).toFixed(1):'–'):k==='swim'?(d?paceOf(s,d*10):'–'):paceOf(s,d);
 const rateL=k=>k==='bike'?tr(['km/saat','km/h','км/ч']):k==='swim'?tr(['dəq / 100 m','min / 100 m','мин / 100 м']):t('pace');
-const sportBar=()=>`<div class="sports" role="group" aria-label="${tr(['İdman növü','Sport','Вид спорта'])}">${Object.keys(SP).map(k=>`<button data-a="sport:${k}" aria-pressed="${sport()===k}">${spIco(k)}<span>${spName(k)}</span></button>`).join('')}</div>`;
+const sportBar=()=>`<div class="sports" role="group" aria-label="${tr(['İdman növü','Sport','Вид спорта'])}">${Object.keys(SP).filter(k=>BETA||k!=='hike').map(k=>`<button data-a="sport:${k}" aria-pressed="${sport()===k}">${spIco(k)}<span>${spName(k)}</span></button>`).join('')}</div>`;
 const triBar=x=>{const m=[x[2]*10,x[3]*.9,x[4]*3.2],s=m[0]+m[1]+m[2];return `<div class="tribar" aria-hidden="true"><i style="flex:${m[0]/s}"></i><i style="flex:${m[1]/s}"></i><i style="flex:${m[2]/s}"></i></div>`};
 const triPick=()=>{const x=triOf();return `<div class="card tricard"><div class="dz">${TRI.map(q=>`<button data-a="tri:${q[0]}" aria-pressed="${q===x}">${tr(q[1])}</button>`).join('')}</div>${triBar(x)}<div class="three">${[['swim',2],['bike',3],['run',4]].map(([k,i])=>`<div>${spIco(k)}<b>${kmT(x[i])}</b><span>${spName(k)}</span></div>`).join('')}</div>
  <p class="mute">${tr(['Saat dayanmadan gedir, keçidlər (T1, T2) də sayılır. Üzərkən telefon sahildə qalır: məsafə plandan götürülür.','The clock never stops; transitions (T1, T2) count too. The phone stays ashore during the swim: its distance comes from the plan.','Время идёт без остановки, переходы (T1, T2) тоже считаются. Телефон во время плавания остаётся на берегу: дистанция берётся из плана.'])}</p></div>`};
@@ -1975,6 +1979,178 @@ document.addEventListener('click',e=>{
  else if(a==='sd'){st.sdone=st.sdone||[];if(!st.sdone.some(x=>x.k===v&&dkey(x.at)===dkey(Date.now())))st.sdone.push({k:v,at:Date.now(),s:1200})}
  draw();
 });
+// ---- sport modes: colours, logo, centre icon and home card follow st.mode
+const MODES={run:[['Qaçış','Run','Бег'],null],
+ bike:[['Velosiped','Bike','Велосипед'],{d92c34:'d96a0b',ee3a43:'f5841f',ff6068:'ffa14d',ff5a62:'ff9a3c',f4545c:'ff9a3c',b91f27:'b45406',a81a22:'9c4703','45171a':'45290f',e22a33:'d96a0b'}],
+ swim:[['Üzgüçülük','Swim','Плавание'],{d92c34:'0a84c6',ee3a43:'14a0e0',ff6068:'4fc3f7',ff5a62:'45bdf2',f4545c:'45bdf2',b91f27:'07689e',a81a22:'05567f','45171a':'0d3247',e22a33:'0a84c6'}],hike:[['Dağ yürüşü','Hike','Поход'],{d92c34:'1f8a4c',ee3a43:'27a85f',ff6068:'5fd68f',ff5a62:'4fcc82',f4545c:'4fcc82',b91f27:'176b3a',a81a22:'12552e','45171a':'12361f',e22a33:'1f8a4c'}],fit:[['Fitnes','Fitness','Фитнес'],0]};
+const spMode=()=>BETA&&MODES[st.mode]&&MODES[st.mode][1]!==0?st.mode:'run';
+const RIDER='<circle cx="62" cy="258" r="30"/><circle cx="148" cy="258" r="30"/><path d="M62 258L90 222H134L104 258H62M90 222L104 258M134 222L148 258M134 222L130 206H144M92 208L122 184L140 206M92 208L118 228L104 258"/><circle cx="132" cy="156" r="15.85"/>';
+const SWIMMER='<circle cx="146" cy="204" r="16"/><path d="M48 236L124 222"/><path class="arm" d="M112 223Q104 166 64 190"/><path class="wv" d="M28 258q20-16 40 0t40 0t40 0t38 0M28 286q20-16 40 0t40 0t40 0t38 0"/>';
+const HIKER='<circle cx="112" cy="150" r="16"/><path d="M104 180L92 226M92 226L118 252L122 292M92 226L76 260L52 290M102 190L126 212L146 206M146 192L152 292M96 182Q68 180 66 204Q68 224 88 222"/>';
+const FIG={bike:RIDER,swim:SWIMMER,hike:HIKER},figNow=()=>FIG[spMode()];
+const recol=(s,m)=>m?Object.entries(m).reduce((a,[f,to])=>a.split('#'+f).join('#'+to),s):s;
+const modeCss=[...document.querySelectorAll('style')].map(e=>[e,e.textContent]),logoEl=document.querySelector('.logo img'),logo0=logoEl.getAttribute('src');
+const modeChip=document.createElement('button');modeChip.className='modechip';modeChip.dataset.mode='open';
+if(BETA)document.querySelector('.logo').after(modeChip);else if(st.sport==='hike')st.sport='run';
+
+const sheet=document.createElement('div');sheet.className='msheet';sheet.hidden=true;document.body.appendChild(sheet);
+const mst=document.createElement('style');mst.textContent='.modechip{border:1px solid var(--cyan);background:none;color:var(--ink);border-radius:20px;padding:5px 10px;font:700 12px var(--body);white-space:nowrap;margin-right:auto}.msheet{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-content:center;gap:10px;padding:24px}.msheet[hidden]{display:none}.msheet button{width:260px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#1d1a1a;color:var(--ink);font:700 18px var(--body);text-align:left;display:flex;justify-content:space-between}.msheet button[aria-pressed=true]{border-color:var(--cyan)}.msheet button:disabled{opacity:.45}.msheet small{font-weight:500;color:var(--mute)}';
+document.head.appendChild(mst);
+let modeShown=null;
+function applyMode(){const k=spMode(),m=MODES[k][1];
+ if(modeShown!==k){modeShown=k;for(const [e,css] of modeCss)e.textContent=recol(css,m);
+  if(k==='run')logoEl.src=logo0;else{const head=logo0.split(',')[0],svg=atob(logo0.split(',')[1]);logoEl.src=head+','+btoa(recol(svg.replace(/(<g [^>]*>)[\s\S]*?<\/g>/,(a,g)=>g+figNow()+'</g>').replace('</svg>',`<text x="303" y="288.7" font-family="Arial Narrow,Arial,sans-serif" font-weight="bold" font-size="52" textLength="110" lengthAdjust="spacingAndGlyphs" fill="${(svg.match(/<path fill="(#\w+)"/)||[0,'#fff'])[1]}">- ${k.toUpperCase()}</text></svg>`),m))}}
+ modeChip.textContent=tr(MODES[k][0])+' ▾'}
+// bike mode shows cycling only: sample riders reuse the sample routes with longer distances
+function bikers(){const p=o=>o[1].split(' · '),all=OTHERS.concat(MAPX).filter((o,i)=>!(i%2)).map(o=>({n:o[0],city:p(o)[0],place:[tr(CITY[p(o)[0]]),...p(o).slice(1),t('smp')].join(' · '),d:o[2]*3,s:Math.round(o[3]*1.2),path:o[4]}));
+ const x=(st.acts||[]).find(x=>x.sport==='bike'&&x.path&&x.path.length>1);
+ return x?[{n:st.name||t('you'),city:'',place:x.sim?t('simtag'):'GPS',d:x.d,s:x.s,path:x.path,me:true},...all]:all}
+const rides=()=>(st.acts||[]).filter(x=>x.sport==='bike'),kmOf=a=>a.reduce((s,x)=>s+x.d,0)/1000;
+const riderSvg=cls=>`<svg class="${cls}" viewBox="23 132 164 166" aria-hidden="true">${RIDER}</svg>`;
+const rideList=()=>{const a=(st.acts||[]).map((x,i)=>[x,i]).filter(x=>x[0].sport==='bike').slice(0,5);return a.length?`<h2>${tr(['Sürüşlərim','My rides','Мои поездки'])}</h2><div class="card alist">${a.map(([x,i])=>`<button class="arow" data-a="act:${i}"><span class="aic">${spIco('bike')}</span><span><b>${spName('bike')}</b><small>${num(x.at)}${x.sim?' · '+t('simtag'):''}</small></span><b>${kmT(+(x.d/1000).toFixed(2))}</b></button>`).join('')}</div>`:''};
+const bikeAds=()=>`<a class="card bikead" href="https://velolider.az/" target="_blank" rel="noopener noreferrer"><small>${t('ad')}</small><span class="vlogo"><img src="https://velolider.az/image/catalog/New%20slider/logo-long-40.png" alt="Velolider" width="235" height="40" referrerpolicy="no-referrer"></span><span>${tr(['Velosiped mağazası','Bicycle shop','Магазин велосипедов'])} · velolider.az ›</span></a><a class="card bikeprod" href="https://velolider.az/epic-evo-pro" target="_blank" rel="noopener noreferrer"><img src="https://velolider.az/image/cache/catalog/B%C4%B0CYCLE/MOUNTA%C4%B0N/EPIC_EVO_PRO-600x600.jpg" alt="Specialized Epic Evo Pro" width="600" height="600" loading="lazy" referrerpolicy="no-referrer"><div><small>Velolider · ${t('ad')}</small><b>Specialized Epic Evo Pro</b><span>${tr(['Velosipedə bax','View the bike','Смотреть велосипед'])} ›</span></div></a><button class="adz" data-a="kad"><span class="im">${gImg(0)}</span><span><small>adidas × Doctor RUN · ${t('ad')}</small><b>${tr(['Həkimlərin forması','The doctors’ kit','Форма врачей'])}</b><em>${tr(['Formaya bax','See the kit','Смотреть форму'])} ›</em></span></button>`;
+const riderFill=p=>`<svg class="gfig bikefig" viewBox="23 132 164 166" aria-hidden="true"><g class="rbase">${RIDER}</g><g class="rfill" data-p="${p}" style="stroke-dashoffset:${100-p*100}">${RIDER.replace(/<(circle|path) /g,'<$1 pathLength="100" ')}</g>${[62,148].map(x=>`<path class="spk" data-x="${x}" d="M${x-22} 258h44M${x} 236v44"/>`).join('')}</svg>`;
+const BIKEV={
+ home:()=>{const a=rides(),now=new Date(),mk=kmOf(a.filter(x=>{const d=new Date(x.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()})),wk=kmOf(a.filter(x=>Date.now()-x.at<7*864e5));
+  const days=new Set(a.map(x=>dkey(x.at))),mon=-((now.getDay()+6)%7),today=dkey(Date.now());let sk=0;for(let i=days.has(today)?0:1;days.has(dkey(day(-i)));i++)sk++;
+  const dots=`<span class="wdots">${[0,1,2,3,4,5,6].map(i=>{const d=day(mon+i),k=dkey(d);return `<i class="${days.has(k)?'ran':''}${k===today?' now':''}">${d.getDate()}</i>`}).join('')}</span>`;
+  return `<section class="card"><div class="row"><b class="ct">${tr(['Velosiped modu','Bike mode','Режим велосипеда'])}</b>${spIco('bike')}</div><div class="three"><div><b>${wk.toFixed(1)}</b><span>${tr(['km · 7 gün','km · 7 days','км · 7 дней'])}</span></div><div><b>${kmOf(a).toFixed(1)}</b><span>${tr(['km · cəmi','km · total','км · всего'])}</span></div><div><b>${a.length}</b><span>${tr(['sürüş','rides','поездки'])}</span></div></div><button class="modego" data-a="go:run">${tr(['Sürüşə başla','Start a ride','Начать поездку'])}</button></section>
+<section class="mhero">${riderFill(st.goal?Math.min(1,mk/st.goal):0)}<span class="mut">${t('thismonth')}</span><span class="num">${mk.toFixed(1)}</span><span class="of">/ ${st.goal} km</span><span class="left">${goalLeft(mk)}</span>${dots}<span class="mut">${sk} ${t('daysrow')}</span></section>${rideList()}${bikeAds()}`},
+ run:()=>`<h2>${spName('bike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${riderSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${rideList()}`,
+ league:()=>{const hos=st.ltab==='hosp',p=st.per||'month',now=new Date();
+  const from=p==='all'?0:p==='week'?+day(-((now.getDay()+6)%7)).setHours(0,0,0,0):+new Date(now.getFullYear(),now.getMonth(),1),mine=kmOf(rides().filter(x=>x.at>=from));
+  const tabs=`<h2>${t('league')} · ${spName('bike')}</h2><div class="seg">${[['month','lmonth'],['hosp','lhosp']].map(([k,l])=>`<button data-a="ltab:${k}" aria-pressed="${hos===(k==='hosp')}">${t(l)}</button>`).join('')}</div>`;
+  if(hos){const l=Object.keys(HS).map(k=>{const me=k===st.hosp,m=HS[k][0]+(me?1:0);return{k,m,me,avg:(HS[k][1]*3+(me?mine:0))/m}}).sort((a,b)=>b.avg-a.avg);
+   return `${tabs}<div class="card"><ol>${l.map((x,i)=>li(i+1,tr(HOSP[x.k]),x.m+' '+t('members'),`${x.avg.toFixed(1)}<div class="mute">${t('permember')}</div>`,x.me)).join('')}</ol></div>${st.hosp?'':btn('go:me',t('pickh'))}<p class="mute">${t('sample')}</p>`}
+  const rows=MONTH.map((x,i)=>({n:x[0],h:x[1],km:x[2]*3*(p==='week'?WK[i%8]:p==='all'?ALL[i%8]:1)})).concat({n:esc(st.name||t('you')),h:st.hosp,km:mine,me:true}).sort((a,b)=>b.km-a.km),top=rows.slice(0,3);
+  const seg=`<div class="seg">${[['week',['Həftə','Week','Неделя']],['month',['Ay','Month','Месяц']],['all',['Hamısı','All time','Всё время']]].map(([k,l])=>`<button data-a="per:${k}" aria-pressed="${p===k}">${tr(l)}</button>`).join('')}</div>`;
+  const pod=`<div class="podium">${[1,0,2].map(i=>{const x=top[i];return `<div class="p${i+1}${x.me?' me':''}"><span class="ring${i?'':' gold'}">${face1(x)}</span><b>${nm2(x.n,top)}</b><small>${x.km.toFixed(1)} km</small><div class="step">${i+1}</div></div>`}).join('')}</div>`;
+  return `${tabs}${seg}${pod}<div class="card"><ol>${rows.slice(3).map((x,i)=>li(i+4,x.n,x.h?tr(HOSP[x.h]):t('nohosp'),x.km.toFixed(1)+' km',x.me)).join('')}</ol></div><p class="mute">${t('sample')}</p>`}};
+// swimming: sample swimmers sit in Baku bay; a phone has no GPS in the water, so swims are typed in
+function swimmers(){return OTHERS.concat(MAPX).filter((o,i)=>i%2).map((o,i)=>{const a=40.3525-(i%3)*.0035,b=49.846+i*.0028;return{n:o[0],city:'Bakı',place:[tr(CITY['Bakı']),t('smp')].join(' · '),d:800+i*250,s:(800+i*250)*1.3|0,path:[[a,b],[a-.0012,b+.002],[a,b+.004],[a-.0012,b+.006]]}})}
+const swims=()=>(st.acts||[]).filter(x=>x.sport==='swim'),SWK=.2,swGoal=()=>st.swgoal||10;
+const swimList=()=>{const a=(st.acts||[]).map((x,i)=>[x,i]).filter(x=>x[0].sport==='swim').slice(0,5);return a.length?`<h2>${tr(['Üzmələrim','My swims','Мои заплывы'])}</h2><div class="card alist">${a.map(([x,i])=>`<button class="arow" data-a="act:${i}"><span class="aic">${spIco('swim')}</span><span><b>${spName('swim')}</b><small>${num(x.at)}</small></span><b>${kmT(+(x.d/1000).toFixed(2))}</b></button>`).join('')}</div>`:''};
+const swimAds=()=>`<a class="card bikead" href="https://decathlon.az/" target="_blank" rel="noopener noreferrer"><small>${t('ad')}</small><span class="vlogo dlogo"><img src="https://decathlon.az/cdn/shop/files/logo.png?width=390" alt="Decathlon" width="120" height="24" referrerpolicy="no-referrer"></span><span>${tr(['Üzgüçülük ləvazimatları','Swimming gear','Товары для плавания'])} · decathlon.az ›</span></a><a class="card bikeprod" href="https://decathlon.az/en/collections/masks/products/uzguculuk-eyn%C9%99yi-active-guzgulu-linzalar-boyuk-olcu-qara-mavi?variant=51830059565272" target="_blank" rel="noopener noreferrer"><img src="https://decathlon.az/cdn/shop/files/pic_0ba4012d-7421-4ad2-94db-2341753d4b49.jpg?width=600" alt="" width="600" height="600" loading="lazy" referrerpolicy="no-referrer"><div><small>Decathlon · ${t('ad')}</small><b>${tr(['Üzgüçülük eynəyi Active','Active swimming goggles','Очки для плавания Active'])}</b><span>${tr(['Eynəyə bax','View the goggles','Смотреть очки'])} ›</span></div></a>${bikeAds().slice(bikeAds().indexOf('<button class="adz"'))}`;
+const swimFill=p=>`<svg class="gfig bikefig" viewBox="23 132 164 166" aria-hidden="true"><g class="rbase">${SWIMMER}</g><g class="rfill" data-p="${p}" style="stroke-dashoffset:${100-p*100}">${SWIMMER.replace(/<(circle|path) /g,'<$1 pathLength="100" ')}</g></svg>`;
+const SWIMV={
+ home:()=>{const a=swims(),now=new Date(),mk=kmOf(a.filter(x=>{const d=new Date(x.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()})),wk=kmOf(a.filter(x=>Date.now()-x.at<7*864e5)),G=swGoal();
+  const days=new Set(a.map(x=>dkey(x.at))),mon=-((now.getDay()+6)%7),today=dkey(Date.now());let sk=0;for(let i=days.has(today)?0:1;days.has(dkey(day(-i)));i++)sk++;
+  const dots=`<span class="wdots">${[0,1,2,3,4,5,6].map(i=>{const d=day(mon+i),k=dkey(d);return `<i class="${days.has(k)?'ran':''}${k===today?' now':''}">${d.getDate()}</i>`}).join('')}</span>`;
+  const left=mk>=G?t('goalok'):tr(['Hədəfə {} km qalıb','{} km to your goal','До цели {} км']).replace('{}',(G-mk).toFixed(1));
+  return `<section class="card"><div class="row"><b class="ct">${tr(['Üzgüçülük modu','Swim mode','Режим плавания'])}</b>${spIco('swim')}</div><div class="three"><div><b>${wk.toFixed(1)}</b><span>${tr(['km · 7 gün','km · 7 days','км · 7 дней'])}</span></div><div><b>${kmOf(a).toFixed(1)}</b><span>${tr(['km · cəmi','km · total','км · всего'])}</span></div><div><b>${a.length}</b><span>${tr(['üzmə','swims','заплывы'])}</span></div></div><button class="modego" data-a="go:run">${tr(['Üzgüçülük əlavə et','Add a swim','Добавить плавание'])}</button></section>
+<section class="mhero">${swimFill(Math.min(1,mk/G))}<span class="mut">${t('thismonth')}</span><span class="num">${mk.toFixed(1)}</span><span class="of">/ ${G} km</span><span class="left">${left}</span>${dots}<span class="mut">${sk} ${t('daysrow')}</span></section>${swimList()}${swimAds()}`},
+ run:()=>`<h2>${spName('swim')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}${swimForm()}${swimList()}`,
+ league:()=>{const hos=st.ltab==='hosp',p=st.per||'month',now=new Date();
+  const from=p==='all'?0:p==='week'?+day(-((now.getDay()+6)%7)).setHours(0,0,0,0):+new Date(now.getFullYear(),now.getMonth(),1),mine=kmOf(swims().filter(x=>x.at>=from));
+  const tabs=`<h2>${t('league')} · ${spName('swim')}</h2><div class="seg">${[['month','lmonth'],['hosp','lhosp']].map(([k,l])=>`<button data-a="ltab:${k}" aria-pressed="${hos===(k==='hosp')}">${t(l)}</button>`).join('')}</div>`;
+  if(hos){const l=Object.keys(HS).map(k=>{const me=k===st.hosp,m=HS[k][0]+(me?1:0);return{k,m,me,avg:(HS[k][1]*SWK+(me?mine:0))/m}}).sort((a,b)=>b.avg-a.avg);
+   return `${tabs}<div class="card"><ol>${l.map((x,i)=>li(i+1,tr(HOSP[x.k]),x.m+' '+t('members'),`${x.avg.toFixed(1)}<div class="mute">${t('permember')}</div>`,x.me)).join('')}</ol></div>${st.hosp?'':btn('go:me',t('pickh'))}<p class="mute">${t('sample')}</p>`}
+  const rows=MONTH.map((x,i)=>({n:x[0],h:x[1],km:x[2]*SWK*(p==='week'?WK[i%8]:p==='all'?ALL[i%8]:1)})).concat({n:esc(st.name||t('you')),h:st.hosp,km:mine,me:true}).sort((a,b)=>b.km-a.km),top=rows.slice(0,3);
+  const seg=`<div class="seg">${[['week',['Həftə','Week','Неделя']],['month',['Ay','Month','Месяц']],['all',['Hamısı','All time','Всё время']]].map(([k,l])=>`<button data-a="per:${k}" aria-pressed="${p===k}">${tr(l)}</button>`).join('')}</div>`;
+  const pod=`<div class="podium">${[1,0,2].map(i=>{const x=top[i];return `<div class="p${i+1}${x.me?' me':''}"><span class="ring${i?'':' gold'}">${face1(x)}</span><b>${nm2(x.n,top)}</b><small>${x.km.toFixed(1)} km</small><div class="step">${i+1}</div></div>`}).join('')}</div>`;
+  return `${tabs}${seg}${pod}<div class="card"><ol>${rows.slice(3).map((x,i)=>li(i+4,x.n,x.h?tr(HOSP[x.h]):t('nohosp'),x.km.toFixed(1)+' km',x.me)).join('')}</ol></div><p class="mute">${t('sample')}</p>`}};
+// hiking: own figure, data and peaks; the only partner shown is adidas
+function hikers(){const p=o=>o[1].split(' · '),all=OTHERS.concat(MAPX).filter((o,i)=>!(i%3)).map(o=>({n:o[0],city:p(o)[0],place:[tr(CITY[p(o)[0]]),...p(o).slice(1),t('smp')].join(' · '),d:o[2],s:Math.round(o[3]*1.9),path:o[4]}));
+ const x=(st.acts||[]).find(x=>x.sport==='hike'&&x.path&&x.path.length>1);
+ return x?[{n:st.name||t('you'),city:'',place:x.sim?t('simtag'):'GPS',d:x.d,s:x.s,path:x.path,me:true},...all]:all}
+const hikes=()=>(st.acts||[]).filter(x=>x.sport==='hike'),hkGoal=()=>st.hkgoal||20;
+const leftT=(mk,G)=>mk>=G?t('goalok'):tr(['Hədəfə {} km qalıb','{} km to your goal','До цели {} км']).replace('{}',(G-mk).toFixed(1));
+const hikerSvg=cls=>`<svg class="${cls}" viewBox="23 132 164 166" aria-hidden="true">${HIKER}</svg>`;
+const hikeList=()=>{const a=(st.acts||[]).map((x,i)=>[x,i]).filter(x=>x[0].sport==='hike').slice(0,5);return a.length?`<h2>${tr(['Yürüşlərim','My hikes','Мои походы'])}</h2><div class="card alist">${a.map(([x,i])=>`<button class="arow" data-a="act:${i}"><span class="aic">${spIco('hike')}</span><span><b>${spName('hike')}</b><small>${num(x.at)}${x.sim?' · '+t('simtag'):''}</small></span><b>${kmT(+(x.d/1000).toFixed(2))}</b></button>`).join('')}</div>`:''};
+const hikeAds=()=>bikeAds().slice(bikeAds().indexOf('<button class="adz"'));
+const CLIMBER='<circle cx="14" cy="-66" r="8"/><path d="M8 -54L-4 -30L-10 -15L-18 0M-4 -30L16 -26L14 -11M6 -50L22 -44L32 -58M26 -64L40 -56M3 -53Q-18 -52 -8 -31"/>';
+const hikeFill=p=>`<svg class="gfig hkfig" viewBox="0 -10 210 200" aria-hidden="true"><path class="mt2" d="M0 188L52 96L104 188Z"/><path class="mt" d="M4 188L120 46L146 76L162 62L208 188Z"/><path class="snow" d="M100 70L120 46L146 76L162 62L173 92L156 84L144 98L130 78L116 88Z"/><path class="flag" d="M120 46V18l22 7-22 8"/><path class="trail" d="M14 174L120 46"/><path class="done" pathLength="100" d="M14 174L120 46" style="stroke-dasharray:100 200;stroke-dashoffset:${100-p*100}"/><g class="clg" data-p="${p}" transform="translate(${14+106*p} ${174-128*p})">${CLIMBER}</g></svg>`;
+const PEAKS=[[['Bazardüzü','Bazarduzu','Базардюзю'],4466,[41.221,47.858]],[['Şahdağ','Shahdag','Шахдаг'],4243,[41.269,48.004]],[['Tufandağ','Tufandag','Туфандаг'],4191,[41.192,47.940]],[['Qapıcıq','Gapydzhyg','Гапыджик'],3904,[39.158,46.002]],[['Babadağ','Babadag','Бабадаг'],3629,[41.021,48.296]],[['Kəpəz','Kapaz','Кяпаз'],3066,[40.356,46.333]]];
+const peakCard=()=>{const d=st.peaks||[];return `<h2>${tr(['Azərbaycan zirvələri','Peaks of Azerbaijan','Вершины Азербайджана'])} · ${d.length}/${PEAKS.length}</h2><div class="card alist">${PEAKS.map(([n,m],i)=>`<button class="arow" data-peak="${i}" aria-pressed="${d.includes(i)}"><span class="aic">${spIco('hike')}</span><span><b>${tr(n)}</b><small>${m} m</small></span><b>${d.includes(i)?'✓':tr(['Çıxmadım','Not yet','Ещё нет'])}</b></button>`).join('')}</div><p class="mute">${tr(['Çıxdığınız zirvəyə toxunun. Sərhəd zonasında icazə tələb oluna bilər.','Tap a peak you have climbed. Border-zone peaks may need a permit.','Отметьте покорённую вершину. В пограничной зоне может требоваться пропуск.'])}</p>`};
+const meBase=V.me;V.me=()=>spMode()==='hike'?peakCard()+meBase():meBase();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-peak]');if(!b)return;const i=+b.dataset.peak,d=st.peaks||[];st.peaks=d.includes(i)?d.filter(x=>x!==i):[...d,i];st.peakAt=st.peakAt||{};if(d.includes(i))delete st.peakAt[i];else st.peakAt[i]=Date.now();save();draw()});
+const HIKEV={
+ home:()=>{const a=hikes(),now=new Date(),mk=kmOf(a.filter(x=>{const d=new Date(x.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()})),wk=kmOf(a.filter(x=>Date.now()-x.at<7*864e5));
+  const days=new Set(a.map(x=>dkey(x.at))),mon=-((now.getDay()+6)%7),today=dkey(Date.now());let sk=0;for(let i=days.has(today)?0:1;days.has(dkey(day(-i)));i++)sk++;
+  const dots=`<span class="wdots">${[0,1,2,3,4,5,6].map(i=>{const d=day(mon+i),k=dkey(d);return `<i class="${days.has(k)?'ran':''}${k===today?' now':''}">${d.getDate()}</i>`}).join('')}</span>`;
+  return `<section class="card"><div class="row"><b class="ct">${tr(['Dağ yürüşü modu','Hike mode','Режим похода'])}</b>${spIco('hike')}</div><div class="three"><div><b>${wk.toFixed(1)}</b><span>${tr(['km · 7 gün','km · 7 days','км · 7 дней'])}</span></div><div><b>${kmOf(a).toFixed(1)}</b><span>${tr(['km · cəmi','km · total','км · всего'])}</span></div><div><b>${a.length}</b><span>${tr(['yürüş','hikes','походы'])}</span></div></div><button class="modego" data-a="go:run">${tr(['Yürüşə başla','Start a hike','Начать поход'])}</button></section>
+<section class="mhero">${hikeFill(Math.min(1,mk/hkGoal()))}<span class="mut">${t('thismonth')}</span><span class="num">${mk.toFixed(1)}</span><span class="of">/ ${hkGoal()} km</span><span class="left">${leftT(mk,hkGoal())}</span>${dots}<span class="mut">${sk} ${t('daysrow')}</span></section>${hikeList()}${hikeAds()}`},
+ run:()=>`<h2>${spName('hike')}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div><button class="go" data-a="start">${hikerSvg('gobike')}${t('start')}</button>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${hikeList()}`,
+ league:()=>{const hos=st.ltab==='hosp',p=st.per||'month',now=new Date();
+  const from=p==='all'?0:p==='week'?+day(-((now.getDay()+6)%7)).setHours(0,0,0,0):+new Date(now.getFullYear(),now.getMonth(),1),mine=kmOf(hikes().filter(x=>x.at>=from));
+  const tabs=`<h2>${t('league')} · ${spName('hike')}</h2><div class="seg">${[['month','lmonth'],['hosp','lhosp']].map(([k,l])=>`<button data-a="ltab:${k}" aria-pressed="${hos===(k==='hosp')}">${t(l)}</button>`).join('')}</div>`;
+  if(hos){const l=Object.keys(HS).map(k=>{const me=k===st.hosp,m=HS[k][0]+(me?1:0);return{k,m,me,avg:(HS[k][1]*.5+(me?mine:0))/m}}).sort((a,b)=>b.avg-a.avg);
+   return `${tabs}<div class="card"><ol>${l.map((x,i)=>li(i+1,tr(HOSP[x.k]),x.m+' '+t('members'),`${x.avg.toFixed(1)}<div class="mute">${t('permember')}</div>`,x.me)).join('')}</ol></div>${st.hosp?'':btn('go:me',t('pickh'))}<p class="mute">${t('sample')}</p>`}
+  const rows=MONTH.map((x,i)=>({n:x[0],h:x[1],km:x[2]*.5*(p==='week'?WK[i%8]:p==='all'?ALL[i%8]:1)})).concat({n:esc(st.name||t('you')),h:st.hosp,km:mine,me:true}).sort((a,b)=>b.km-a.km),top=rows.slice(0,3);
+  const seg=`<div class="seg">${[['week',['Həftə','Week','Неделя']],['month',['Ay','Month','Месяц']],['all',['Hamısı','All time','Всё время']]].map(([k,l])=>`<button data-a="per:${k}" aria-pressed="${p===k}">${tr(l)}</button>`).join('')}</div>`;
+  const pod=`<div class="podium">${[1,0,2].map(i=>{const x=top[i];return `<div class="p${i+1}${x.me?' me':''}"><span class="ring${i?'':' gold'}">${face1(x)}</span><b>${nm2(x.n,top)}</b><small>${x.km.toFixed(1)} km</small><div class="step">${i+1}</div></div>`}).join('')}</div>`;
+  return `${tabs}${seg}${pod}<div class="card"><ol>${rows.slice(3).map((x,i)=>li(i+4,x.n,x.h?tr(HOSP[x.h]):t('nohosp'),x.km.toFixed(1)+' km',x.me)).join('')}</ol></div><p class="mute">${t('sample')}</p>`}};
+// sample climbers of this year: [name, peak, month]
+const CLIMBS=[['Dr. Murad',0,7],['Dr. Aysel',1,8],['Dr. Leyla',1,6],['Dr. Emre',2,9],['Dr. Anna',4,5],['Dr. Rəşad',4,6],['Dr. Selin',4,9],['Dr. Omar',5,4],['Dr. Aysel',5,10],['Dr. Murad',3,8]];
+const climbers=i=>{const y=new Date().getFullYear(),mine=(st.peaks||[]).includes(i)&&new Date((st.peakAt||{})[i]||Date.now()).getFullYear()===y;return (mine?[{n:st.name||t('you'),me:true}]:[]).concat(CLIMBS.filter(c=>c[1]===i).map(c=>({n:c[0]})))};
+const air=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
+const lastPt=()=>{const p=st.run&&st.run.pts.flat();return p&&p.length?p[p.length-1]:herePos()};
+const away=i=>{const p=lastPt();return p?(air(p,PEAKS[i][2])/1000).toFixed(1)+' km':'–'};
+const peakMap=()=>{const f=st.pkf,ids=PEAKS.map((x,i)=>i).filter(i=>f==null||i===f),total=PEAKS.reduce((a,x,i)=>a+climbers(i).length,0);
+ return `<h2>${tr(['Fəth edilən zirvələr','Conquered peaks','Покорённые вершины'])} <small class="mute">${new Date().getFullYear()}</small></h2>
+ <div class="dz mapdz"><button data-pkf="" aria-pressed="${f==null}">${t('all')} · ${total}</button>${PEAKS.map((x,i)=>`<button data-pkf="${i}" aria-pressed="${f===i}">${x[1]} m</button>`).join('')}</div>
+ <div class="mapbox bigmap" id="mapbox"><svg class="route" viewBox="0 0 340 360" id="rmap" aria-hidden="true"></svg></div>
+ <div class="card"><ol>${ids.map(i=>{const c=climbers(i);return `<li class="rank" data-pkf="${i}" tabindex="0" role="button"><i>${pinIco()}</i><span><b>${tr(PEAKS[i][0])} · ${PEAKS[i][1]} m</b><div class="mute">${c.length?c.map(x=>esc(x.n)).join(', '):tr(['Hələ fəth edən yoxdur','Nobody yet','Пока никого'])}</div></span><b>${c.length}</b></li>`}).join('')}</ol></div><p class="mute">${t('sample')}</p>`};
+const peakMark=(i,n)=>{const e=document.createElement('div');const old=mapEl&&mapEl.querySelector('.pkm[data-i]');if(st.view==='run'){if(old&&old.dataset.i==i)return;if(old)old.remove()}e.className='pkm';e.dataset.i=i;e.innerHTML=`<svg viewBox="0 0 24 16"><path d="M1 15L9 2l4 7 3-4 7 10z"/></svg><b>${PEAKS[i][1]} m</b>${n?`<i>${n}</i>`:''}`;e.onclick=()=>{if(st.view==='map'){st.pkf=i;save();draw()}};addMark(e,PEAKS[i][2])};
+const drawMap0=drawMap;drawMap=function(){if(spMode()!=='hike')return drawMap0();
+ if(st.view==='map'){if(!map)return;clearMarks();setGeo([],[]);const ids=PEAKS.map((x,i)=>i).filter(i=>st.pkf==null||i===st.pkf);ids.forEach(i=>peakMark(i,climbers(i).length));drawMe();fitTo(ids.map(i=>PEAKS[i][2]),60,{maxZoom:9.5});return}
+ drawMap0();const i=st.run?st.run.peak:st.pk;if(st.view==='run'&&map&&i!=null){peakMark(i);if(!st.run)fitTo([PEAKS[i][2],herePos()||PEAKS[i][2]],50,{maxZoom:11})}};
+const people0=peopleSvg;peopleSvg=(...a)=>spMode()==='hike'?'':people0(...a);
+const pp0=drawPeople;drawPeople=(...a)=>spMode()==='hike'?drawMap():pp0(...a);
+const mapBase=V.map;V.map=()=>spMode()==='hike'?peakMap():mapBase();
+const hikeRun=()=>{const i=st.pk;return `<h2>${tr(['Zirvəyə yürüş','Climb a peak','Поход на вершину'])}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div>
+<h2>${tr(['Zirvəni seçin','Choose a peak','Выберите вершину'])}</h2><div class="card alist">${PEAKS.map(([n,m],k)=>`<button class="arow${i===k?' pksel':''}" data-pk="${k}" aria-pressed="${i===k}"><span class="aic">${spIco('hike')}</span><span><b>${tr(n)}</b><small>${m} m${herePos()?' · '+away(k):''}</small></span><b>${i===k?'✓':''}</b></button>`).join('')}</div>
+${herePos()?'':`<button class="modego" data-pk="me">${tr(['Harada olduğumu tap','Find where I am','Найти, где я'])}</button>`}
+<button class="go" data-a="start"${i==null?' disabled':''}>${hikerSvg('gobike')}${t('start')}</button><p class="mute">${i==null?tr(['Başlamaq üçün zirvə seçin.','Choose a peak to start.','Чтобы начать, выберите вершину.']):tr(PEAKS[i][0])+' · '+PEAKS[i][1]+' m'}. ${tr(['Məsafə düz xətlədir, bu, marşrut bələdçisi deyil.','Distance is a straight line, not route guidance.','Расстояние по прямой, это не навигация.'])}</p>${wxCard()}${KEY==='drg-demo'?btn("sim",t("sim"),"alt"):''}<p class="mute">${t('screen')}</p>${hikeList()}`};
+const start0=startRun;startRun=sim=>{start0(sim);if(st.run&&st.run.sport==='hike'&&st.pk!=null){st.run.peak=st.pk;save();draw()}};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-pkf]'),b=e.target.closest('[data-pk]');
+ if(f){st.pkf=f.dataset.pkf===''?null:+f.dataset.pkf;save();draw()}
+ else if(b){if(b.dataset.pk==='me'){if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{mePos=[p.coords.latitude,p.coords.longitude];msg='';draw()},()=>{msg=t('locno');draw()})}else{st.pk=+b.dataset.pk;save();draw()}}});
+// within 200 m of the chosen summit on a real (not simulated) walk: the peak is conquered
+setInterval(()=>{const r=st.run;if(!r||r.peak==null||r.state==='done')return;const el=document.getElementById('pkaway');if(el)el.textContent=away(r.peak);
+ const p=lastPt(),d=st.peaks||[];if(!r.sim&&r.pts.flat().length&&!d.includes(r.peak)&&air(p,PEAKS[r.peak][2])<200){st.peaks=[...d,r.peak];st.peakAt={...st.peakAt,[r.peak]:Date.now()};save();draw()}},2000);
+HIKEV.run=hikeRun;
+const simtag0=S.simtag;Object.defineProperty(S,'simtag',{get:()=>spMode()==='hike'?['SİMULYASİYA, real yürüş deyil','SIMULATION, not a real hike','СИМУЛЯЦИЯ, это не настоящий поход']:simtag0});
+const runBase=V.run;V.run=()=>{const h=runBase(),r=st.run;return spMode()==='hike'&&r&&r.state!=='done'&&r.peak!=null?h.replace('<section class="rec">',`<section class="rec"><div class="pkpill">▲ ${tr(PEAKS[r.peak][0])} ${PEAKS[r.peak][1]} m · <b id="pkaway">${away(r.peak)}</b></div>`):h};
+for(const k in BIKEV){const base=V[k];V[k]=()=>{const m=spMode();return m==='run'||(k==='run'&&(count||st.run))?base():(m==='swim'?SWIMV:m==='hike'?HIKEV:BIKEV)[k]()}}
+mst.textContent+='.modego{width:100%;margin:12px 0 0;padding:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 15px var(--body)}.mhero .bikefig{height:auto}.bikefig .rbase{stroke:#ffffff24}.bikefig .rfill{stroke-dasharray:100 200}.bikefig .spk{stroke:var(--cyan);stroke-width:3;opacity:.6}.bikefig,.gobike{fill:none;stroke:var(--cyan);stroke-width:8}.gobike{width:72px;height:72px;stroke:#fff;stroke-width:10}.pin i .pi,.rank .pi{width:22px;height:22px}.pi{fill:none;stroke:#fff;stroke-width:14}.pin i{background:var(--blue)}.ring .pi{width:66%;height:66%}.rank i .pi{stroke:var(--cyan)}.bikead{border:1px dashed var(--cyan);display:grid;gap:4px;margin-bottom:10px}.bikead small{color:var(--mute)}.bikead{border-style:solid}.bikead{color:var(--ink);text-decoration:none}.bikead .vlogo{background:#111;border-radius:8px;padding:10px;display:grid;place-items:center}.bikead img{max-width:100%;height:auto}.bikead .dlogo{background:#fff}.bikead .dlogo img{width:200px}.bikeprod{display:flex;gap:14px;align-items:center;padding:10px;color:var(--ink);text-decoration:none}.bikeprod img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:12px}.bikeprod div{display:grid;gap:6px}.bikeprod small{color:var(--mute)}.bikeprod b{font:700 20px var(--disp)}.hkfig{fill:none;height:auto}.hkfig .mt{fill:#ffffff0d;stroke:#ffffff33;stroke-width:2}.hkfig .mt2{fill:#ffffff08}.hkfig .snow{fill:#ffffff26}.hkfig .flag{stroke:var(--cyan);stroke-width:3;fill:var(--cyan)}.hkfig .trail{stroke:#ffffff40;stroke-width:3;stroke-dasharray:3 6}.hkfig .done{stroke:var(--cyan);stroke-width:4}.hkfig .clg{stroke:var(--cyan);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.pkm{display:grid;justify-items:center;cursor:pointer}.pkm svg{width:34px;height:23px;fill:var(--blue);stroke:#fff;stroke-width:1}.pkm b{background:#111;color:#fff;border-radius:8px;padding:2px 6px;font:700 12px var(--body)}.pkm i{font:700 11px var(--body);font-style:normal;background:#fff;color:#111;border-radius:10px;padding:0 6px;margin-top:2px}.pkpill{position:absolute;top:60px;left:12px;z-index:9;background:#111d;color:#fff;border-radius:14px;padding:6px 12px;font:700 13px var(--body)}.arow.pksel{outline:1px solid var(--cyan)}.go:disabled{opacity:.4}';
+const drawBase=draw;
+draw=function(){if(!BETA)return drawBase();applyMode();if(!st.run&&spMode()!=='bike')st.sport=spMode();drawBase();
+ if(st.view==='run'){const m=document.getElementById('main'),b=m.querySelector('.sports');if(b)b.remove();const al=spMode()==='run'&&m.querySelector('.alist');if(al){al.previousElementSibling.remove();al.remove()}}
+ if(!figNow())return;
+ // no running words outside Run mode
+ if(spMode()!=='swim'){const ride=spMode()==='bike',w=document.createTreeWalker(document.getElementById('main'),4),words=[[t('sim'),tr(ride?['Demo: sürüşü simulyasiya et','Demo: simulate a ride','Демо: симулировать поездку']:['Demo: yürüşü simulyasiya et','Demo: simulate a hike','Демо: симулировать поход'])],[t('screen'),tr(['Yazı gedərkən ekran açıq qalmalıdır. Arxa fonda yazı üçün ayrıca mobil tətbiq lazımdır.','Keep the screen on while recording. Background recording needs a separate mobile app.','Во время записи не выключайте экран. Для записи в фоне нужно отдельное приложение.'])]];
+  for(let x;(x=w.nextNode());){const s=x.textContent.trim(),m=words.find(p=>p[0]===s);if(s.includes(t('maphint')))x.textContent=x.textContent.replace('son qaçışı','son marşrutu').replace('latest run','latest route').replace('последняя пробежка каждого','последний маршрут каждого').replace('Показана последний','Показан последний');else if(m)x.textContent=m[1];else if(/Hələ xəritədə|qaçışınız|your run|пробежк/i.test(s)&&st.view==='map')x.textContent=tr(['Hələ xəritədə marşrutunuz yoxdur.','You have no route on the map yet.','На карте пока нет вашего маршрута.'])}}
+ const n=document.querySelector('#nav .navf');if(n){n.setAttribute('viewBox','23 132 164 166');n.innerHTML='<g style="fill:none;stroke:#fff;stroke-width:11">'+figNow()+'</g>'}
+ const l=document.querySelector('#nav .trun');if(l)l.lastChild.textContent=tr(spMode()==='swim'?['Üzmə','Swim','Заплыв']:spMode()==='hike'?['Yürüş','Hike','Поход']:['Sürüş','Ride','Заезд'])};
+// one freestyle stroke as [elbow x, y, hand x, y]: over the water forward, then under it back; frame 0 is the logo pose
+const ARM=[[104,166,64,190],[118,156,112,170],[152,164,174,196],[150,218,184,236],[140,254,114,266],[100,252,70,246],[86,208,52,218]];
+function armAt(c){const n=ARM.length,x=(c%1)*n,i=Math.floor(x),u=x-i,[a,b,d,e]=[-1,0,1,2].map(k=>ARM[(i+k+n)%n]);
+ const v=b.map((_,j)=>+(.5*(2*b[j]+(d[j]-a[j])*u+(2*a[j]-5*b[j]+4*d[j]-e[j])*u*u+(3*b[j]-a[j]-3*d[j]+e[j])*u*u*u)).toFixed(1));
+ return `M112 223Q${v[0]} ${v[1]} ${v[2]} ${v[3]}`}
+let introAt=0,introDue=true;
+const INTRO=2200;
+function introFrame(){const num=st.view==='home'&&document.querySelector('.mhero .num');if(!num){introAt=0;return}
+ if(num.dataset.to===undefined)num.dataset.to=num.textContent;
+ const q=Math.min(1,(performance.now()-introAt)/(spMode()==='swim'?2700:INTRO)),e=1-Math.pow(1-q,3),to=+num.dataset.to,f=document.querySelector('.mhero .gfig');
+ num.textContent=(to*e).toFixed(1);
+ if(f){const run=f.querySelector('.fb'),bike=f.querySelector('.rfill');
+  if(run){const p=st.goal?Math.min(1,to/st.goal):0;run.style.transition='none';run.style.strokeDashoffset=100-p*100*e}
+  if(bike){bike.style.strokeDashoffset=100-bike.dataset.p*100*e;f.querySelectorAll('.spk').forEach(s=>s.setAttribute('transform',`rotate(${e*1080} ${s.dataset.x} 258)`))}
+  const c=f.querySelector('.clg');if(c){const p=c.dataset.p*e;c.setAttribute('transform',`translate(${14+106*p} ${174-128*p-Math.abs(Math.sin(e*Math.PI*8))*4*(1-q)})`);f.querySelector('.done').style.strokeDashoffset=100-p*100}
+  f.querySelectorAll('.arm').forEach(a=>a.setAttribute('d',armAt((1-Math.cos(Math.PI*q))/2*2)));
+  f.querySelectorAll('.wv').forEach(w=>w.setAttribute('transform',`translate(${-40*((1-Math.cos(Math.PI*q))*1.5%1)} 0)`));
+  f.style.transform=q<1&&spMode()!=='swim'&&spMode()!=='hike'?`translate(${(e-1)*26}px,${-Math.abs(Math.sin(e*Math.PI*6))*5*(1-q)}px)`:''}
+ if(q<1)requestAnimationFrame(introFrame);else introAt=0}
+const drawStill=draw;
+draw=function(){drawStill();if(!BETA||st.view!=='home'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(introDue){introDue=false;introAt=performance.now();requestAnimationFrame(introFrame)}
+ if(introAt)introFrame()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){introDue=true;if(st.view==='home')draw()}});
+const openSheet=()=>{sheet.innerHTML=Object.keys(MODES).map(k=>{const off=MODES[k][1]===0;return `<button data-mode="${k}" aria-pressed="${spMode()===k}" ${off?'disabled':''}><span>${tr(MODES[k][0])}</span>${off?`<small>${tr(['tezliklə','soon','скоро'])}</small>`:''}</button>`}).join('');sheet.hidden=false};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b){if(e.target===sheet)sheet.hidden=true;return}
+ const v=b.dataset.mode;if(v==='open')return openSheet();
+ sheet.hidden=true;introDue=true;st.mode=v;if(!st.run)st.sport=v;save();draw()});
 draw();loadPhotos();
 // ---- test version: accounts and shared runs (Supabase). The key below is the public one; access is enforced by database rules
 const SB='https://kdrxpnndfoesnfnrvflk.supabase.co',PUB='sb_publishable_4GGAV9mmH4BHK4dgN1zltQ_U2c5EqxO',AUTH='drg-test-auth';
@@ -2244,7 +2420,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='ca5023bb37';
+const BUILD='452282146f';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
