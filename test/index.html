@@ -2296,7 +2296,7 @@ draw=function(){drawStill();if(!BETA||st.view!=='home'||matchMedia('(prefers-red
  if(introDue){introDue=false;introAt=performance.now();requestAnimationFrame(introFrame)}
  if(introAt)introFrame()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){introDue=true;if(st.view==='home')draw()}});
-const openSheet=()=>{sheet.innerHTML=Object.keys(MODES).map(k=>{const off=MODES[k][1]===0;return `<button data-mode="${k}" aria-pressed="${spMode()===k}" ${off?'disabled':''}><span>${tr(MODES[k][0])}</span>${off?`<small>${tr(['tezliklə','soon','скоро'])}</small>`:''}</button>`}).join('');sheet.hidden=false};
+const openSheet=()=>{const my=(st.pro&&st.pro.sports)||[];sheet.innerHTML=Object.keys(MODES).sort((a,b)=>my.includes(b)-my.includes(a)).map(k=>{const off=MODES[k][1]===0;return `<button data-mode="${k}" aria-pressed="${spMode()===k}" ${off?'disabled':''}><span>${tr(MODES[k][0])}</span>${off?`<small>${tr(['tezliklə','soon','скоро'])}</small>`:''}</button>`}).join('');sheet.hidden=false};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b){if(e.target===sheet)sheet.hidden=true;return}
  const v=b.dataset.mode;if(v==='open')return openSheet();
  sheet.hidden=true;introDue=true;st.mode=v;if(!st.run)st.sport=v;save();draw()});
@@ -2413,7 +2413,7 @@ async function react(kind,run){
 const ERR=m=>/fetch|network|load failed/i.test(m)?'İnternet bağlantısı yoxdur. Yenidən cəhd edin.':/bad_code/.test(m)?'Dəvət kodu səhvdir.':/already registered/i.test(m)?'Bu e-poçt artıq qeydiyyatdadır. Geri qayıdıb “Hesabım var, daxil ol” seçin.':/Invalid login/i.test(m)?'E-poçt və ya şifrə səhvdir.':/not confirmed/i.test(m)?'E-poçt hələ təsdiqlənməyib.':/rate limit/i.test(m)?'Çox cəhd oldu, bir az sonra yoxlayın.':/valid.*email|email.*invalid/i.test(m)?'E-poçt ünvanı düzgün deyil.':/password/i.test(m)?'Şifrə ən azı 8 simvol olmalıdır.':'Alınmadı: '+m;
 // ---- sign-up: one question per screen. Name, e-mail and runs go to the server; the other answers stay on this phone (st.pro)
 let mode='hi',at=0,A=null,fromP=0;
-const fresh=()=>({n:'',job:'',city:'',where:[],pace:0,pl:'',why:[],goal:0,e:'',p:'',ok:false,loc:'',ntf:false,c:(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,20)});
+const fresh=()=>({n:'',job:'',sports:[],city:'',where:[],pace:0,pl:'',why:[],goal:0,e:'',p:'',ok:false,loc:'',ntf:false,c:(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,20)});
 const GI={
  pin:'<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/>',
  med:'<path d="M6 3v5a5 5 0 0 0 10 0V3M11 13v3a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>',run:'<circle cx="15" cy="4" r="2"/><path d="M5 10l4-3 4 1 2 4 4 1M13 8l-3 6 4 3v5M10 14l-2 4H4"/>',
@@ -2428,7 +2428,7 @@ const OPT={
  why:[['fit','Formada qalmaq'],['kg','Çəki atmaq'],['clock','Vaxtımı yaxşılaşdırmaq'],['leaf','Stresdən uzaqlaşmaq'],['us','Həmkarlarla tanış olmaq'],['joy','Sadəcə zövq almaq']],
  goal:[[25,'25 km','Həftədə 1-2 dəfə'],[50,'50 km','Həftədə 3 dəfə'],[100,'100 km','Həftədə 4-5 dəfə']]};
 const pick=(k,i,on,ic,a,b,r)=>`<button type="button" class="gcard" data-p="${k}:${i}" aria-pressed="${on}">${ic}<span><b>${a}</b>${b?`<small>${b}</small>`:''}</span>${r||'<i class="tick" aria-hidden="true"></i>'}</button>`;
-const list=k=>OPT[k].map((o,i)=>k==='pace'?pick(k,i,A.pl===o[1],'',o[1],o[2],`<em>${o[0]?mmk(o[0])+' /km':''}</em>`):k==='goal'?pick(k,i,A.goal===o[0],gic('flag'),o[1],o[2]):pick(k,i,Array.isArray(A[k])?A[k].includes(o[1]):A[k]===o[1],gic(o[0]),o[1],o[2])).join('');
+const list=k=>k==='sports'?Object.keys(MODES).filter(m=>MODES[m][1]!==0).map(m=>pick(k,m,A.sports.includes(m),`<svg viewBox="0 0 24 24" aria-hidden="true">${SP[m][2]}</svg>`,MODES[m][0][0])).join(''):OPT[k].map((o,i)=>k==='pace'?pick(k,i,A.pl===o[1],'',o[1],o[2],`<em>${o[0]?mmk(o[0])+' /km':''}</em>`):k==='goal'?pick(k,i,A.goal===o[0],gic('flag'),o[1],o[2]):pick(k,i,Array.isArray(A[k])?A[k].includes(o[1]):A[k]===o[1],gic(o[0]),o[1],o[2])).join('');
 const fld=(k,l,at)=>`<label>${l}<input name="${k}" value="${esc(A[k])}" ${at}></label>`;
 const perm=(k,ic,a,tag,b,on,say)=>`<button type="button" class="gsw" role="switch" aria-checked="${!!on}" data-p="perm:${k}">${gic(ic)}<span><b>${a} <em>${tag}</em></b><small>${b}</small>${say?`<small class="gsay" role="status">${say}</small>`:''}</span><i aria-hidden="true"></i></button>`;
 // the phone's own question comes only after ours, and only when the switch is turned on
@@ -2442,16 +2442,17 @@ function still(){const b=document.querySelector('#gate .gbody'),y=b?b.scrollTop:
 const STEP={
  n:['Sizə necə müraciət edək?','Digər qaçanlar sizi bu adla görəcək.',()=>fld('n','Ad və soyad','maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="next"'),()=>A.n.trim().length>1],
  job:['Tibbdə çalışırsınız?','Doctor RUN həkimlərin qaçış icmasıdır, amma hamıya açıqdır.',()=>list('job'),()=>A.job,1],
- city:['Hansı şəhərdə qaçırsınız?','Yazın və ya aşağıdan seçin.',()=>fld('city','Şəhər','maxlength="40" autocomplete="address-level2" enterkeyhint="next"')+`<div class="gchips">${['Bakı','Sumqayıt','Gəncə','İstanbul','Berlin'].map(c=>`<button type="button" data-p="city:${c}" aria-pressed="${A.city===c}">${c}</button>`).join('')}</div>`,()=>A.city.trim().length>1,1],
- where:['Harada qaçmağı sevirsiniz?','Bir neçəsini seçə bilərsiniz.',()=>list('where'),()=>A.where.length,1],
- pace:['Tempiniz necədir?','Təxmini seçin. Sizə yaxın tempdə qaçanları göstərəcəyik.',()=>`<div class="gpace"><button type="button" data-p="adj:-10" aria-label="10 saniyə sürətli" ${A.pace?'':'disabled'}>−</button><div aria-live="polite"><b>${A.pace?mmk(A.pace):'–:––'}</b> /km</div><button type="button" data-p="adj:10" aria-label="10 saniyə yavaş" ${A.pace?'':'disabled'}>+</button></div>`+list('pace'),()=>A.pl,1],
- why:['Niyə qaçırsınız?','İstədiyiniz qədər seçin.',()=>list('why'),()=>A.why.length,1],
- goal:['Aylıq hədəfiniz nə qədər olsun?','Ana səhifədə irəliləyişi göstərəcəyik. Sonra dəyişə bilərsiniz.',()=>list('goal'),()=>A.goal,1],
+ sports:['Hansı idmanla məşğulsunuz?','Bir neçəsini seçə bilərsiniz. Birinci seçdiyinizin rejimi açılacaq, sonra dəyişə bilərsiniz.',()=>list('sports'),()=>A.sports.length,1],
+ city:['Hansı şəhərdə məşq edirsiniz?','Yazın və ya aşağıdan seçin.',()=>fld('city','Şəhər','maxlength="40" autocomplete="address-level2" enterkeyhint="next"')+`<div class="gchips">${['Bakı','Sumqayıt','Gəncə','İstanbul','Berlin'].map(c=>`<button type="button" data-p="city:${c}" aria-pressed="${A.city===c}">${c}</button>`).join('')}</div>`,()=>A.city.trim().length>1,1],
+ where:['Harada məşq etməyi sevirsiniz?','Bir neçəsini seçə bilərsiniz.',()=>list('where'),()=>A.where.length,1],
+ pace:['Qaçış tempiniz necədir?','Təxmini seçin. Sizə yaxın tempdə qaçanları göstərəcəyik.',()=>`<div class="gpace"><button type="button" data-p="adj:-10" aria-label="10 saniyə sürətli" ${A.pace?'':'disabled'}>−</button><div aria-live="polite"><b>${A.pace?mmk(A.pace):'–:––'}</b> /km</div><button type="button" data-p="adj:10" aria-label="10 saniyə yavaş" ${A.pace?'':'disabled'}>+</button></div>`+list('pace'),()=>A.pl,1],
+ why:['Niyə idmanla məşğul olursunuz?','İstədiyiniz qədər seçin.',()=>list('why'),()=>A.why.length,1],
+ goal:['Aylıq qaçış hədəfiniz nə qədər olsun?','Ana səhifədə irəliləyişi göstərəcəyik. Sonra dəyişə bilərsiniz.',()=>list('goal'),()=>A.goal,1],
  perm:['İcazələri əvvəlcədən danışaq','Nəyə görə lazım olduğunu deyirik, siz seçirsiniz. Hamısını sonra da aça bilərsiniz.',()=>`<div class="gperm">${perm('loc','pin','Yerləşmə','Lazımdır','Qaçış vaxtı yolunuzu, məsafəni və tempi ölçmək üçün. Açanda telefon da sizdən soruşacaq.',A.loc==='on'||A.loc==='weak',{weak:'İndi yeriniz tapılmadı. Telefonda yerləşmə xidmətinin açıq olduğunu yoxlayın.',ask:'Telefonun sualına cavab verin…',on:'İcazə verildi.',no:'Telefon icazə vermədi. Qaçış ölçülməyəcək; icazəni telefonun ayarlarından aça bilərsiniz.'}[A.loc])}${perm('ntf','bell','Bildirişlər','Hazırlanır','Alqış gələndə və birgə qaçış olanda xəbər vermək üçün. Hələ göndərmirik. Açsanız, hazır olanda sizdən icazə istəyəcəyik.',A.ntf)}</div><p class="gsm">Kamera və şəkillər yalnız siz şəkil əlavə edəndə açılır.</p>`,()=>true],
  acc:['Hesabınızı qoruyun','Yeni telefonda da bu e-poçt və şifrə ilə daxil olacaqsınız.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə (ən azı 8 simvol)','type="password" maxlength="72" autocomplete="new-password" enterkeyhint="next"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>/^\S+@\S+\.\S+$/.test(A.e.trim())&&A.p.length>7],
  code:['Son addım: dəvət kodu','Kodu sizi dəvət edən şəxs verir.',()=>fld('c','Dəvət kodu','maxlength="20" autocapitalize="characters" autocomplete="off" enterkeyhint="done"')+`<label class="gok"><input name="ok" type="checkbox" ${A.ok?'checked':''}><span>Razıyam: adım, e-poçtum, profil şəklim (qoysam) və paylaşdığım qaçışlar (məsafə, vaxt, marşrut) və alqışlarım serverdə saxlanılsın. Adımı, şəklimi və paylaşdığım qaçışları sınağın digər iştirakçıları görəcək. Marşrutun ilk və son 200 metri göndərilmir. Hesabımı istənilən vaxt silə bilərəm.</span></label>`,()=>A.c.trim()&&A.ok],
  in:['Xoş gəldiniz','E-poçt və şifrənizlə daxil olun.',()=>fld('e','E-poçt','type="email" maxlength="120" autocomplete="email" enterkeyhint="next"')+`<div class="gpw">${fld('p','Şifrə','type="password" maxlength="72" autocomplete="current-password" enterkeyhint="done"')}<button type="button" data-g="eye">Göstər</button></div>`,()=>A.e.trim()&&A.p]};
-const EXTRA=['job','city','where','pace','why','goal'],FLOW={up:['n',...EXTRA,'perm','acc','code'],join:['n','code'],in:['in'],edit:EXTRA};
+const EXTRA=['job','sports','city','where','pace','why','goal'],FLOW={up:['n',...EXTRA,'perm','acc','code'],join:['n','code'],in:['in'],edit:EXTRA};
 // the first 57% of that line closes into a heart: it is timed to the middle step, where it beats
 const drawn=(k,n)=>{const h=Math.ceil(n/2);return k<=h?k/h*.575:.575+(k-h)/(n-h)*.425};
 function gate(err=''){
@@ -2477,7 +2478,7 @@ function ready(){const b=document.querySelector('#gate form .gfoot .btn');if(b)b
 function fit(){const g=document.getElementById('gate'),v=window.visualViewport;if(g&&v)g.style.height=v.height+'px'}
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 function shut(){const g=document.getElementById('gate');if(g)g.remove();A=null;mode='hi';at=0;fromP=0}
-const keepPro=()=>{if(mode!=='edit')st.ntf=A.ntf;st.pro={job:A.job,city:A.city.trim().slice(0,40),where:A.where,pace:A.pace,pl:A.pl,why:A.why};if(A.goal)st.goal=A.goal};
+const keepPro=()=>{if(mode!=='edit')st.ntf=A.ntf;if(A.sports.length&&(mode!=='edit'||!A.sports.includes(st.mode||'run'))){st.mode=A.sports[0];if(!st.run)st.sport=st.mode}st.pro={job:A.job,sports:A.sports.length||mode==='edit'?A.sports:(st.pro&&st.pro.sports)||[],city:A.city.trim().slice(0,40),where:A.where,pace:A.pace,pl:A.pl,why:A.why};if(A.goal)st.goal=A.goal};
 function editPro(){A={...fresh(),...(st.pro||{}),goal:st.goal};mode='edit';at=0;fromP=0;gate()}
 function step(k){at+=k;if(at<0){if(mode==='edit')return shut();mode='hi';if(A)A.p=''}gate()}
 document.addEventListener('click',e=>{
@@ -2490,6 +2491,7 @@ document.addEventListener('click',e=>{
   else if(k==='adj')A.pace=Math.max(180,Math.min(900,A.pace+ +v));
   else if(k==='pace'){A.pace=o[0];A.pl=o[1]}
   else if(k==='goal')A.goal=o[0];
+  else if(k==='sports')A.sports=A.sports.includes(v)?A.sports.filter(x=>x!==v):[...A.sports,v];
   else if(Array.isArray(A[k]))A[k]=A[k].includes(o[1])?A[k].filter(x=>x!==o[1]):[...A[k],o[1]];
   else A[k]=o[1];
   gate();g.querySelector('.gin').classList.add('still');g.querySelector('.gbody').scrollTop=y;const z=g.querySelector(`[data-p="${q.dataset.p}"]`);if(z)z.focus({preventScroll:true});return;
@@ -2543,11 +2545,11 @@ async function finish(){
 }
 function welcome(){
  const all=MONTH.map(x=>x[0]),who=all.slice(0,4);
- document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('figdone')}</div><div class="gtxt"><h1 tabindex="-1">Hazırsınız, ${esc(safeName(A.n).split(' ')[0])}!</h1><p>${A.goal?`Bu ay hədəfiniz ${A.goal} km. İlk addım ən vacibidir.`:'İlk qaçışınızı istədiyiniz vaxt başlayın.'}</p>${who.length?`<div class="gwho"><small>Artıq klubdadır</small>${who.map(n=>`<div><span class="av">${face1({n})}</span><b>${esc(n)}</b></div>`).join('')}${all.length>4?`<small>və daha ${all.length-4} nəfər</small>`:''}</div>`:''}</div><div class="gfoot"><button class="btn" data-g="run">İlk qaçışa başla</button><button class="gskip" data-g="home">Ana səhifəyə keç</button></div></div>`;
+ document.getElementById('gate').innerHTML=`<div class="gin ghi"><div class="gart">${fig('figdone')}</div><div class="gtxt"><h1 tabindex="-1">Hazırsınız, ${esc(safeName(A.n).split(' ')[0])}!</h1><p>${A.goal?`Bu ay hədəfiniz ${A.goal} km. İlk addım ən vacibidir.`:'İlk qaçışınızı istədiyiniz vaxt başlayın.'}</p>${who.length?`<div class="gwho"><small>Artıq klubdadır</small>${who.map(n=>`<div><span class="av">${face1({n})}</span><b>${esc(n)}</b></div>`).join('')}${all.length>4?`<small>və daha ${all.length-4} nəfər</small>`:''}</div>`:''}</div><div class="gfoot"><button class="btn" data-g="run">${spMode()==='run'?'İlk qaçışa başla':'İlk məşqə başla'}</button><button class="gskip" data-g="home">Ana səhifəyə keç</button></div></div>`;
  document.querySelector('#gate h1').focus({preventScroll:true});
 }
-function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yerlər',(p.where||[]).join(', ')],['Temp',p.pace?Math.floor(p.pace/60)+':'+String(p.pace%60).padStart(2,'0')+' /km':''],['Məqsəd',(p.why||[]).join(', ')]].filter(x=>x[1]);
- return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
+function proCard(){const p=st.pro||{},r=[['Siz',p.job],['İdman',(p.sports||[]).filter(k=>MODES[k]).map(k=>MODES[k][0][0]).join(', ')],['Şəhər',p.city],['Yerlər',(p.where||[]).join(', ')],['Temp',p.pace?Math.floor(p.pace/60)+':'+String(p.pace%60).padStart(2,'0')+' /km':''],['Məqsəd',(p.why||[]).join(', ')]].filter(x=>x[1]);
+ return `<h2>İdman profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
  if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;delete st.gone;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
@@ -2572,7 +2574,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='4d6b5807ff';
+const BUILD='079e7ca222';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
