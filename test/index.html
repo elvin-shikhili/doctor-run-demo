@@ -238,7 +238,7 @@ nav .trun{position:relative;padding-top:36px}nav .trun i{position:absolute;left:
 @media(max-width:350px){.shopc{flex-wrap:wrap;grid-template-columns:auto 1fr!important}.shopc .price{font-size:22px;grid-column:2}}
 .adg b{white-space:nowrap}.adg button{min-width:0}@media(max-width:350px){.adg b{font-size:14px}.adg span{font-size:12px;overflow-wrap:anywhere}}
 
-.mrun{width:170px;height:auto;aspect-ratio:1;pointer-events:none;margin-bottom:-8px}.march{width:130px;height:118px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
+.mrun{width:120px;height:auto;aspect-ratio:1;pointer-events:none;margin-bottom:-8px}.march{width:130px;height:118px;pointer-events:none}.medot{width:20px;height:20px;border-radius:50%;background:#e3222d;border:3px solid #fff;box-shadow:0 0 0 8px #e3222d33,0 1px 5px #0006}
 .mapbox .map{position:absolute;inset:0;font:12px/1.4 var(--body);overflow:hidden;background:#e9e5de}.mapbox{overflow:hidden}.mtools{position:absolute;right:10px;top:10px;z-index:3;display:grid;gap:8px}.mtools button{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#161616;display:grid;place-items:center;box-shadow:0 1px 6px #0005;font:700 14px var(--body);padding:0}.mtools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mtools [aria-pressed=true]{background:#e3222d;color:#fff}.rpv .mtools{top:calc(66px + env(safe-area-inset-top))}.rec .mtools{top:calc(64px + env(safe-area-inset-top))}
 .maplibregl-ctrl-attrib.maplibregl-compact{background-color:#ffffffe0;color:#333;min-height:24px;font-size:11px}.maplibregl-ctrl-attrib a{color:#333}.mapc .maplibregl-ctrl-bottom-right{bottom:auto;top:0;right:auto;left:0}.mapc .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:8px}.mapc .maplibregl-compact-show{padding:2px 28px 2px 8px}
 .mapfull .mapbox{position:fixed!important;inset:0;height:auto!important;max-width:440px;margin:0 auto;z-index:9;border-radius:0}.mapfull .map{border-radius:0}.mapfull .mtools{top:calc(16px + env(safe-area-inset-top));right:14px}.mapfull{overflow:hidden}.mapfull main,.mapfull main *{animation:none!important}.mapfull main .card{transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}.mapfull nav{display:none}
@@ -419,6 +419,7 @@ const HOSP={A:['Klinika Alfa','Alfa Clinic','Клиника Альфа'],B:['Kli
 const HS={A:[24,612],B:[9,261],C:[41,870],U:[56,1288]}; // sample: members, km this month
 const MONTH=[];
 const KEY='drg-test';const REAL=[],RX={},FACE=Object.create(null);
+let MC='#e3222d'; // route and live figure colour of the current mode
 const BETA=true; // sport modes are open to everyone
 let st={lang:'az',view:'home',owner:'',dist:10,rdist:10,tab:'solo',fc:'',fs:'',role:'doctor',ltab:'month',hosp:'',goal:50,shifts:{},joined:{},kudos:{},hide:false,fsort:'new',mapf:'c:Bakı',sty:'',fmt:'post',myev:[],card:0,run:null,runs:[],name:'',cty:'AZ',spec:'sport',reg:null,res:null,doc:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -551,7 +552,7 @@ function mapStyle(){
   out.layers=[out.layers[0],{id:'sat',type:'raster',source:'sat',paint:{'raster-saturation':.12,'raster-contrast':.12,'raster-fade-duration':0}},...out.layers.slice(out.layers.findIndex(l=>l.id==='rglow')).filter(l=>!['rname','park-n','wname'].includes(l.id))]}
  return out}
 // what is drawn on top of the streets
-const lineOf=(p,x={})=>({type:'Feature',properties:{c:'#e3222d',w:5,k:'#ffffff',...x},geometry:{type:'LineString',coordinates:p.map(ll)}});
+const lineOf=(p,x={})=>({type:'Feature',properties:{c:MC,w:5,k:'#ffffff',...x},geometry:{type:'LineString',coordinates:p.map(ll)}});
 const dotOf=(p,x={})=>({type:'Feature',properties:{c:'#ffffff',r:6,k:'#161616',w:3,...x},geometry:{type:'Point',coordinates:ll(p)}});
 function setGeo(rt,pt){geo={rt,pt:pt||geo.pt};if(!map)return;const a=map.getSource('rt'),b=pt&&map.getSource('pt');if(a)a.setData(fc(rt));if(b)b.setData(fc(pt))}
 const boundsOf=p=>{const a=p.map(q=>q[0]),b=p.map(q=>q[1]);return [[Math.min(...b),Math.min(...a)],[Math.max(...b),Math.max(...a)]]};
@@ -602,7 +603,7 @@ function miles(q,d,dt){ // call every frame with the metres so far
  else if(d<was)q.bt=q.ct=9;
  q.up=(q.up||0)+((q.ct<2.8||q.win?1:0)-(q.up||0))*(1-Math.exp(-dt*9))}
 function runner(g,ph,o={}){if(spMode()==='hike')return hiker(g,ph); // feet at 0,0; about 115 units tall; faces right
- const s=Math.sin,c=Math.cos,RED='#e3222d',bike=o.sport==='bike',up=o.win,lift=o.up||0,bt=beatOf(o.b),hx=82.4,hy=234.8,L=24.43,R=15.83;
+ const s=Math.sin,c=Math.cos,RED=MC,bike=o.sport==='bike',up=o.win,lift=o.up||0,bt=beatOf(o.b),hx=82.4,hy=234.8,L=24.43,R=15.83;
  const at=(a,b)=>{const k=[hx+s(a)*L,hy+c(a)*L];return [[hx,hy],k,[k[0]+s(b)*L,k[1]+c(b)*L]]};
  const leg=f=>{const a=Math.PI/4*s(f),k=1.55*Math.max(0,c(f)),m=.3*Math.max(0,-c(f));return at(a+k*.3+m,a-k*.7-m)};
  let far,near,K=.7,rot=0,cross=0;g.save();
@@ -1981,8 +1982,8 @@ document.addEventListener('click',e=>{
 });
 // ---- sport modes: colours, logo, centre icon and home card follow st.mode
 const MODES={run:[['Qaçış','Run','Бег'],null],
- bike:[['Velosiped','Bike','Велосипед'],{d92c34:'d96a0b',ee3a43:'f5841f',ff6068:'ffa14d',ff5a62:'ff9a3c',f4545c:'ff9a3c',b91f27:'b45406',a81a22:'9c4703','45171a':'45290f',e22a33:'d96a0b'}],
- swim:[['Üzgüçülük','Swim','Плавание'],{d92c34:'0a84c6',ee3a43:'14a0e0',ff6068:'4fc3f7',ff5a62:'45bdf2',f4545c:'45bdf2',b91f27:'07689e',a81a22:'05567f','45171a':'0d3247',e22a33:'0a84c6'}],hike:[['Dağ yürüşü','Hike','Поход'],{d92c34:'1f8a4c',ee3a43:'27a85f',ff6068:'5fd68f',ff5a62:'4fcc82',f4545c:'4fcc82',b91f27:'176b3a',a81a22:'12552e','45171a':'12361f',e22a33:'1f8a4c'}],fit:[['Fitnes','Fitness','Фитнес'],0]};
+ bike:[['Velosiped','Bike','Велосипед'],{e3222d:'e8730c',d92c34:'d96a0b',ee3a43:'f5841f',ff6068:'ffa14d',ff5a62:'ff9a3c',f4545c:'ff9a3c',b91f27:'b45406',a81a22:'9c4703','45171a':'45290f',e22a33:'d96a0b'}],
+ swim:[['Üzgüçülük','Swim','Плавание'],{e3222d:'0f93d6',d92c34:'0a84c6',ee3a43:'14a0e0',ff6068:'4fc3f7',ff5a62:'45bdf2',f4545c:'45bdf2',b91f27:'07689e',a81a22:'05567f','45171a':'0d3247',e22a33:'0a84c6'}],hike:[['Dağ yürüşü','Hike','Поход'],{e3222d:'1f8a4c',d92c34:'1f8a4c',ee3a43:'27a85f',ff6068:'5fd68f',ff5a62:'4fcc82',f4545c:'4fcc82',b91f27:'176b3a',a81a22:'12552e','45171a':'12361f',e22a33:'1f8a4c'}],fit:[['Fitnes','Fitness','Фитнес'],0]};
 const spMode=()=>BETA&&MODES[st.mode]&&MODES[st.mode][1]!==0?st.mode:'run';
 const RIDER='<circle cx="62" cy="258" r="30"/><circle cx="148" cy="258" r="30"/><path d="M62 258L90 222H134L104 258H62M90 222L104 258M134 222L148 258M134 222L130 206H144M92 208L122 184L140 206M92 208L118 228L104 258"/><circle cx="132" cy="156" r="15.85"/>';
 const SWIMMER='<circle cx="146" cy="204" r="16"/><path d="M48 236L124 222"/><path class="arm" d="M112 223Q104 166 64 190"/><path class="wv" d="M28 258q20-16 40 0t40 0t40 0t38 0M28 286q20-16 40 0t40 0t40 0t38 0"/>';
@@ -1998,7 +1999,7 @@ const mst=document.createElement('style');mst.textContent='.modechip{border:1px 
 document.head.appendChild(mst);
 let modeShown=null;
 function applyMode(){const k=spMode(),m=MODES[k][1];
- if(modeShown!==k){modeShown=k;for(const [e,css] of modeCss)e.textContent=recol(css,m);
+ if(modeShown!==k){modeShown=k;MC=m&&m.e3222d?'#'+m.e3222d:'#e3222d';for(const [e,css] of modeCss)e.textContent=recol(css,m);
   if(k==='run')logoEl.src=logo0;else{const head=logo0.split(',')[0],svg=atob(logo0.split(',')[1]);logoEl.src=head+','+btoa(recol(svg.replace(/(<g [^>]*>)[\s\S]*?<\/g>/,(a,g)=>g+figNow()+'</g>').replace('</svg>',`<text x="303" y="288.7" font-family="Arial Narrow,Arial,sans-serif" font-weight="bold" font-size="52" textLength="110" lengthAdjust="spacingAndGlyphs" fill="${(svg.match(/<path fill="(#\w+)"/)||[0,'#fff'])[1]}">- ${k.toUpperCase()}</text></svg>`),m))}}
  modeChip.textContent=tr(MODES[k][0])+' ▾'}
 // bike mode shows cycling only: sample riders reuse the sample routes with longer distances
@@ -2092,11 +2093,11 @@ const peakMap=()=>{const f=st.pkf,ids=PEAKS.map((x,i)=>i).filter(i=>f==null||i==
  <div class="mapbox bigmap" id="mapbox"><svg class="route" viewBox="0 0 340 360" id="rmap" aria-hidden="true"></svg></div>
  <div class="card"><ol>${ids.map(i=>{const c=climbers(i);return `<li class="rank" data-pkf="${i}" tabindex="0" role="button"><i>${pinIco()}</i><span><b>${tr(PEAKS[i][0])} · ${PEAKS[i][1]} m</b><div class="mute">${c.length?c.map(x=>esc(x.n)).join(', '):tr(['Hələ fəth edən yoxdur','Nobody yet','Пока никого'])}</div></span><b>${c.length}</b></li>`}).join('')}</ol></div><p class="mute">${t('sample')}</p>`};
 const peakMark=(i,n)=>{const e=document.createElement('div');const old=mapEl&&mapEl.querySelector('.pkm[data-i]');if(st.view==='run'){if(old&&old.dataset.i==i)return;if(old)old.remove()}e.className='pkm';e.dataset.i=i;e.innerHTML=`<svg viewBox="0 0 24 16"><path d="M1 15L9 2l4 7 3-4 7 10z"/></svg><b>${PEAKS[i][1]} m</b>${n?`<i>${n}</i>`:''}`;e.onclick=()=>{if(st.view==='map'){st.pkf=i;save();draw()}};addMark(e,PEAKS[i][2])};
-const drawMap0=drawMap;drawMap=function(){if(spMode()!=='hike')return drawMap0();
- if(st.view==='map'){if(!map)return;clearMarks();setGeo([],[]);const ids=PEAKS.map((x,i)=>i).filter(i=>st.pkf==null||i===st.pkf);ids.forEach(i=>peakMark(i,climbers(i).length));drawMe();fitTo(ids.map(i=>PEAKS[i][2]),60,{maxZoom:9.5});return}
+const drawMap0=drawMap;drawMap=function(){if(spMode()!=='hike'){if(map)map.pkfit=undefined;return drawMap0()}
+ if(st.view==='map'){if(!map)return;clearMarks();setGeo([],[]);const ids=PEAKS.map((x,i)=>i).filter(i=>st.pkf==null||i===st.pkf);ids.forEach(i=>peakMark(i,climbers(i).length));drawMe();const key=''+st.pkf;if(map.pkfit!==key){map.pkfit=key;fitTo(ids.map(i=>PEAKS[i][2]),60,{maxZoom:9.5})}return}
  drawMap0();const i=st.run?st.run.peak:st.pk;if(st.view==='run'&&map&&i!=null){peakMark(i);if(!st.run)fitTo([PEAKS[i][2],herePos()||PEAKS[i][2]],50,{maxZoom:11})}};
 const people0=peopleSvg;peopleSvg=(...a)=>spMode()==='hike'?'':people0(...a);
-const pp0=drawPeople;drawPeople=(...a)=>spMode()==='hike'?drawMap():pp0(...a);
+const pp0=drawPeople;drawPeople=(...a)=>spMode()==='hike'?undefined:pp0(...a);
 const mapBase=V.map;V.map=()=>spMode()==='hike'?peakMap():mapBase();
 const hikeRun=()=>{const i=st.pk;return `<h2>${tr(['Zirvəyə yürüş','Climb a peak','Поход на вершину'])}</h2>${msg?`<p class="err" role="alert">${msg}</p>`:''}<div class="card mapc"><div class="mapbox" id="mapbox"><svg class="route" viewBox="0 0 320 170" id="rmap" aria-hidden="true"></svg></div></div>
 <h2>${tr(['Zirvəni seçin','Choose a peak','Выберите вершину'])}</h2><div class="card alist">${PEAKS.map(([n,m],k)=>`<button class="arow${i===k?' pksel':''}" data-pk="${k}" aria-pressed="${i===k}"><span class="aic">${spIco('hike')}</span><span><b>${tr(n)}</b><small>${m} m${herePos()?' · '+away(k):''}</small></span><b>${i===k?'✓':''}</b></button>`).join('')}</div>
@@ -2110,10 +2111,16 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-pkf]'),b=e
 setInterval(()=>{const r=st.run;if(!r||r.peak==null||r.state==='done')return;const el=document.getElementById('pkaway');if(el)el.textContent=away(r.peak);
  const p=lastPt(),d=st.peaks||[];if(!r.sim&&r.pts.flat().length&&!d.includes(r.peak)&&air(p,PEAKS[r.peak][2])<200){st.peaks=[...d,r.peak];st.peakAt={...st.peakAt,[r.peak]:Date.now()};save();draw()}},2000);
 HIKEV.run=hikeRun;
+const delBtn=(k,i)=>`<button class="delact" data-del="${k}:${i}">${tr(['Aktivliyi sil','Delete activity','Удалить активность'])}</button>`;
+for(const [v,k,key] of [['detail','runs','card'],['act','acts','act']]){const base=V[v];V[v]=()=>base()+((st[k]||[])[st[key]]?delBtn(k,st[key]):'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr(['Silmək üçün bir də toxunun','Tap again to delete','Нажмите ещё раз, чтобы удалить']);return}
+ const [k,i]=b.dataset.del.split(':'),[x]=st[k].splice(+i,1);if(x&&x.up)st.gone=[...(st.gone||[]),x.up];
+ st.view='home';save();draw();scrollTo(0,0);if(x&&x.up&&typeof sync==='function')sync()});
 const simtag0=S.simtag;Object.defineProperty(S,'simtag',{get:()=>spMode()==='hike'?['SİMULYASİYA, real yürüş deyil','SIMULATION, not a real hike','СИМУЛЯЦИЯ, это не настоящий поход']:simtag0});
 const runBase=V.run;V.run=()=>{const h=runBase(),r=st.run;return spMode()==='hike'&&r&&r.state!=='done'&&r.peak!=null?h.replace('<section class="rec">',`<section class="rec"><div class="pkpill">▲ ${tr(PEAKS[r.peak][0])} ${PEAKS[r.peak][1]} m · <b id="pkaway">${away(r.peak)}</b></div>`):h};
 for(const k in BIKEV){const base=V[k];V[k]=()=>{const m=spMode();return m==='run'||(k==='run'&&(count||st.run))?base():(m==='swim'?SWIMV:m==='hike'?HIKEV:BIKEV)[k]()}}
-mst.textContent+='.modego{width:100%;margin:12px 0 0;padding:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 15px var(--body)}.mhero .bikefig{height:auto}.bikefig .rbase{stroke:#ffffff24}.bikefig .rfill{stroke-dasharray:100 200}.bikefig .spk{stroke:var(--cyan);stroke-width:3;opacity:.6}.bikefig,.gobike{fill:none;stroke:var(--cyan);stroke-width:8}.gobike{width:72px;height:72px;stroke:#fff;stroke-width:10}.pin i .pi,.rank .pi{width:22px;height:22px}.pi{fill:none;stroke:#fff;stroke-width:14}.pin i{background:var(--blue)}.ring .pi{width:66%;height:66%}.rank i .pi{stroke:var(--cyan)}.bikead{border:1px dashed var(--cyan);display:grid;gap:4px;margin-bottom:10px}.bikead small{color:var(--mute)}.bikead{border-style:solid}.bikead{color:var(--ink);text-decoration:none}.bikead .vlogo{background:#111;border-radius:8px;padding:10px;display:grid;place-items:center}.bikead img{max-width:100%;height:auto}.bikead .dlogo{background:#fff}.bikead .dlogo img{width:200px}.bikeprod{display:flex;gap:14px;align-items:center;padding:10px;color:var(--ink);text-decoration:none}.bikeprod img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:12px}.bikeprod div{display:grid;gap:6px}.bikeprod small{color:var(--mute)}.bikeprod b{font:700 20px var(--disp)}.hkfig{fill:none;height:auto}.hkfig .mt{fill:#ffffff0d;stroke:#ffffff33;stroke-width:2}.hkfig .mt2{fill:#ffffff08}.hkfig .snow{fill:#ffffff26}.hkfig .flag{stroke:var(--cyan);stroke-width:3;fill:var(--cyan)}.hkfig .trail{stroke:#ffffff40;stroke-width:3;stroke-dasharray:3 6}.hkfig .done{stroke:var(--cyan);stroke-width:4}.hkfig .clg{stroke:var(--cyan);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.pkm{display:grid;justify-items:center;cursor:pointer}.pkm svg{width:34px;height:23px;fill:var(--blue);stroke:#fff;stroke-width:1}.pkm b{background:#111;color:#fff;border-radius:8px;padding:2px 6px;font:700 12px var(--body)}.pkm i{font:700 11px var(--body);font-style:normal;background:#fff;color:#111;border-radius:10px;padding:0 6px;margin-top:2px}.pkpill{position:absolute;top:60px;left:12px;z-index:9;background:#111d;color:#fff;border-radius:14px;padding:6px 12px;font:700 13px var(--body)}.arow.pksel{outline:1px solid var(--cyan)}.go:disabled{opacity:.4}';
+mst.textContent+='.modego{width:100%;margin:12px 0 0;padding:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 15px var(--body)}.mhero .bikefig{height:auto}.bikefig .rbase{stroke:#ffffff24}.bikefig .rfill{stroke-dasharray:100 200}.bikefig .spk{stroke:var(--cyan);stroke-width:3;opacity:.6}.bikefig,.gobike{fill:none;stroke:var(--cyan);stroke-width:8}.gobike{width:72px;height:72px;stroke:#fff;stroke-width:10}.pin i .pi,.rank .pi{width:22px;height:22px}.pi{fill:none;stroke:#fff;stroke-width:14}.pin i{background:var(--blue)}.ring .pi{width:66%;height:66%}.rank i .pi{stroke:var(--cyan)}.bikead{border:1px dashed var(--cyan);display:grid;gap:4px;margin-bottom:10px}.bikead small{color:var(--mute)}.bikead{border-style:solid}.bikead{color:var(--ink);text-decoration:none}.bikead .vlogo{background:#111;border-radius:8px;padding:10px;display:grid;place-items:center}.bikead img{max-width:100%;height:auto}.bikead .dlogo{background:#fff}.bikead .dlogo img{width:200px}.bikeprod{display:flex;gap:14px;align-items:center;padding:10px;color:var(--ink);text-decoration:none}.bikeprod img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:12px}.bikeprod div{display:grid;gap:6px}.bikeprod small{color:var(--mute)}.bikeprod b{font:700 20px var(--disp)}.hkfig{fill:none;height:auto}.hkfig .mt{fill:#ffffff0d;stroke:#ffffff33;stroke-width:2}.hkfig .mt2{fill:#ffffff08}.hkfig .snow{fill:#ffffff26}.hkfig .flag{stroke:var(--cyan);stroke-width:3;fill:var(--cyan)}.hkfig .trail{stroke:#ffffff40;stroke-width:3;stroke-dasharray:3 6}.hkfig .done{stroke:var(--cyan);stroke-width:4}.hkfig .clg{stroke:var(--cyan);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.pkm{display:grid;justify-items:center;cursor:pointer}.pkm svg{width:34px;height:23px;fill:var(--blue);stroke:#fff;stroke-width:1}.pkm b{background:#111;color:#fff;border-radius:8px;padding:2px 6px;font:700 12px var(--body)}.pkm i{font:700 11px var(--body);font-style:normal;background:#fff;color:#111;border-radius:10px;padding:0 6px;margin-top:2px}.delact{display:block;width:100%;margin-top:16px;padding:13px;border-radius:12px;border:1px solid #ff5a62;background:none;color:#ff5a62;font:700 15px var(--body)}.pkpill{position:absolute;top:60px;left:12px;z-index:9;background:#111d;color:#fff;border-radius:14px;padding:6px 12px;font:700 13px var(--body)}.arow.pksel{outline:1px solid var(--cyan)}.go:disabled{opacity:.4}';
 const drawBase=draw;
 draw=function(){if(!BETA)return drawBase();applyMode();if(!st.run&&spMode()!=='bike')st.sport=spMode();drawBase();
  if(st.view==='run'){const m=document.getElementById('main'),b=m.querySelector('.sports');if(b)b.remove();const al=spMode()==='run'&&m.querySelector('.alist');if(al){al.previousElementSibling.remove();al.remove()}}
@@ -2214,6 +2221,8 @@ function note(s){const e=document.getElementById('net');if(e){e.textContent=s;e.
 async function sync(){
  if(!ses)return;if(busy){again=true;return}busy=true;
  try{
+  // runs deleted on this phone are removed from the server too (own rows only, by the database rule)
+  for(const id of [...(st.gone||[])]){await call('/rest/v1/runs?id=eq.'+id,null,'DELETE');st.gone=st.gone.filter(i=>i!==id);save()}
   // 1. send or withdraw own runs so the server matches what this phone shows as posted
   for(const x of st.runs.filter(x=>!x.sim&&!x.short&&!x.fill&&!x.imp)){
    const want=x.post===true&&!st.hide;
@@ -2233,6 +2242,7 @@ async function sync(){
   for(const k in FACE)delete FACE[k];for(const id in faces||{})if(names[id]&&id!==ses.id)FACE[label(id)]=faces[id].img;
   REAL.length=0;
   for(const r of runs){
+   if((st.gone||[]).includes(r.id))continue;
    const at=+new Date(r.started_at),path=safePath(r.track);
    if(r.user_id===ses.id){if(!st.runs.some(x=>x.at===at))st.runs.push({short:false,d:r.distance_m,s:r.duration_s,total:r.duration_s,splits:[],post:true,at,sim:false,path,up:r.id});continue}
    REAL.push({id:r.id,n:label(r.user_id),at,d:r.distance_m,s:r.duration_s,path,city:cityOf(path)});
@@ -2398,7 +2408,7 @@ function proCard(){const p=st.pro||{},r=[['Siz',p.job],['Şəhər',p.city],['Yer
  return `<h2>Qaçış profili</h2><div class="card">${r.length?`<dl class="pro">${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'<p>Şəhər, temp və məqsədinizi qeyd edin.</p>'}<p class="mute">Yalnız bu telefonda saxlanılır.</p><button class="btn alt" data-x="pro">${r.length?'Dəyiş':'Doldur'}</button></div>`}
 async function enter(stay){
  // a phone that switches accounts must not carry the previous person's runs
- if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
+ if(st.owner&&st.owner!==ses.id){st.runs=[];st.run=null;st.name='';delete st.shoe;delete st.shoeOld;delete st.pro;delete st.acts;delete st.act;delete st.gone;for(const k of ['ch','plan','wg','sdone','bio','town','born','sex','wkg','mt'])delete st[k];dropAv();delete st.avs;delete st.avno;delete st.avnew;delete st.gsport}
  const mine=await call('/rest/v1/profiles?select=id&id=eq.'+ses.id);
  if(!mine.length){mode='join';at=0;gate();return}
  if(stay)keepPro();
@@ -2420,7 +2430,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
 setInterval(()=>{if(!document.hidden&&!(st.run&&st.run.state==='on')&&!document.getElementById('gate'))sync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('gate'))sync()});
 // a phone may keep showing an old saved copy: ask the site for its build number and move to the new page when nothing would be lost
-const BUILD='452282146f';
+const BUILD='44ede5f551';
 let picking=0;document.addEventListener('click',e=>{if(e.target.type==='file')picking=Date.now()},true);
 async function fresher(first){
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim(),u=new URL(location.href);
